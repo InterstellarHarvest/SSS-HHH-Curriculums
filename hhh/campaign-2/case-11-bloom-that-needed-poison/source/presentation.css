@@ -1,0 +1,403 @@
+* { box-sizing: border-box; }
+
+/* HHH / TAA presentation tokens, carried forward from Archive Orientation, Core
+   Cases 01 to 06 and Campaign 2 Cases 07 to 10 so the units read as one
+   institution. Archive Amber is the institutional accent and Record Cyan the
+   secondary. Nothing in this package is signalled by colour alone: every source
+   prints a SOURCE STATUS line in words, every status chip prints its own name,
+   every supplied or modelled element prints GIVEN or WORKED EXAMPLE, every stage
+   of the fictional mechanism prints its own number, every chronology stop prints
+   its own year, every candidate record prints its own claim, and both sides of
+   the analogy boundary print their own heading. */
+:root {
+  --paper: #fff;
+  --ink: #18212b;
+  --muted: #4f5a64;
+  --rule: #8c959c;
+  --panel: #efe4d0;
+  --panel-light: #faf6ef;
+  --neutral-field: #f0efec;
+  --institution: #8a5a00;
+  --record-cyan: #0b6f82;
+  --accent-dark: #6a4600;
+  --accent-pale: #f5eddd;
+  /* Source-status tokens. Four bands in this case: fictional case evidence,
+     documented real-world science, a research interpretation that is not settled,
+     and the curriculum-original schematic. Every band prints its own words, so no
+     tint is ever the only carrier. */
+  --status-fictional: #7a4a12;
+  --status-fictional-field: #f7efe3;
+  --status-documented: #0b5f70;
+  --status-documented-field: #e9f2f4;
+  --status-interpretation: #5a4a86;
+  --status-interpretation-field: #efedf6;
+  --status-model: #4f5a64;
+  --status-model-field: #f0efec;
+  --primary: var(--institution);
+  --secondary: var(--record-cyan);
+  --page-w: 8.5in;
+  --page-h: 11in;
+  --margin-top: .5in;
+  --margin-right: .5in;
+  --margin-bottom: .5in;
+  --margin-left: .5in;
+  --radius: 3px;
+}
+
+html, body { min-height: 100%; margin: 0; color: var(--ink); background: #dedad3; font: 9.35pt/1.23 Arial, sans-serif; }
+body { padding: 82px 18px 36px; }
+body[data-standalone="true"] { padding-top: 22px; }
+.workspace { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.page { position: relative; width: var(--page-w); height: var(--page-h); overflow: hidden; background: var(--paper); box-shadow: 0 8px 24px #23303a44; }
+.page .page-frame { position: absolute; inset: var(--margin-top) var(--margin-right) var(--margin-bottom) var(--margin-left); display: flex; flex-direction: column; padding: 0; }
+.content { flex: 1; min-height: 0; }
+.content-area > :first-child { margin-top: 0; }
+h1, h2, h3, h4 { margin: .06in 0 .03in; }
+p { margin: 3px 0; }
+ul, ol { margin: 3px 0; padding-left: 18px; }
+li { margin: 1px 0; }
+strong { font-weight: 700; }
+
+/* TAA insignia. The shared protected sheet sizes only .saa-insignia, so the HHH
+   insignia carries its own class and its own size. */
+.taa-insignia { width: .58in; height: .58in; flex: 0 0 .58in; object-fit: contain; }
+.grayscale .taa-insignia { filter: grayscale(1); }
+
+.label { color: var(--muted); font: 800 7pt/1.1 monospace; letter-spacing: .06em; text-transform: uppercase; }
+.response-label { display: block; margin: 3px 0 1px; font-size: 8.8pt; }
+.response-label .part { font-weight: 700; }
+.sub-label { display: block; margin: 4px 0 1px; font-size: 8.5pt; }
+.alt-cue { color: var(--muted); font-size: 7.6pt; }
+.support-heading { margin: .06in 0 .03in; padding: 0; border: 0; font-size: 10.5pt; }
+.directions { margin: 0 0 4px; font-size: 8.8pt; }
+.directions .part { font-weight: 700; }
+.report-list { margin: 2px 0 3px; }
+
+.callout { margin: 4px 0; padding: 5px 8px; border: 1px solid var(--rule); border-left: 4px solid var(--primary); background: var(--accent-pale); }
+.callout p { margin: 1px 0; }
+.alt-support { margin: 4px 0; padding: 5px 8px; border: 1px dashed var(--rule); background: var(--neutral-field); font-size: 8.6pt; }
+.alt-support p { margin: 2px 0; }
+.alt-support .report-list { margin: 3px 0; }
+.alt-note { margin: 3px 0 0; font-size: 8.1pt; color: var(--muted); }
+
+/* ── The source-status notice ──────────────────────────────────────────────
+   One block on learner page 1. It names the four bands, prints the non-merger
+   rule that joins them, and prints the boundary the case title makes necessary. */
+.status-note { margin: 3px 0; padding: 4px 8px; border: 1px dotted var(--rule); border-left: 4px dotted var(--institution); background: var(--panel-light); font-size: 8.3pt; }
+.status-note p { margin: 1px 0; }
+.status-note .report-list { margin: 3px 0; }
+.status-rule { margin-top: 4px !important; padding-top: 3px; border-top: 1px solid var(--rule); }
+.status-chip { display: inline-block; padding: 0 4px; border: 1px solid currentColor; border-radius: 2px; font: 700 6.4pt/1.5 monospace; letter-spacing: .04em; vertical-align: .5px; }
+.status-fictional { color: var(--status-fictional); background: var(--status-fictional-field); }
+.status-documented { color: var(--status-documented); background: var(--status-documented-field); }
+.status-interpretation { color: var(--status-interpretation); background: var(--status-interpretation-field); }
+.status-schematic { color: var(--status-model); background: var(--status-model-field); }
+
+.teacher-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 3px 0; }
+.teacher-card { min-width: 0; padding: 5px; border: 1px solid var(--rule); background: var(--panel-light); font-size: 8.35pt; }
+.teacher-card p { margin: 2px 0 0; }
+.boundary-card { border-left: 4px solid var(--institution); }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: 8pt; margin: 3px 0; }
+.data-table caption { margin-bottom: 2px; color: var(--muted); font-size: 7.4pt; text-align: left; }
+.data-table th, .data-table td { padding: 3px 5px; border: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.data-table thead th { background: var(--panel); font-size: 7.6pt; }
+.vocab-table th:first-child { width: 1.28in; }
+/* Standard codes are identifiers and must not break mid-code. */
+.standards-table th[scope="row"] { width: 1.02in; white-space: nowrap; }
+.standards-table td:nth-child(2) { width: .72in; }
+/* Teacher tables are reference matter a teacher scans rather than reads through. */
+.page[data-role="teacher"] .data-table th,
+.page[data-role="teacher"] .data-table td { padding: 1px 3px; }
+.page[data-role="teacher"] .data-table:not(.source-table):not(.analytic-rubric) { font-size: 7.15pt; line-height: 1.08; }
+.page[data-role="teacher"] .procedure { font-size: 8.1pt; }
+.page[data-role="teacher"] .procedure > li { margin: 2px 0; }
+.page[data-role="teacher"] ul > li { margin: 0; }
+.page[data-role="teacher"] p { margin: 2px 0; }
+.source-table { font-size: 6.5pt; line-height: 1.10; }
+.source-table th:first-child { width: 1.5in; }
+/* Only the evidence-architecture table carries a short status column. */
+.evidence-architecture td:nth-child(2) { width: .66in; }
+.data-table.quick-rubric th:first-child { width: 1.3in; }
+.analytic-rubric { font-size: 6.9pt; line-height: 1.15; }
+.analytic-rubric th:first-child { width: 1.02in; }
+.key-matrix { font-size: 7.2pt; }
+.key-matrix th:first-child { width: 1.2in; }
+
+.response, .table-response, .inline-response, .mark-response { min-height: .38in; padding: 4px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--paper); outline: none; }
+.response.short { min-height: .55in; }
+.response.medium { min-height: .95in; }
+.response.roomy { min-height: 1.15in; }
+/* Response sizing. Each fill class is set from the response the task actually
+   asks for, not from the space left on the page. */
+.response.short.fill-question { min-height: .50in; }
+.response.short.fill-boundary { min-height: 1.10in; }
+.response.short.fill-chron { min-height: .80in; }
+.response.short.fill-audit { min-height: .56in; }
+.response.short.fill-finding { min-height: .52in; }
+.response.short.fill-boundary-answer { min-height: .74in; }
+.response.short.fill-worth { min-height: .54in; }
+/* Accessible fills. Every Accessible constructed-response area is at least as tall
+   as its Student counterpart for the same obligation. Matrix cells are set equal
+   across the two editions instead, because the Accessible matrices carry supplied
+   cells and give the released width back to the response columns. */
+.accessible .response.roomy.fill-question { min-height: .50in; }
+.accessible .response.roomy.fill-boundary { min-height: 1.10in; }
+.accessible .response.roomy.fill-chron { min-height: .80in; }
+.accessible .response.roomy.fill-audit { min-height: .86in; }
+.accessible .response.roomy.fill-finding { min-height: .52in; }
+.accessible .response.roomy.fill-boundary-answer { min-height: .74in; }
+.accessible .response.roomy.fill-worth { min-height: .56in; }
+.table-response { display: block; min-height: .95in; }
+.response:focus, .table-response:focus, .inline-response:focus, .mark-response:focus, .id-field:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+/* ── Task 1: the printed glossary and the applied lines ────────────────────
+   The seven definitions are printed, so Task 1 is application rather than recall
+   and no word bank is used. Two columns, because seven definitions in one column
+   would push the applied lines off page 1. */
+.glossary { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; margin: 2px 0 3px; padding: 3px 8px; border: 1px solid var(--rule); background: var(--accent-pale); font-size: 7.5pt; line-height: 1.16; }
+.gl-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px; align-items: baseline; min-width: 0; }
+.glossary dt { font-weight: 800; white-space: nowrap; }
+.glossary dd { margin: 0; color: var(--muted); min-width: 0; }
+.glossary-roomy { font-size: 8pt; line-height: 1.22; gap: 4px 14px; }
+
+/* The term goes on its own line beneath its statement. */
+.term-list { margin: 3px 0 4px; }
+.term-list li { margin: 4px 0; }
+.term-list-roomy li { margin: 8px 0; }
+.inline-response { display: block; min-width: 2.2in; max-width: 2.6in; min-height: .24in; margin-top: 2px; padding: 2px 4px; }
+
+.student-id { display: grid; grid-template-columns: 2.1fr 1.2fr 1fr; gap: 8px; margin-bottom: 6px; }
+.id-field { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px; align-items: end; font-size: 8.2pt; }
+.id-field span { min-height: .22in; padding: 1px 3px; border-bottom: 1px solid var(--ink); }
+
+.mission-title-block { display: grid; grid-template-columns: 4px minmax(0, 1fr) auto; gap: 9px; align-items: center; margin-bottom: 6px; padding-bottom: 5px; border-bottom: 2px solid var(--primary); }
+.mission-rail { align-self: stretch; background: var(--primary); }
+.hero-title { margin: 0; font: 800 21pt/1.05 Arial, sans-serif; letter-spacing: -.01em; }
+.mission-subtitle { margin: 2px 0 0; color: var(--muted); font-size: 8.4pt; }
+.identity-mark, .continuation-identity { display: flex; align-items: center; gap: 6px; }
+.identity-copy { display: flex; flex-direction: column; }
+.institution { display: flex; flex-direction: column; color: var(--institution); font: 800 6.4pt/1.08 monospace; letter-spacing: .07em; text-transform: uppercase; }
+.document-role { margin-top: 2px; font: 700 8pt/1.1 Arial, sans-serif; }
+.continuation-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 5px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); }
+.continuation-copy h1 { margin: 0; font: 800 11.5pt/1.1 Arial, sans-serif; }
+.continuation-role { color: var(--muted); font-size: 7.6pt; }
+.publication-footer { display: flex; justify-content: flex-end; padding-top: 3px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 7pt; }
+
+.task-heading { display: grid !important; grid-template-columns: 20px minmax(0, 1fr); gap: .07in; align-items: start; margin: .045in 0 .03in !important; padding: 0 0 .03in !important; border-bottom: 1px solid var(--rule) !important; }
+.task-heading .ph-icon { width: 20px; height: 20px; margin-top: 1px; color: var(--institution); fill: none; stroke: currentColor; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+.task-heading-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.task-heading .technical-label { color: var(--institution); font: 700 6.7pt/1.05 monospace; letter-spacing: .07em; }
+.task-heading .section-title { font: 800 10.7pt/1.14 Arial, sans-serif; }
+.task-block { margin-top: .07in; break-inside: avoid; page-break-inside: avoid; }
+.task-reference { color: var(--institution); }
+
+/* ── Dossier cards ─────────────────────────────────────────────────────────
+   One card per evidence object. The left rule and the tint follow the card's
+   declared evidence layer, and the printed SOURCE STATUS line carries the same
+   information in words, so nothing depends on the tint. */
+.dossier { display: flex; flex-direction: column; gap: 4px; }
+.dossier-card { padding: 4px 8px; border: 1px solid var(--rule); border-left: 4px solid var(--rule); background: var(--panel-light); font-size: 8.35pt; break-inside: avoid; page-break-inside: avoid; }
+.dossier-card h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0 0 3px; }
+.dossier-card[data-evidence-layer="fictional-case"] { border-left-color: var(--status-fictional); background: var(--status-fictional-field); }
+.dossier-card[data-evidence-layer="real-documented"] { border-left-color: var(--status-documented); background: var(--status-documented-field); }
+.dossier-card[data-evidence-layer="curriculum-model"] { border-left-color: var(--status-model); background: var(--status-model-field); }
+.source-status { color: var(--accent-dark); font: 700 6.6pt/1.15 monospace; letter-spacing: .03em; }
+.dossier-card[data-evidence-layer="real-documented"] .source-status { color: var(--status-documented); }
+.page[data-role="student"] .dossier-card .report-list li { margin: 1px 0; }
+.page[data-role="student"] .dossier-card p { margin: 2px 0; }
+/* The Accessible dossier is spread over more pages, so its cards take the surplus as
+   internal padding and separation rather than leaving it below them. No type size
+   changes and no obligation moves. */
+.accessible .dossier { gap: 7px; }
+.accessible .dossier-card { padding: 6px 10px; line-height: 1.30; }
+.accessible .dossier-card .report-list li { margin: 3px 0; }
+.brief-head { margin: 5px 0 1px; font: 800 8.4pt/1.15 Arial, sans-serif; }
+.brief-cite { margin: 0 0 2px !important; color: var(--muted); font-size: 7.5pt; line-height: 1.16; }
+
+/* ── The marked research interpretation ────────────────────────────────────
+   A result and a proposal are two different things, so the proposal sits inside
+   its own bordered block with its own SOURCE STATUS line rather than as one more
+   bullet in the documented list. The block declares its own evidence layer. */
+.interp-note { margin: 4px 0 3px; padding: 3px 7px; border: 1px dashed var(--status-interpretation); border-left: 4px solid var(--status-interpretation); background: var(--status-interpretation-field); }
+.interp-note .source-status { color: var(--status-interpretation); display: block; margin-bottom: 2px; }
+.interp-note p { margin: 2px 0; }
+
+/* Archive extracts. A fixed-width transcript, printed as the case prints it. */
+.terminal { margin: 3px 0; padding: 4px 6px; border: 1px solid var(--rule); background: var(--paper); font: 7.2pt/1.28 monospace; white-space: pre-wrap; }
+.terminal-title { display: block; margin-bottom: 2px; color: var(--institution); font: 800 6.8pt/1.2 monospace; letter-spacing: .05em; }
+
+.figure.case-figure { margin: 2px 0; padding: 2px; break-inside: avoid; page-break-inside: avoid; }
+.figure.case-figure figcaption { margin-top: 2px; padding-top: 2px; font-size: 7.4pt; color: var(--muted); }
+.figure.case-figure > .source-status { display: block; margin-bottom: 2px; }
+.fig-meta { display: block; margin-bottom: 2px; color: var(--accent-dark); font: 700 6.2pt/1.25 monospace; letter-spacing: .03em; }
+
+/* ── Figure 1 — the fictional vault mechanism ──────────────────────────────
+   A numbered vertical chain, not a picture of an organism. The case's mechanism
+   is a sequence of assertions, so the schematic is a sequence of numbered steps
+   with a printed arrow between them; every step prints its own number and its own
+   sentence, so the figure survives grayscale and photocopy with nothing lost. The
+   rule below it declares the figure fictional in words on the page. */
+.mechanism { padding: 2px 0 0; }
+.mech-list { margin: 0; padding: 0; list-style: none; }
+.mech-list li { margin: 0; }
+.mech-node { display: grid; grid-template-columns: .26in minmax(0, 1fr); gap: 7px; align-items: start; padding: 3px 5px; border: 1px solid var(--ink); background: var(--paper); font-size: 7.4pt; line-height: 1.18; }
+.mn-step { width: .26in; border: 1px solid var(--ink); background: var(--accent-pale); font: 800 7.4pt/1.5 Arial, sans-serif; text-align: center; }
+.mn-what { min-width: 0; }
+.mech-end { border-width: 2px; background: var(--panel-light); }
+.mech-link { display: flex; align-items: center; padding: 0 5px 0 .1in; }
+.ml-arrow { color: var(--institution); font-size: 9pt; line-height: 1.1; }
+.mech-rule { margin: 4px 0 0 !important; padding: 3px 6px; border: 1px solid var(--institution); border-left: 4px solid var(--institution); background: var(--accent-pale); font-size: 7.4pt; }
+
+/* ── Figure 2 — the policy chronology rail ─────────────────────────────────
+   Six dated stops in one column. The disputed band sits beneath the rail in the
+   SAME chrome as the rail itself — same border weight, same neutral field — so
+   that nothing about the styling tells a learner whether the disputed claim is
+   true. The only thing that marks it is the word DISPUTED PLACEMENT, which is a
+   statement about the state of the question and not about the answer. */
+.chron { padding: 2px 0 0; }
+.chron-list { margin: 0; padding: 0; list-style: none; }
+.chron-list li { margin: 0; }
+.chron-node { display: grid; grid-template-columns: .52in minmax(0, 1fr); gap: 7px; align-items: baseline; padding: 2px 5px; border: 1px solid var(--ink); border-bottom: 0; background: var(--paper); font-size: 7.4pt; line-height: 1.18; }
+.chron-list > .chron-node:last-child { border-bottom: 1px solid var(--ink); }
+.cn-year { font: 800 8pt/1.2 monospace; color: var(--institution); }
+.cn-what { min-width: 0; }
+.chron-end { background: var(--panel-light); }
+.chron-disputed { margin-top: 4px; padding: 3px 6px; border: 1px solid var(--ink); background: var(--paper); font-size: 7.4pt; }
+.chron-disputed p { margin: 1px 0; }
+.cd-tag { display: inline-block; margin-bottom: 1px; padding: 0 4px; border: 1px solid var(--ink); font: 700 6.2pt/1.5 monospace; letter-spacing: .04em; }
+.chron-rule { margin: 4px 0 0 !important; padding: 3px 6px; border: 1px solid var(--institution); border-left: 4px solid var(--institution); background: var(--accent-pale); font-size: 7.4pt; }
+
+/* ── Figure 3 — the three candidate records ────────────────────────────────
+   Three cards of identical chrome, in source order rather than in any order that
+   could hint at a verdict. Each prints its own claim and the sources that can test
+   it; none carries a mark, a tint or a border weight the others do not. */
+.records { padding: 2px 0 0; }
+.rec-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.rec-cards li { margin: 0; }
+.rec-card { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 3px 4px; border: 1px solid var(--ink); background: var(--paper); font-size: 6.8pt; line-height: 1.16; }
+.rc-tag { font: 700 6.1pt/1.2 monospace; letter-spacing: .04em; color: var(--institution); }
+.rc-name { font: 800 7.2pt/1.15 Arial, sans-serif; }
+.rc-claim { color: var(--ink); }
+.rc-test { margin-top: auto; padding-top: 2px; color: var(--muted); font: 700 6pt/1.2 monospace; }
+.rc-rule { margin: 4px 0 0 !important; padding: 3px 6px; border: 1px solid var(--institution); border-left: 4px solid var(--institution); background: var(--accent-pale); font-size: 7.4pt; }
+
+/* ── Figure 4 — the analogy boundary panel ─────────────────────────────────
+   Two columns with two printed headings. The panel prints the KINDS of statement
+   each side can carry and deliberately not the case-specific answers, so it frames
+   Task 8 without supplying it. Both columns carry the same border weight; the
+   heading is what separates them. */
+.boundary { padding: 2px 0 0; }
+.bd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.bd-col { min-width: 0; padding: 3px 5px; border: 1px solid var(--ink); background: var(--paper); font-size: 7.2pt; line-height: 1.16; }
+.bd-head { display: block; margin-bottom: 2px; padding-bottom: 2px; border-bottom: 1px solid var(--rule); font: 800 6.8pt/1.2 monospace; letter-spacing: .04em; }
+.bd-can .bd-head { color: var(--status-documented); }
+.bd-cannot .bd-head { color: var(--status-fictional); }
+.bd-list { margin: 0; padding-left: 14px; }
+.bd-list li { margin: 2px 0; }
+.bd-rule { margin: 4px 0 0 !important; padding: 3px 6px; border: 1px solid var(--institution); border-left: 4px solid var(--institution); background: var(--accent-pale); font-size: 7.4pt; }
+
+/* ── The source-status matrix ──────────────────────────────────────────────*/
+.status-matrix th:first-child { width: 1.15in; }
+.status-matrix th[scope="col"]:nth-child(2) { width: .95in; }
+.status-matrix td { padding: 1px 4px; }
+.status-matrix .sm-which { min-height: .46in; font-size: 7.6pt; }
+.status-matrix .sm-cell { min-height: .98in; }
+.accessible .status-matrix .sm-cell { min-height: .52in; }
+.accessible-matrix.status-matrix th[scope="col"]:nth-child(2) { width: .88in; }
+
+/* ── The chronology build ──────────────────────────────────────────────────*/
+.chron-build th:first-child { width: .48in; }
+.chron-build th[scope="col"]:nth-child(3) { width: 1.65in; }
+.chron-build td { padding: 2px 4px; }
+.chron-build .cb-cell { min-height: .42in; }
+.accessible .chron-build .cb-cell { min-height: .46in; }
+
+/* ── The four-check audit ──────────────────────────────────────────────────*/
+.audit-table th:first-child { width: 1.02in; }
+.audit-table th[scope="col"]:nth-child(2) { width: 2.35in; }
+.audit-table td { padding: 2px 4px; }
+.audit-table .au-cell { min-height: .52in; }
+.accessible .audit-table .au-cell { min-height: .92in; }
+
+/* ── The three-record test ─────────────────────────────────────────────────*/
+.records-table th:first-child { width: 1.15in; }
+.records-table td { padding: 2px 4px; }
+.records-table .rt-cell { min-height: .60in; }
+.accessible .records-table .rt-cell { min-height: .86in; }
+.ct-rule { margin: 3px 0 !important; padding: 3px 6px; border: 1px solid var(--institution); border-left: 4px solid var(--institution); background: var(--accent-pale); font-size: 7.8pt; }
+
+.src-note { display: block; margin-top: 1px; color: var(--muted); font: 700 6.4pt/1.2 monospace; }
+.model-row .prefilled, .prefilled { background: var(--neutral-field); font-size: 7.4pt; }
+.model-example { display: inline-block; margin-left: 3px; padding: 0 3px; border: 1px solid var(--record-cyan); color: var(--record-cyan); font: 700 6.1pt/1.4 monospace; letter-spacing: .04em; }
+
+/* ── Compact judgment slots ────────────────────────────────────────────────*/
+.rail-marker { display: grid; grid-template-columns: minmax(0, 1fr) 1.15in; gap: 8px; align-items: center; padding: 1px 0; }
+.rail-marker .response-label { margin: 0; }
+.mark-response { display: inline-block; min-height: .3in; padding: 2px 4px; }
+.mark-response.wide { min-width: 1.15in; }
+.count-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 30px; margin: 2px 0; }
+.count-grid .rail-marker { grid-template-columns: auto minmax(0, 1.15in); }
+
+/* ── The policy-record finding ─────────────────────────────────────────────
+   Part A carries five numbered obligations, each with its own tag, so the parts
+   stay separately visible and separately scorable. This is deliberately not a
+   canonical CER: the chronology, the rejection and the limitation are three of the
+   five, and a claim/evidence/reasoning frame would fold them into one. Part B is a
+   SEPARATE bordered finding with its own title, because the two truth layers must
+   remain visibly as well as semantically apart. */
+.finding { margin: 3px 0; padding: 2px 4px; border: 1px solid var(--rule); border-left: 4px solid var(--institution); background: var(--panel-light); }
+.finding-title { display: block; margin-bottom: 2px; color: var(--institution); font: 800 7.2pt/1.2 monospace; letter-spacing: .05em; }
+.ex-item { display: grid; grid-template-columns: .24in minmax(0, 1fr); gap: 5px; margin: 0; }
+.ex-tag { align-self: start; width: .24in; border: 1px solid var(--ink); background: var(--accent-pale); font: 800 8pt/1.5 Arial, sans-serif; text-align: center; }
+.ex-body { min-width: 0; }
+.ex-body .response-label { margin: 0 0 1px; }
+.memo-frame { display: inline-block; margin: 0 0 0 2px; padding: 0 5px; border-left: 3px solid var(--secondary); background: var(--paper); font: italic 7.4pt/1.18 Arial, sans-serif; }
+.accessible .finding { padding: 1px 4px; }
+.boundary-finding { border-left-color: var(--status-documented); }
+.boundary-finding .finding-title { color: var(--status-documented); }
+.bd-answer { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.bd-answer-col { min-width: 0; }
+.bd-answer-col .response-label { margin: 0 0 1px; }
+
+/* ── Answer Key ────────────────────────────────────────────────────────────*/
+.key-note { margin: 3px 0; font-size: 7.9pt; }
+.answer-block { margin: 4px 0; padding: 5px 8px; border: 1px solid var(--rule); border-left: 4px solid var(--secondary); background: var(--panel-light); font-size: 8.2pt; }
+.answer-block p { margin: 3px 0; }
+.answer-list { margin: 0; padding-left: 18px; }
+.answer-list li { margin: 3px 0; }
+.answer-block .data-table { margin: 3px 0; background: var(--paper); }
+
+/* ── Teacher procedure ─────────────────────────────────────────────────────*/
+.procedure { padding-left: 18px; font-size: 8.3pt; }
+.procedure > li { margin: 4px 0; }
+.procedure p { margin: 2px 0 0; }
+.fallback-map li { margin: 2px 0; }
+
+/* ── Grayscale ─────────────────────────────────────────────────────────────
+   Nothing in this package depends on hue, so grayscale removes decoration and not
+   information. The four status chips, every SOURCE STATUS line, the numbered step
+   in each stage of Figure 1, the year on each stop of Figure 2, the DISPUTED
+   PLACEMENT tag, the claim and test line in each card of Figure 3, both headings
+   in Figure 4, the GIVEN and WORKED EXAMPLE markers and the five printed rules are
+   all words or numbers, and all survive. The border weights that distinguish the
+   final mechanism stage and the final chronology stop are geometry, not colour. */
+.grayscale .status-chip,
+.grayscale .model-example,
+.grayscale .cd-tag { color: var(--ink); border-color: var(--ink); background: var(--neutral-field); }
+.grayscale .dossier-card[data-evidence-layer="fictional-case"],
+.grayscale .dossier-card[data-evidence-layer="real-documented"],
+.grayscale .dossier-card[data-evidence-layer="curriculum-model"] { background: var(--panel-light); border-left-color: var(--ink); }
+.grayscale .interp-note { background: var(--neutral-field); border-color: var(--ink); }
+.grayscale .dossier-card[data-evidence-layer="real-documented"] .source-status,
+.grayscale .interp-note .source-status,
+.grayscale .source-status,
+.grayscale .fig-meta,
+.grayscale .src-note,
+.grayscale .cn-year,
+.grayscale .ml-arrow,
+.grayscale .rc-tag,
+.grayscale .bd-can .bd-head,
+.grayscale .bd-cannot .bd-head { color: var(--ink); }
+.grayscale .boundary-finding { border-left-color: var(--ink); }
+.grayscale .boundary-finding .finding-title { color: var(--ink); }

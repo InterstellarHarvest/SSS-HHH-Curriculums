@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "caseId": "HHH-C2-CASE11",
+  "edition": "accessible",
+  "stepPx": 4,
+  "areas": [
+    {
+      "id": "HHH-C2-CASE11:accessible:t2:a2-question",
+      "persistId": "a2-question",
+      "pageId": "accessible-bloom-06",
+      "taskId": 2,
+      "label": "Accessible Task 2 the record question this case has to answer",
+      "minPx": 48,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CASE11:accessible:t2:a2-check",
+      "persistId": "a2-check",
+      "pageId": "accessible-bloom-06",
+      "taskId": 2,
+      "label": "Accessible Task 2 one thing to check about a policy record and why it matters",
+      "minPx": 48,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CASE11:accessible:t2:a2-provisional",
+      "persistId": "a2-provisional",
+      "pageId": "accessible-bloom-06",
+      "taskId": 2,
+      "label": "Accessible Task 2 provisional reading and what would change it",
+      "minPx": 48,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CASE11:accessible:t3:a3-boundary",
+      "persistId": "a3-boundary",
+      "pageId": "accessible-bloom-06",
+      "taskId": 3,
+      "label": "Accessible Task 3 the two-layer rule stated in both directions",
+      "minPx": 104,
+      "maxPx": 340
+    },
+    {
+      "id": "HHH-C2-CASE11:accessible:t4:a4-order",
+      "persistId": "a4-order",
+      "pageId": "accessible-bloom-07",
+      "taskId": 4,
+      "label": "Accessible Task 4 which came first, ratification or diagnosis, and how many years apart",
+      "minPx": 76,
+      "maxPx": 300
+    },
+    {
+      "id": "HHH-C2-CASE11:accessible:t4:a4-after",
+      "persistId": "a4-after",
+      "pageId": "accessible-bloom-07",
+      "taskId": 4,
+      "label": "Accessible Task 4 one thing that happened after 2288 and why the record could not have recorded it",
+      "minPx": 76,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CASE11:accessible:t5:a5-appearance",
+      "persistId": "a5-appearance",
+      "pageId": "accessible-bloom-08",
+      "taskId": 5,
+      "label": "Accessible Task 5 why the record's appearance is not one of the four checks",
+      "minPx": 80,
+      "maxPx": 340
+    },
+    {
+      "id": "HHH-C2-CASE11:accessible:t7:a7-record",
+      "persistId": "a7-record",
+      "pageId": "accessible-bloom-10",
+      "taskId": 7,
+      "label": "Accessible Task 7 the best-supported record and what it says happened",
+      "minPx": 48,
+      "maxPx": 300
+    },
+    {
+      "id": "HHH-C2-CASE11:accessible:t7:a7-chronology",
+      "persistId": "a7-chronology",
+      "pageId": "accessible-bloom-10",
+      "taskId": 7,
+      "label": "Accessible Task 7 the chronology that explains why the Protocol changed",
+      "minPx": 48,
+      "maxPx": 300
+    },
+    {
+      "id": "HHH-C2-CASE11:accessible:t7:a7-sources",
+      "persistId": "a7-sources",
+      "pageId": "accessible-bloom-10",
+      "taskId": 7,
+      "label": "Accessible Task 7 at least two case sources and what each adds",
+      "minPx": 48,
+      "maxPx": 300
+    },
+    {
+      "id": "HHH-C2-CASE11:accessible:t7:a7-rejection",
+      "persistId": "a7-rejection",
+      "pageId": "accessible-bloom-10",
+      "taskId": 7,
+      "label": "Accessible Task 7 one rejected competing record and the evidence that rejects it",
+      "minPx": 48,
+      "maxPx": 300
+    },
+    {
+      "id": "HHH-C2-CASE11:accessible:t7:a7-limitation",
+      "persistId": "a7-limitation",
+      "pageId": "accessible-bloom-10",
+      "taskId": 7,
+      "label": "Accessible Task 7 one thing the evidence does not settle",
+      "minPx": 48,
+      "maxPx": 300
+    },
+    {
+      "id": "HHH-C2-CASE11:accessible:t8:a8-supports",
+      "persistId": "a8-supports",
+      "pageId": "accessible-bloom-10",
+      "taskId": 8,
+      "label": "Accessible Task 8 one supportable finding from the documented real-world research",
+      "minPx": 68,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CASE11:accessible:t8:a8-not-proven",
+      "persistId": "a8-not-proven",
+      "pageId": "accessible-bloom-10",
+      "taskId": 8,
+      "label": "Accessible Task 8 one thing the research does not prove about the fictional karreth case and why",
+      "minPx": 68,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CASE11:accessible:t8:a8-worth",
+      "persistId": "a8-worth",
+      "pageId": "accessible-bloom-10",
+      "taskId": 8,
+      "label": "Accessible Task 8 what a real analogy is still worth to a reader of a fictional case",
+      "minPx": 52,
+      "maxPx": 320
+    }
+  ],
+  "lockedAreas": [
+    {
+      "persistId": "a-name",
+      "reason": "identity"
+    },
+    {
+      "persistId": "a-date",
+      "reason": "identity"
+    },
+    {
+      "persistId": "a-class",
+      "reason": "identity"
+    },
+    {
+      "persistId": "a1-term-1",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-2",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-3",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-4",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-5",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-6",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a3-r1-can",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a3-r1-cannot",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a3-r2-can",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a3-r2-cannot",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a3-r3-can",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a3-r3-cannot",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a4-src-2",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a4-src-4",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a5-scope",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a5-chronology",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a5-corroboration",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a6-r1-for",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a6-r1-against",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a6-r2-against",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a6-r3-for",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a6-r3-against",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a6-best",
+      "reason": "compact-answer"
+    }
+  ],
+  "overrides": {},
+  "student": {
+    "edition": "student",
+    "areas": [
+      {
+        "id": "HHH-C2-CASE11:student:t2:t2-question",
+        "persistId": "t2-question",
+        "pageId": "student-bloom-03",
+        "taskId": 2,
+        "label": "Task 2 the record question this case has to answer",
+        "minPx": 48,
+        "maxPx": 300
+      },
+      {
+        "id": "HHH-C2-CASE11:student:t2:t2-check",
+        "persistId": "t2-check",
+        "pageId": "student-bloom-03",
+        "taskId": 2,
+        "label": "Task 2 one thing to check about a policy record and why it matters",
+        "minPx": 48,
+        "maxPx": 300
+      },
+      {
+        "id": "HHH-C2-CASE11:student:t2:t2-provisional",
+        "persistId": "t2-provisional",
+        "pageId": "student-bloom-03",
+        "taskId": 2,
+        "label": "Task 2 provisional reading and what would change it",
+        "minPx": 48,
+        "maxPx": 300
+      },
+      {
+        "id": "HHH-C2-CASE11:student:t3:t3-boundary",
+        "persistId": "t3-boundary",
+        "pageId": "student-bloom-05",
+        "taskId": 3,
+        "label": "Task 3 the two-layer rule stated in both directions",
+        "minPx": 104,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CASE11:student:t4:t4-order",
+        "persistId": "t4-order",
+        "pageId": "student-bloom-06",
+        "taskId": 4,
+        "label": "Task 4 which came first, ratification or diagnosis, and how many years apart",
+        "minPx": 76,
+        "maxPx": 280
+      },
+      {
+        "id": "HHH-C2-CASE11:student:t4:t4-after",
+        "persistId": "t4-after",
+        "pageId": "student-bloom-06",
+        "taskId": 4,
+        "label": "Task 4 one thing that happened after 2288 and why the record could not have recorded it",
+        "minPx": 76,
+        "maxPx": 300
+      },
+      {
+        "id": "HHH-C2-CASE11:student:t5:t5-appearance",
+        "persistId": "t5-appearance",
+        "pageId": "student-bloom-07",
+        "taskId": 5,
+        "label": "Task 5 why the record's appearance is not one of the four checks",
+        "minPx": 52,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CASE11:student:t7:t7-record",
+        "persistId": "t7-record",
+        "pageId": "student-bloom-08",
+        "taskId": 7,
+        "label": "Task 7 the best-supported record and what it says happened",
+        "minPx": 48,
+        "maxPx": 280
+      },
+      {
+        "id": "HHH-C2-CASE11:student:t7:t7-chronology",
+        "persistId": "t7-chronology",
+        "pageId": "student-bloom-08",
+        "taskId": 7,
+        "label": "Task 7 the chronology that explains why the Protocol changed",
+        "minPx": 48,
+        "maxPx": 280
+      },
+      {
+        "id": "HHH-C2-CASE11:student:t7:t7-sources",
+        "persistId": "t7-sources",
+        "pageId": "student-bloom-08",
+        "taskId": 7,
+        "label": "Task 7 at least two case sources and what each adds",
+        "minPx": 48,
+        "maxPx": 280
+      },
+      {
+        "id": "HHH-C2-CASE11:student:t7:t7-rejection",
+        "persistId": "t7-rejection",
+        "pageId": "student-bloom-08",
+        "taskId": 7,
+        "label": "Task 7 one rejected competing record and the evidence that rejects it",
+        "minPx": 48,
+        "maxPx": 280
+      },
+      {
+        "id": "HHH-C2-CASE11:student:t7:t7-limitation",
+        "persistId": "t7-limitation",
+        "pageId": "student-bloom-08",
+        "taskId": 7,
+        "label": "Task 7 one thing the evidence does not settle",
+        "minPx": 48,
+        "maxPx": 280
+      },
+      {
+        "id": "HHH-C2-CASE11:student:t8:t8-supports",
+        "persistId": "t8-supports",
+        "pageId": "student-bloom-08",
+        "taskId": 8,
+        "label": "Task 8 one supportable finding from the documented real-world research",
+        "minPx": 68,
+        "maxPx": 300
+      },
+      {
+        "id": "HHH-C2-CASE11:student:t8:t8-not-proven",
+        "persistId": "t8-not-proven",
+        "pageId": "student-bloom-08",
+        "taskId": 8,
+        "label": "Task 8 one thing the research does not prove about the fictional karreth case and why",
+        "minPx": 68,
+        "maxPx": 300
+      },
+      {
+        "id": "HHH-C2-CASE11:student:t8:t8-worth",
+        "persistId": "t8-worth",
+        "pageId": "student-bloom-08",
+        "taskId": 8,
+        "label": "Task 8 what a real analogy is still worth to a reader of a fictional case",
+        "minPx": 52,
+        "maxPx": 300
+      }
+    ],
+    "lockedAreas": [
+      {
+        "persistId": "student-name",
+        "reason": "identity"
+      },
+      {
+        "persistId": "student-date",
+        "reason": "identity"
+      },
+      {
+        "persistId": "student-class",
+        "reason": "identity"
+      },
+      {
+        "persistId": "t1-term-1",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-2",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-3",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-4",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-5",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-6",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t3-r1-which",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-r1-can",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-r1-cannot",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-r2-which",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-r2-can",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-r2-cannot",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-r3-which",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-r3-can",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-r3-cannot",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-r4-which",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-r4-can",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-r4-cannot",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t4-src-1",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t4-src-2",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t4-src-3",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t4-src-4",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t5-provenance",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t5-scope",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t5-chronology",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t5-corroboration",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t6-r1-for",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t6-r1-against",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t6-r2-for",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t6-r2-against",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t6-r3-for",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t6-r3-against",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t6-best",
+        "reason": "compact-answer"
+      }
+    ],
+    "overrides": {}
+  }
+}
