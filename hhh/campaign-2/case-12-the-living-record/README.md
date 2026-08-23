@@ -18,7 +18,7 @@ scientific-claim audit**. Its culminating product is a **Qualified Evidence-Stat
 visibly separate parts. Produced against curriculum main
 `1db5509724687964023a0f2038e164424f591fe9` and the approved Blueprint.
 
-Roles and page counts: Student 14 · Teacher 7 · Answer Key 5 · Accessible 14.
+Roles and page counts: Student 14 · Teacher 7 · Answer Key 5 · Accessible 15.
 
 ## Candidate state
 
@@ -120,7 +120,7 @@ narrowed or removed rather than filled from general knowledge.
 | --- | --- | --- |
 | G | Karst, Jones & Hoeksema, "Positive citation bias and overinterpreted results lead to misinformation on common mycorrhizal networks in forests", *Nature Ecology & Evolution* 7(4): 501–511 (2023), DOI `10.1038/s41559-023-01986-1` | Crossref work record and Europe PMC core record; author list, journal, volume, issue, pages and year read directly |
 | H | Merckx, Gomes, Wang, Verbeek, Jacquemyn, Zahn, Gebauer & Bidartondo, "Mycoheterotrophy in the wood-wide web", *Nature Plants* 10(5): 710–718 (2024), DOI `10.1038/s41477-024-01677-0` | Crossref work record and Europe PMC core record; complete eight-author list read directly |
-| F2 | Strullu-Derrien, Wightman, McDonnell, Evans, Fercoq, Kenrick, Ferrari & Schornack, "An arbuscular mycorrhiza from the 407-million-year-old Windyfield Chert identified through advanced fluorescence and Raman imaging", *New Phytologist* 249(1): 448–459 (2026), DOI `10.1111/nph.70655` | PubMed record 41222019 and the open-access full text at PMC12676081 (CC BY); abstract and body read for the certified claims |
+| F2 | Strullu-Derrien, Wightman, McDonnell, Gareth Evans, Fercoq, Kenrick, Ferrari & Schornack, "An arbuscular mycorrhiza from the 407-million-year-old Windyfield Chert identified through advanced fluorescence and Raman imaging", *New Phytologist* 249(1): 448–459 (2026), DOI `10.1111/nph.70655` | PubMed record 41222019 and the open-access full text at PMC12676081 (CC BY); abstract and body read for the certified claims |
 | F3 | Strullu-Derrien, Selosse, Kenrick & Martin, "The origin and evolution of mycorrhizal symbioses: from palaeomycology to phylogenomics", *New Phytologist* 220(4): 1012–1030 (2018), DOI `10.1111/nph.15076` | Europe PMC core record (PMID 29573278); published summary and section list read directly |
 
 The per-claim certification — what each source supports, what it does not support, and the mandatory
@@ -153,20 +153,29 @@ evidence.
 | Item | Handling |
 | --- | --- |
 | The brief locked a **three-source** minimum core estate (H17, H18, H19) | **One source was added**: Strullu-Derrien et al. 2018. It is genuinely necessary, and the necessity is documented below. |
-| The runtime fun fact says "likely more than 450 million years ago, a date scientists infer rather than observe" | The packet certifies that an earlier, inferred chronology exists and how it is reached, and **prints no numeric inferred origin date in any role**, because no source in the certified estate establishes a figure. Figure 1 draws the inferred interval deliberately open-ended and says so in words. |
+| The runtime fun fact says "likely more than 450 million years ago, a date scientists infer rather than observe" | The packet certifies **how deep-time inference is constructed when the fossil record is sparse**, and **prints no numeric inferred origin date in any role**, because no source in the certified estate establishes a figure. Figure 1 draws the inferred interval deliberately open-ended and says so in words. |
+| The candidate additionally printed the proposition *the partnership is older than the oldest fossil that preserves it* | **Withdrawn.** The certified estate supports the method of reconstruction, not that comparative-age statement. Every role now prints the method claim instead, the 2018 review carries the proposition on its limitation side, and `deepTimeBoundary.inferredSide.withdrawnClaim` records the withdrawal. |
 
-**Why the fourth source was necessary.** The locked design requires the curriculum to teach that the
-earlier origin is *inference* and to keep it visibly separate from the 407 Ma fossil. The three locked
-core sources do not support the inference side of that distinction: H17 and H18 address common
-mycorrhizal networks rather than deep-time chronology, and H19 establishes the fossil and states that
-the geological record is sparse but does not set out the phylogenetic basis of the earlier chronology.
-Without a fourth certified source the packet would have had to drop the inference half of Task 3,
-which the locked design forbids, or assert it from general knowledge, which the brief forbids. This
-review is the minimal addition that closes the gap: same lead author as the certified fossil source,
-same journal, peer-reviewed, and carrying a dedicated section on the limits of palaeontological versus
-genetic approaches. It is used for exactly one purpose and no other claim rests on it. **Adding it to
-Case 12's certified estate does not amend the frozen audit bibliography, and nothing here claims that
-it does.**
+**Why the fourth source was necessary, and exactly what it is allowed to do.** The locked design
+requires the curriculum to teach that deep-time reconstruction is *inference* and to keep it visibly
+separate from the 407 Ma fossil. The three locked core sources do not support the inference side of
+that distinction: H17 and H18 address common mycorrhizal networks rather than deep time, and H19
+establishes the fossil and states that the geological record is sparse but does not set out the
+phylogenetic basis of the reconstruction. Without a fourth certified source the packet would have had
+to drop the inference half of Task 3, which the locked design forbids, or assert it from general
+knowledge, which the brief forbids. This review is the minimal addition that closes the gap: same lead
+author as the certified fossil source, same journal, peer-reviewed, and carrying a dedicated section
+on the limits of palaeontological versus genetic approaches.
+
+**Its role is narrowly locked to one proposition class: how deep-time inference is constructed when
+the fossil record is sparse.** It may support that the fossil record is sparse and incomplete, that a
+chronology cannot be read from one specimen alone, that researchers combine palaeontological evidence
+with calibrated phylogenetic trees and phylogenomic or genomic evidence, and that the resulting
+reconstruction is inference rather than direct observation. **It is not used to print or certify the
+proposition that the partnership is older than the oldest fossil that preserves it**, and no role
+prints that proposition. No other claim in the packet rests on this source. **Adding it to Case 12's
+certified estate does not amend the frozen audit bibliography, and nothing here claims that it
+does.**
 
 ## Structure
 
@@ -192,6 +201,24 @@ hidden multiple-choice item and would penalise the exact gap the sequence exists
 **omitted from the Answer Key without renumbering**, is addressed there by an explicit printed note
 saying so and why, and every later Answer Key section keeps its Student task number and exact visible
 title. The Teacher Guide carries the guidance for reading it diagnostically.
+
+**That sequence is now identical in both learner editions and is asserted structurally.** The
+Accessible edition previously placed Task 2 *after* the real-science brief and below Figure 2, so the
+learner was shown the two-claims figure — which qualifies the very question Task 2 asks — before
+recording an initial position. Task 2 now sits after the optional-context card that closes the
+fictional dossier and before the first real-science source card in both editions, and the scoped
+validator asserts that ordering from the markup anchors (the optional-context container, the first card
+carrying a real-world evidence layer, the two real-science figures) rather than from page numbers.
+
+### No learner-facing grading commentary
+
+Under `CONTENT_ORDERING_AND_ACCESSIBLE_FLOW v1.0.2`, read strictly, **the teacher controls grading**,
+so no Student or Accessible surface explains a task's assessment status. The learner pages carry
+instructional use — *there is no right answer here*, *this card is optional*, *nothing on these pages
+depends on it* — and nothing about scoring. The formal diagnostic and not-assessed statuses live in the
+task registry, the Teacher Edition and internal metadata. A closed negative class in the scoped
+validator scans **rendered learner text only**, so production-only metadata that legitimately records
+those statuses is untouched.
 
 ### CER is deliberately not used
 
@@ -224,31 +251,74 @@ assessed.
 
 ### Role page counts
 
-Student 14 · Teacher 7 · Answer Key 5 · Accessible 14. Teacher holds its seven contract functions on
+Student 14 · Teacher 7 · Answer Key 5 · Accessible 15. Teacher holds its seven contract functions on
 seven pages, and the Answer Key holds five.
 
-**The learner counts are materially above the design brief's targets of approximately 8 and 10, and
-that is flagged here rather than hidden.** Every page was measured, not estimated: each role was
-rendered in the editor and each page's content height read directly, then the editions were
-repaginated from those measurements. The counts are what the locked design produces.
+**These counts are a measured result, not a target and not "what the locked design produces".** Every
+page in every role was rendered in the editor at print geometry and its content height read directly
+from the browser. The usable content band is **840 px**; a page fits when its rendered content height
+is at or below that. The measured fill after this remediation is:
 
-Three things drive them. First, the dossier is large: nine printed source cards per learner edition,
-one of which (Source F) carries three separately statused blocks, plus four figures — roughly half as
-much source material again as the eight-page precedent case. Second, **a task is never split across a
-page**, and this case's eight tasks are individually large because the locked architecture requires
-them to be: an eight-source contribution-and-limitation matrix, a ten-claim status convergence, a
-six-statement fossil-and-inference sort, and a six-part culminating finding. Several adjacent task
-pairs come to just over one page together and therefore take two. Third, Accessible response areas are
-never smaller than their Student counterparts, which is a contract obligation rather than a choice.
+| Role | Pages | Fullest page | Tightest margin |
+| --- | --- | --- | --- |
+| Student | 14 | `student-record-10` 807 px | 33 px |
+| Teacher | 7 | `teacher-guide-05` 835 px | 5 px |
+| Answer Key | 5 | `answer-key-03` 822 px | 18 px |
+| Accessible | 15 | `accessible-record-14` 810 px | 30 px |
 
-Content was tightened before repaginating — the source-status notice, the Teacher prose and the Answer
-Key notes were all trimmed, internal padding was reduced, and the culminating finding was rebuilt as a
-two-column grid so it fits one page. **Nothing was compressed merely to reach a target**: no type size
-was reduced below the established body size, no response field was shrunk to buy space, and no
-identity component was altered. Reaching 8 and 10 from here would require removing assessed content or
-shrinking response areas, and both are refused. If the PMO wants the learner editions closer to the
-targets, the decision to make is which locked obligation to reduce, and that is a PMO decision rather
-than an implementation one.
+### What changed, and why the Accessible count moved from 14 to 15
+
+The Accessible edition previously held 14 pages only because **Task 2 shared a page with Figure 2,
+after the real-science brief** — the reasoning-sequence defect this remediation had to correct. Moving
+Task 2 back to its canonical position, after the fictional dossier and before the first real-science
+source card, costs one page, because no adjacent pair of blocks in the corrected order can be merged
+with a safe margin. Every merge that would recover the page was built and measured:
+
+| Candidate merge | Measured content height | Margin | Outcome |
+| --- | --- | --- | --- |
+| Task 4 page + Figure 3 (the independently proposed repack) | **840 px** | **0 px** | **Reverted.** It technically fits and has no safety margin at all. |
+| Real-science part-2 heading + Sources G and H + Figure 2 | 835 px | 5 px | Not taken |
+| Task 1 + case-file heading + Sources A and B | 831 px | 9 px | Not taken |
+| Sources D, E, optional card + Task 2 | 878 px | overflow | Impossible |
+
+A margin under one line of body text is not a safe margin in this repository: content-derived widths
+render measurably narrower on the authoring Mac than on the Linux machines the harness baselines were
+authored on, so a paragraph that fits in *n* lines here can take *n* + 1 lines elsewhere and overflow
+the page. **The Figure 3 repack was therefore implemented, measured at exactly 840/840 and reverted**,
+and the Accessible edition holds 15 pages. Nothing was compressed to avoid the extra page: no type
+size was reduced, no response field was shrunk, no assessed content was removed and no scaffolding was
+deleted.
+
+### Response-space remediation
+
+Student work pages carried large unused regions while several genuinely multi-line writing areas were
+smaller than the response they ask for. Those areas were enlarged; compact fields — classifications,
+verdict selections, status labels and one-line entries — were deliberately left compact.
+
+| Area | Prompt | Before | After | Accessible counterpart |
+| --- | --- | --- | --- | --- |
+| `t3-what-dated`, `t3-why` | what the 407 Ma figure dates; why the origin reading is wrong | 60 px | **72 px** | 79 px |
+| `t5-in-kind` | why the fictional field is different *in kind* | 75 px | **96 px** | 101 px |
+| `t6-r1`–`t6-r4` | a reason **and** the source letter it rests on | 38 px | **48 px** | 52 px (raised from 42 px so Accessible stays the roomier edition) |
+| `t8-reason` | why that status field, from the definition | 50 px | **69 px** | 79 px |
+
+No Accessible area is smaller than its Student counterpart at any of these obligations, and every
+`minPx` floor in `layout-overrides.json` was re-derived from the measured rendered height rather than
+estimated.
+
+### Remaining reserve, and why it is legitimate
+
+Student pages 5, 12 and 14 and Accessible pages 4, 5, 6, 11 and 15 still carry 300–470 px of unused
+height. That reserve is structural, not slack that could be reclaimed: **a task is never split across
+a page**, and this case's tasks, source cards and figures are individually large — an eight-source
+contribution-and-limitation matrix, a ten-claim status convergence, a six-part culminating finding,
+four figures and nine source cards per learner edition. Adjacent pairs come to just over one page
+together and therefore take two. Filling those pages would mean either splitting a task or moving a
+figure away from the source card it is drawn from, and both are refused.
+
+**The learner counts remain materially above the design brief's targets of approximately 8 and 10.**
+Reaching those targets would require removing assessed content or shrinking response areas. Both are
+refused here; which locked obligation to reduce is a PMO decision rather than an implementation one.
 
 ## Figures
 
@@ -272,10 +342,13 @@ printed pages alone; nothing is held back for players, and no task depends on a 
 in play. Eight strands are printed in both learner editions: five reproduce the runtime-required C2 L5
 clues, and three are the real-science brief, which has no runtime counterpart.
 
-**Delegate Ilreth-Mar remains optional and unassessed.** The runtime insight source is retained in both
-learner editions as clearly marked optional context under the printed label `OPTIONAL CONTEXT - NOT
-ASSESSED`, inside a `[data-optional-context]` container, and is **deliberately not elevated** to a
-sixth required curriculum strand. No task obligation, Answer Key exemplar, acceptable-variation note or
+**Delegate Ilreth-Mar remains optional and, in the teacher-facing record, unassessed.** The runtime
+insight source is retained in both learner editions as clearly marked optional context under the
+printed label `OPTIONAL CONTEXT - NOT REQUIRED`, inside a `[data-optional-context]` container, telling
+the learner the instructional fact — the card is optional and nothing on those pages depends on it —
+and no grading policy. The formal not-assessed status lives in the Teacher Edition and the task
+registry, where the teacher who controls grading reads it. The card is **deliberately not elevated**
+to a sixth required curriculum strand. No task obligation, Answer Key exemplar, acceptable-variation note or
 rubric criterion depends on it, and no keyed response is reachable only through it. A learner who
 ignores it entirely can complete every scored obligation. The scoped validator enforces this in both
 directions.
@@ -308,7 +381,7 @@ chunking, accessible-only — enumerated subpart by subpart in `editionResponseC
 | --- | --- | --- |
 | Task 1 definitions repeated beside each statement | accessible-only | removes a memory load, not the application |
 | Task 3 statements and dates supplied | parity | the classification is the assessed work in both editions |
-| Task 4 Source A row modelled, four contribution cells prefilled | declared-reduction | eleven of sixteen cells completed; **every limitation cell remains the learner's** |
+| Task 4 Source A row modelled, four contribution cells prefilled | declared-reduction | **ten of sixteen cells** completed by the learner — three contribution cells and seven limitation cells; **every limitation cell except the worked example's remains the learner's** |
 | Task 5 one fictional and one direct-fossil claim pre-placed | declared-reduction | eight of ten placements remain; every contested placement is the learner's |
 | Task 6 verdict options and reason frames supplied | declared-reduction | every verdict and reason is still written; the corrected restatement is unframed |
 | Task 7 status-specific frames on Parts 1 to 5, plus an out-of-case worked example | chunking / accessible-only | **Part 6 carries no frame** and is written independently |
@@ -329,10 +402,35 @@ controls it must permit.
 2. **Mycorrhiza exists → universal CMN sharing** — established symbiosis asserted as proof of broad interplant exchange.
 3. **Debated → nothing happens** — dispute asserted to mean transfer never occurs.
 4. **407 Ma → exact origin** — direct fossil evidence asserted to be the origin date.
-5. **Inference → direct observation** — the older origin presented as fossil evidence.
+5. **Inference → direct observation** — the reconstructed earlier history presented as fossil evidence.
 6. **Fictional repair → real treatment proof** — cross-zone inoculation asserted as an established real-world intervention.
 7. **Optional game evidence → required curriculum evidence** — Ilreth-Mar silently becoming necessary for a scored answer.
 8. **Case 12 → Capstone lifecycle** — Case 12 records asserting future Capstone or later-unit state.
+
+### Two guards were repaired against reproduced false negatives
+
+A closed class only protects what it actually reaches. Two did not, and both were rebuilt.
+
+**`fossilAgeAsOrigin` now covers every predicate it declares.** The class named *origin, began, begun,
+first appeared, first evolved, first arose, started, came into being*, but a fossil-context carve-out
+re-stated a **shorter** copy of that list, so any collapse reached through *began*, *begun*, *first
+arose*, *started* or *came into being* was silently exempted whenever a fossil word appeared in the
+same sentence. The origin register is now declared **once**, as `ORIGIN_PREDICATE`, and is both the
+class predicate and the only such list; the carve-out is gone, because a sentence that merely dates
+the specimen carries no origin predicate and never reached the class in the first place. Three new
+negative controls — *began*, *first arose*, *started* — are rejected, and the shipped package still
+passes.
+
+**Block-level guards no longer accept a disclaimer from an unrelated sentence.** The 407 fossil-context
+guard skipped any block containing a bare `not` anywhere in it; it now skips only a **declared**
+exemption container (`data-semantic-exemption`, `data-tested-claim`, `data-fictional-data`) or a narrow
+refusal/misconception register. The whole-slope engineered-network guard tested the **whole block** for
+a fiction qualifier; it now tests a bounded local unit — the sentence carrying the claim plus its
+immediate neighbours — which is where a reader actually meets the qualifier. Both reproduced
+false-negative forms are now rejected by their own mutation controls, and the legitimate shipped
+content, whose qualifier genuinely sits in the neighbouring sentence of the same note, still passes.
+
+These remain **bounded closed-class protections and no claim of semantic completeness is made.**
 
 ## Capstone firewall
 

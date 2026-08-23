@@ -150,11 +150,12 @@ html, body { background: var(--neutral-field); color: var(--ink); }
 .response.medium { min-height: .95in; }
 .response.roomy  { min-height: 1.15in; }
 .response.short.fill-provisional { min-height: .58in; }
-.response.short.fill-precise     { min-height: .62in; }
-.response.short.fill-in-kind     { min-height: .78in; }
+.response.short.fill-precise     { min-height: .75in; }
+.response.short.fill-in-kind     { min-height: 1.00in; }
 .response.short.fill-corrected   { min-height: .78in; }
 .response.short.fill-finding     { min-height: .60in; }
 .response.short.fill-transfer    { min-height: .52in; }
+.response.short.fill-transfer-why{ min-height: .72in; }
 .response.medium.fill-transfer   { min-height: .82in; }
 .response.roomy.fill-synthesis   { min-height: 1.55in; }
 
@@ -164,7 +165,7 @@ html, body { background: var(--neutral-field); color: var(--ink); }
 .table-response.cl-cell { min-height: .34in; }
 .table-response.cv-cell { min-height: .28in; }
 .table-response.vd-cell { min-height: .30in; }
-.table-response.rs-cell { min-height: .40in; }
+.table-response.rs-cell { min-height: .50in; }
 
 /* Accessible fills. Every Accessible constructed-response area is at least as
    tall as its Student counterpart for the same obligation; none is smaller. */
@@ -175,7 +176,7 @@ html, body { background: var(--neutral-field); color: var(--ink); }
 .accessible .response.medium.fill-finding     { min-height: .78in; }
 .accessible .response.roomy.fill-synthesis    { min-height: 1.55in; }
 .accessible .table-response.cl-cell { min-height: .38in; }
-.accessible .table-response.rs-cell { min-height: .44in; }
+.accessible .table-response.rs-cell { min-height: .54in; }
 
 /* ── Figure 1 · deep time ────────────────────────────────────────────────────
    The inferred band is dashed and open; the direct band is solid and closed.

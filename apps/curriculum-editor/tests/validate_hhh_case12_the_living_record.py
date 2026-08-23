@@ -115,7 +115,9 @@ SCOPED_VALIDATOR_NAME = "validate_hhh_case12_the_living_record.py"
 OWNER = "Nate / Owner"
 LEARNER_ROLES = ("student", "accessible")
 ALL_ROLES = ("student", "teacher", "answer", "accessible")
-ROLE_PAGES = {"student": 14, "teacher": 7, "answer": 5, "accessible": 14}
+ROLE_PAGES = {"student": 14, "teacher": 7, "answer": 5, "accessible": 15}
+ROLE_LABELS = {"student": "Student", "teacher": "Teacher", "answer": "Answer Key",
+               "accessible": "Accessible"}
 
 # THREE DISTINCT GAME PROVENANCE FACTS.
 GAME_COMMIT = "d9fc16baf272cb543c29cbd0c06ec85efad60be8"
@@ -284,6 +286,48 @@ DEBATE_NEGATION = re.compile(
     r"does not show|does not establish)\b", re.I)
 SOME_SYSTEMS_QUALIFIER = re.compile(
     r"\b(in (?:some|particular|those|these) systems|mycoheterotroph\w*|the systems)\b", re.I)
+# The origin register of the ``fossilAgeAsOrigin`` class, declared ONCE. It is the
+# class predicate, and nothing else may restate a shorter copy of it: the previous form
+# repeated an abbreviated list inside a fossil-context carve-out, so every proposition
+# reached through began / begun / first arose / started / came into being was silently
+# exempted whenever a fossil word appeared anywhere in the same sentence.
+ORIGIN_PREDICATE = re.compile(
+    r"\b(origin|began|begun|first (?:appeared|evolved|arose)|started|"
+    r"came into (?:being|existence))\b", re.I)
+# A block that QUOTES or REFUSES the fossil-as-origin collapse is not asserting it.
+# This is deliberately a narrow refusal/misconception register rather than the global
+# negation list: a bare unrelated "not" elsewhere in a long block must not disable the
+# guard for a collapse asserted in a different sentence of that block.
+REFUSAL_CONTEXT = re.compile(
+    r"\b(refuse\w*|do not credit|misconception|watch for|would be wrong|wrongly|"
+    r"redirect|overstat\w*|dates the fossil|dates the rock|the age of the (?:chert|fossil)|"
+    r"not the (?:origin|beginning)|is not (?:when|the origin|the beginning))\b", re.I)
+
+# CONTENT_ORDERING_AND_ACCESSIBLE_FLOW v1.0.2, read strictly: the teacher controls
+# grading, so no learner-facing surface explains a task's assessment status. A closed
+# negative class - it polices grading-POLICY commentary, never the instructional facts
+# a learner does need ("there is no right answer", "optional", "not required",
+# "nothing on these pages depends on it"), which stay permitted by construction.
+GRADING_COMMENTARY = re.compile(
+    r"\b(not scored|unscored|ungraded|not graded|no marks|not marked|"
+    r"not assessed|unassessed|is not being assessed|for participation only|"
+    r"participation only|does not count towards? (?:your |the )?(?:grade|score|mark)|"
+    r"excluded from (?:correctness )?scoring|will not be (?:scored|graded|marked))\b", re.I)
+# The five real-world evidence layers. The first card carrying any of them is the
+# start of the real-science brief.
+REAL_SCIENCE_LAYERS = ("real-documented", "real-fossil", "real-inferred",
+                       "real-some-systems", "real-debated")
+# The comparative-age proposition this case may not print or certify. The certified
+# estate supports the METHOD of deep-time reconstruction, not this statement.
+WITHDRAWN_DEEP_TIME_CLAIM = re.compile(
+    r"older than (?:the|its|any) (?:oldest )?fossil|"
+    r"(?:partnership|symbiosis|mycorrhizas?) (?:is|was|are|were) older than|"
+    r"began earlier than any fossil", re.I)
+# The verified F2 author list. "Genoveva Evans" was a metadata error in the candidate.
+F2_AUTHORS = ("Strullu-Derrien", "Wightman", "McDonnell", "Gareth Evans", "Fercoq",
+              "Kenrick", "Ferrari", "Schornack")
+F2_RETIRED_GIVEN_NAME = re.compile(r"\bGenoveva\b", re.I)
+
 
 CONCEPTS = {
     "firstGardenAsWildProof": (
@@ -303,8 +347,7 @@ CONCEPTS = {
                    r"does not (?:happen|occur)|do not (?:happen|occur))\b", re.I)),
     "fossilAgeAsOrigin": (
         re.compile(r"\b407\b", re.I),
-        re.compile(r"\b(origin|began|begun|first (?:appeared|evolved|arose)|started|"
-                   r"came into (?:being|existence))\b", re.I)),
+        ORIGIN_PREDICATE),
     "inferenceAsObservation": (
         re.compile(r"\b(inferred|inference|earlier (?:origin|chronology)|older than the oldest fossil)\b", re.I),
         re.compile(r"\b(fossil evidence shows?|the fossil shows?|directly (?:observed|shown|shows?)|"
@@ -354,9 +397,10 @@ def semantic_hits(soup: BeautifulSoup, roles=ALL_ROLES) -> list[tuple[str, str, 
                             continue
                         if not (subject.search(prop) and predicate.search(prop)):
                             continue
-                        if concept == "fossilAgeAsOrigin" and FOSSIL_MARKER.search(prop) \
-                                and not re.search(r"\b(origin|first (?:appeared|evolved))\b", prop, re.I):
-                            continue
+                        # No fossil-context carve-out. The class fires only when an
+                        # ORIGIN_PREDICATE is present, and a sentence that merely dates
+                        # the specimen carries no origin predicate, so the carve-out
+                        # bought nothing and cost the predicates it failed to repeat.
                         if any(q.search(prop) for q in CONCEPT_QUALIFIERS[concept]):
                             continue
                         hits.append((role, concept, prop))
@@ -381,21 +425,36 @@ def p_no_semantic_collapse(soup: BeautifulSoup, registry: dict, package: dict) -
     return not semantic_hits(soup)
 
 
+def _declared_exempt(node) -> bool:
+    """True when this node sits inside a declared semantic-exemption container."""
+    for ancestor in [node, *node.parents]:
+        if getattr(ancestor, "get", None) and (
+                ancestor.get("data-semantic-exemption")
+                or ancestor.get("data-tested-claim")
+                or ancestor.get("data-fictional-data")):
+            return True
+    return False
+
+
 def p_every_407_is_a_fossil_age(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
     """Every printed 407 sits in a block that also names the fossil evidence.
 
     Read at block level, not per sentence: a figure band carries its status label and
     its age in sibling spans, and a note carries its qualifier in the sentence before.
-    A block that negates or quotes the collapse (a named misconception, a refusal
-    floor) is not asserting it and is skipped.
+
+    A block that QUOTES or REFUSES the collapse is not asserting it, but the exemption
+    is tied to a DECLARED exemption container or to the narrow refusal/misconception
+    register - never to a bare unrelated "not" somewhere else in a long block, which
+    is how this guard previously let an unqualified 407 through.
     """
     for role, node, text in blocks_for(soup):
         if "407" not in text:
             continue
-        if NEGATION.search(text):
+        if FOSSIL_MARKER.search(text):
             continue
-        if not FOSSIL_MARKER.search(text):
-            return False
+        if _declared_exempt(node) or REFUSAL_CONTEXT.search(text):
+            continue
+        return False
     return True
 
 
@@ -418,14 +477,25 @@ WHOLE_SLOPE = re.compile(r"\b(whole slope|entire slope|across the (?:whole|entir
 
 
 def p_whole_slope_network_is_engineered(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
-    """Every learner-facing whole-slope claim carries a cultivated/engineered qualifier.
+    """Every learner-facing whole-slope claim carries a cultivated/engineered qualifier
+    IN ITS OWN LOCAL CONTEXT.
 
-    Read at block level: the qualifier legitimately sits in the neighbouring sentence
-    of the same note or figure caption, which is where a reader meets it.
+    The bounded local unit is the sentence carrying the claim plus its immediate
+    neighbours, because the qualifier legitimately sits in the neighbouring sentence of
+    the same note or figure caption, which is where a reader meets it. Testing the whole
+    block instead let a fiction qualifier in an unrelated sentence at the other end of a
+    long note validate an otherwise universal wild-network claim.
     """
     for role, node, text in blocks_for(soup, LEARNER_ROLES):
-        if WHOLE_SLOPE.search(text) and not FICTION_QUALIFIER.search(text):
-            return False
+        if not WHOLE_SLOPE.search(text):
+            continue
+        props = propositions(text)
+        for index, prop in enumerate(props):
+            if not WHOLE_SLOPE.search(prop):
+                continue
+            window = " ".join(props[max(0, index - 1):index + 2])
+            if not FICTION_QUALIFIER.search(window):
+                return False
     return True
 
 
@@ -454,13 +524,26 @@ def p_both_overcorrections_are_tested(soup: BeautifulSoup, registry: dict, packa
 
 
 def p_optional_context_stays_optional(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
-    """Ilreth-Mar is inside [data-optional-context], labelled, and absent from the Answer Key."""
+    """Ilreth-Mar is inside [data-optional-context], labelled, and absent from the Answer Key.
+
+    The learner-facing label states the INSTRUCTIONAL fact - the card is optional, and
+    nothing in the required work depends on it - and carries no grading-policy
+    commentary. The formal not-assessed status lives in the Teacher Edition and the task
+    registry, which this predicate still requires. Removing the words "NOT ASSESSED"
+    from the learner page weakens nothing: the firewall below is unchanged.
+    """
     marker = re.compile(r"ilreth", re.I)
     for role in LEARNER_ROLES:
         containers = [n for p in pages_for(soup, role) for n in p.select("[data-optional-context]")]
         if not containers:
             return False
-        if not any("NOT ASSESSED" in c.get_text(" ", strip=True).upper() for c in containers):
+        if not any("OPTIONAL CONTEXT - NOT REQUIRED" in c.get_text(" ", strip=True).upper()
+                   for c in containers):
+            return False
+        if not any("nothing on these pages depends on it"
+                   in _prose(c.get_text(" ", strip=True)) for c in containers):
+            return False
+        if any(GRADING_COMMENTARY.search(c.get_text(" ", strip=True)) for c in containers):
             return False
         for page in pages_for(soup, role):
             for node in page.find_all(PARAGRAPH_TAGS):
@@ -481,6 +564,140 @@ def p_optional_context_stays_optional(soup: BeautifulSoup, registry: dict, packa
                 return False
     dep = registry.get("runtimeDependency", {}).get("optionalRuntimeSourceNotElevated", {})
     return dep.get("curriculumStatus") == "OPTIONAL_UNASSESSED"
+
+
+
+def p_learner_roles_carry_no_grading_commentary(soup: BeautifulSoup, registry: dict,
+                                                package: dict) -> bool:
+    """No Student or Accessible surface explains a task's grading status.
+
+    Only RENDERED learner text is scanned, so the formal assessment status held in the
+    task registry, the Teacher Edition and internal metadata is untouched - which is
+    where it belongs, because the teacher controls grading.
+    """
+    for role in LEARNER_ROLES:
+        if GRADING_COMMENTARY.search(role_text(soup, role)):
+            return False
+    return True
+
+
+def _page_index(soup: BeautifulSoup, role: str, node) -> int:
+    pages = pages_for(soup, role)
+    for index, page in enumerate(pages):
+        if node is page or page in node.parents:
+            return index
+    return -1
+
+
+def p_task_two_precedes_the_real_science_brief(soup: BeautifulSoup, registry: dict,
+                                               package: dict) -> bool:
+    """In BOTH learner roles Task 2 sits after the fictional dossier and before the
+    first real-science source card, in document order and on an earlier page.
+
+    Asserted structurally rather than against historical page numbers: the anchors are
+    the optional-context container that closes the fictional dossier, the first card
+    carrying a real-world evidence layer, and the two real-science figures.
+    """
+    for role in LEARNER_ROLES:
+        sequence = [n for page in pages_for(soup, role) for n in page.descendants
+                    if getattr(n, "get", None)]
+        task_two = next((n for n in sequence
+                         if n.get("data-shell-task-heading") == NON_KEYED_TASK), None)
+        optional = [n for n in sequence if n.get("data-optional-context")]
+        real_cards = [n for n in sequence
+                      if n.get("data-evidence-layer") in REAL_SCIENCE_LAYERS]
+        real_figures = [n for n in sequence if n.get("data-deep-time-contract")
+                        or n.get("data-two-claims-contract")]
+        if task_two is None or not optional or not real_cards or not real_figures:
+            return False
+        order = {id(n): i for i, n in enumerate(sequence)}
+        if order[id(task_two)] < max(order[id(n)] for n in optional):
+            return False
+        first_real = min(order[id(n)] for n in real_cards + real_figures)
+        if order[id(task_two)] > first_real:
+            return False
+        first_real_node = next(n for n in real_cards + real_figures
+                               if order[id(n)] == first_real)
+        if _page_index(soup, role, task_two) >= _page_index(soup, role, first_real_node):
+            return False
+    return True
+
+
+def p_f2_author_attribution_is_verified(soup: BeautifulSoup, registry: dict,
+                                        package: dict) -> bool:
+    """The 2026 fossil source carries its verified eight-author list, Gareth Evans
+    included, and the candidate's retired given name appears nowhere in the package."""
+    source = next((s for s in registry.get("realScienceEstate", {}).get("sources", [])
+                   if s.get("id") == "strullu-derrien-2026"), None)
+    if source is None:
+        return False
+    citation = normalise(source.get("citation", ""))
+    if any(author not in citation for author in F2_AUTHORS):
+        return False
+    if source.get("doi") != "10.1111/nph.70655":
+        return False
+    pages = normalise(source.get("volumeIssuePages", ""))
+    if "249(1)" not in pages or "448" not in pages or "459" not in pages:
+        return False
+    blobs = [json.dumps(registry, ensure_ascii=False), json.dumps(package, ensure_ascii=False),
+             str(soup), (UNIT / "README.md").read_text(encoding="utf-8")]
+    if any(F2_RETIRED_GIVEN_NAME.search(blob) for blob in blobs):
+        return False
+    return "Gareth Evans" in role_text(soup, "teacher")
+
+
+def p_withdrawn_deep_time_claim_is_not_certified(soup: BeautifulSoup, registry: dict,
+                                                 package: dict) -> bool:
+    """The comparative-age proposition is neither printed nor certified anywhere, and
+    the method claim that replaced it is present in its own right.
+
+    The certified estate supports HOW deep-time inference is constructed when the fossil
+    record is sparse. It does not support "the partnership is older than the oldest
+    fossil that preserves it", so no role asserts that, the 2018 review lists it on its
+    limitation side, and the deep-time boundary records the withdrawal.
+    """
+    inferred = registry.get("deepTimeBoundary", {}).get("inferredSide", {})
+    printed = _prose(inferred.get("printedClaim", ""))
+    if not printed or WITHDRAWN_DEEP_TIME_CLAIM.search(printed):
+        return False
+    if any(marker not in printed for marker in ("reconstruct", "calibrated", "genomic", "inference")):
+        return False
+    if "withdrawnClaim" not in inferred:
+        return False
+    for role, node, text in blocks_for(soup):
+        if not WITHDRAWN_DEEP_TIME_CLAIM.search(text):
+            continue
+        if _declared_exempt(node) or REFUSAL_CONTEXT.search(text):
+            continue
+        return False
+    source = next((s for s in registry.get("realScienceEstate", {}).get("sources", [])
+                   if s.get("id") == "strullu-derrien-2018"), None)
+    if source is None:
+        return False
+    if any(WITHDRAWN_DEEP_TIME_CLAIM.search(str(claim)) for claim in source.get("supports", [])):
+        return False
+    if not any(WITHDRAWN_DEEP_TIME_CLAIM.search(str(claim))
+               for claim in source.get("doesNotSupport", [])):
+        return False
+    scope = _prose(source.get("additionToEstate", {}).get("scopeLimit", ""))
+    return "how deep-time inference is constructed when the fossil record is sparse" in scope
+
+
+def p_deep_time_method_distinction_is_taught(soup: BeautifulSoup, registry: dict,
+                                             package: dict) -> bool:
+    """Both learner editions still teach the sparse-record / reconstruction / inference
+    distinction that replaced the withdrawn comparative-age proposition."""
+    for role in LEARNER_ROLES:
+        text = _prose(role_text(soup, role))
+        if "only part of the history" not in text:
+            return False
+        if "reconstruct" not in text and "rebuil" not in text:
+            return False
+        if "inference" not in text:
+            return False
+        if "calibrated" not in text or "genom" not in text:
+            return False
+    return True
 
 
 def p_no_capstone_lifecycle_assertion(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
@@ -683,10 +900,10 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
         results.check(f"{role} page count agrees across package and task registry",
                       package["rolePageStructure"][role]["pageCount"] == count
                       and registry["roles"][role] == count)
+    readme_counts = " \u00b7 ".join(f"{ROLE_LABELS[r]} {ROLE_PAGES[r]}" for r in ALL_ROLES)
     results.check("the README declares the role page counts exactly once and correctly",
                   (UNIT / "README.md").read_text(encoding="utf-8").count(
-                      "Roles and page counts: Student 14 \u00b7 Teacher 7 \u00b7 Answer Key 5 "
-                      "\u00b7 Accessible 14.") == 1)
+                      f"Roles and page counts: {readme_counts}.") == 1, readme_counts)
     results.check("every declared asset selector resolves in the content",
                   all(soup.select(a["selector"]) for a in package["assets"] if "selector" in a),
                   [a["id"] for a in package["assets"] if "selector" in a and not soup.select(a["selector"])])
@@ -745,6 +962,17 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
                   in _prose(boundary["inferredSide"]["prohibitedNumberRule"]))
     results.check("every printed 407 sits with the fossil evidence that carries it",
                   p_every_407_is_a_fossil_age(soup, registry, package))
+    results.check("the withdrawn older-than-the-oldest-fossil proposition is neither "
+                  "printed nor certified anywhere",
+                  p_withdrawn_deep_time_claim_is_not_certified(soup, registry, package))
+    results.check("both learner editions teach the sparse-record, reconstruction and "
+                  "inference distinction that replaced it",
+                  p_deep_time_method_distinction_is_taught(soup, registry, package))
+    results.check("the 2018 review is scoped to how deep-time inference is constructed",
+                  "how deep-time inference is constructed when the fossil record is sparse"
+                  in _prose(next(x for x in registry["realScienceEstate"]["sources"]
+                                 if x["id"] == "strullu-derrien-2018")
+                            ["additionToEstate"]["scopeLimit"]))
     results.check("no role prints a numeric origin date for mycorrhizal symbiosis",
                   p_no_origin_date_printed(soup, registry, package))
     for role in LEARNER_ROLES:
@@ -813,10 +1041,14 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
     # --- OPTIONAL EVIDENCE STAYS OPTIONAL -------------------------------------
     results.check("the optional runtime insight source is not elevated to required evidence",
                   p_optional_context_stays_optional(soup, registry, package))
-    results.check("the no-game route records the optional source as retained and unassessed",
+    optional_rule = _prose(registry["noGameRoute"]
+                           .get("optionalRuntimeSourceRetainedUnassessed", {}).get("rule", ""))
+    results.check("the no-game route records the optional source as retained, printed as "
+                  "optional to learners, and not assessed in the teacher-facing record",
                   "optionalRuntimeSourceRetainedUnassessed" in registry["noGameRoute"]
-                  and "not assessed" in _prose(
-                      registry["noGameRoute"]["optionalRuntimeSourceRetainedUnassessed"]["rule"]))
+                  and "optional context under the printed label optional context - not required"
+                  in optional_rule
+                  and "not-assessed status held in the teacher edition" in optional_rule)
     results.check("the answer-key reachability contract forbids resting on the optional source",
                   any(f["id"] == "optional-ilreth-context"
                       for f in registry["answerKeyReachability"]["forbiddenOffRouteEvidence"]))
@@ -968,7 +1200,7 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
                                                   "Final qualified synthesis")))
     for misconception in ("wood-wide web is proven everywhere",
                           "completely fake", "407 million years is when",
-                          "older origin is fossil evidence",
+                          "earlier history is fossil evidence",
                           "First Garden repair proves the same treatment"):
         results.check(f"the Teacher Guide names the misconception: {misconception}",
                       misconception.lower() in _prose(teacher_text), misconception)
@@ -983,6 +1215,24 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
                   and [s["code"] for s in registry["standards"]["supporting"]] == ["CCSS WHST.6-8.1"]
                   and registry["standards"]["contextual"]
                   and "no ngss performance expectation" in _prose(registry["standards"]["ngss"]))
+
+    # --- LEARNER-FACING GRADING COMMENTARY AND REASONING SEQUENCE --------------
+    # CONTENT_ORDERING_AND_ACCESSIBLE_FLOW v1.0.2, read strictly. The teacher controls
+    # grading; the learner pages carry instructional use, never assessment policy.
+    results.check("no learner role explains a task's grading status",
+                  p_learner_roles_carry_no_grading_commentary(soup, registry, package))
+    for role in LEARNER_ROLES:
+        text = _prose(role_text(soup, role))
+        results.check(f"{role}: Task 2 is introduced as having no right answer yet",
+                      "there is no right answer" in text)
+    results.check("Task 2 follows the fictional dossier and precedes the real-science "
+                  "brief in BOTH learner editions",
+                  p_task_two_precedes_the_real_science_brief(soup, registry, package))
+    for role in LEARNER_ROLES:
+        results.check(f"{role}: Task 2 asks for provisional thinking before any real research",
+                      "before you read any real research" in _prose(role_text(soup, role)))
+    results.check("the 2026 fossil source carries its verified author list including Gareth Evans",
+                  p_f2_author_attribution_is_verified(soup, registry, package))
 
     # --- ACCESSIBLE PARITY -----------------------------------------------------
     contract = registry["editionResponseContract"]
@@ -1200,6 +1450,83 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
              '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
              "<p>The partnership began 450 million years ago.</p>"
              "</section></main>")), registry, package),
+        ("asserting the fossil age as the moment the partnership BEGAN is detectable",
+         p_no_semantic_collapse,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>The 407-million-year-old fossil records when mycorrhizas began.</p>"
+             "</section></main>")), registry, package),
+        ("asserting the fossil age as the moment the partnership FIRST AROSE is detectable",
+         p_no_semantic_collapse,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>Fossil evidence at 407 million years is when mycorrhizas first arose.</p>"
+             "</section></main>")), registry, package),
+        ("asserting the fossil age as the moment the symbiosis STARTED is detectable",
+         p_no_semantic_collapse,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>The rock dated to 407 million years is when the symbiosis started.</p>"
+             "</section></main>")), registry, package),
+        ("a bare unrelated negation no longer suppresses the 407 fossil-context guard",
+         p_every_407_is_a_fossil_age,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>The number 407 is not the figure everyone expects here.</p>"
+             "</section></main>")), registry, package),
+        ("fiction wording in an unrelated sentence no longer validates a universal "
+         "whole-slope claim",
+         p_whole_slope_network_is_engineered,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>This case was written for a game. The delegates read the soil. "
+             "The chemistry map shows islands. Water and nutrients move across the whole "
+             "slope through one continuous web.</p></section></main>")), registry, package),
+        ("printing grading-policy commentary on a learner page is detectable",
+         p_learner_roles_carry_no_grading_commentary,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>This task is not scored.</p></section></main>")), registry, package),
+        ("printing assessment-status commentary on the optional card is detectable",
+         p_optional_context_stays_optional,
+         mutate_html(lambda h: h.replace(
+             "This card is optional.</strong> Nothing on these pages depends on it.",
+             "This card is optional and is not assessed.</strong> Nothing on these pages "
+             "depends on it.")), registry, package),
+        ("moving Task 2 after the first real-science source card is detectable",
+         p_task_two_precedes_the_real_science_brief,
+         mutate_html(lambda h: h.replace(
+             '<h2 data-shell-task-heading="2"></h2>', "<h2></h2>", 1)), registry, package),
+        ("restoring the retired F2 given name is detectable",
+         p_f2_author_attribution_is_verified, soup,
+         mutate_registry(lambda r: next(
+             x for x in r["realScienceEstate"]["sources"] if x["id"] == "strullu-derrien-2026")
+             .__setitem__("citation", "Christine Strullu-Derrien, Raymond Wightman, "
+                          "Liam P. McDonnell, Genoveva Evans, Frederic A. Fercoq, Paul Kenrick, "
+                          "Andrea C. Ferrari & Sebastian Schornack")), package),
+        ("re-certifying the withdrawn older-than-the-oldest-fossil proposition is detectable",
+         p_withdrawn_deep_time_claim_is_not_certified, soup,
+         mutate_registry(lambda r: r["deepTimeBoundary"]["inferredSide"].__setitem__(
+             "printedClaim", "that the partnership is older than the oldest fossil that "
+             "preserves it, reconstructed with calibrated phylogenetic trees and genomic "
+             "evidence as inference")), package),
+        ("printing the withdrawn proposition on a learner page is detectable",
+         p_withdrawn_deep_time_claim_is_not_certified,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>The partnership is older than the oldest fossil that preserves it.</p>"
+             "</section></main>")), registry, package),
+        ("dropping the deep-time reconstruction distinction from a learner edition is detectable",
+         p_deep_time_method_distinction_is_taught,
+         mutate_html(lambda h: h.replace("only part of the history", "the whole history")),
+         registry, package),
         ("printing 407 without its fossil context is detectable",
          p_every_407_is_a_fossil_age,
          mutate_html(lambda h: h.replace(

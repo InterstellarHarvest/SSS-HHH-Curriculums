@@ -7,7 +7,7 @@
     {
       "id": "HHH-C2-CASE12:accessible:t2:a2-requires",
       "persistId": "a2-requires",
-      "pageId": "accessible-record-07",
+      "pageId": "accessible-record-05",
       "taskId": 2,
       "label": "Accessible Task 2 what a strong network claim would have to show",
       "minPx": 76,
@@ -16,7 +16,7 @@
     {
       "id": "HHH-C2-CASE12:accessible:t2:a2-check",
       "persistId": "a2-check",
-      "pageId": "accessible-record-07",
+      "pageId": "accessible-record-05",
       "taskId": 2,
       "label": "Accessible Task 2 one thing you would check",
       "minPx": 76,
@@ -25,7 +25,7 @@
     {
       "id": "HHH-C2-CASE12:accessible:t2:a2-provisional",
       "persistId": "a2-provisional",
-      "pageId": "accessible-record-07",
+      "pageId": "accessible-record-05",
       "taskId": 2,
       "label": "Accessible Task 2 provisional reading",
       "minPx": 76,
@@ -34,7 +34,7 @@
     {
       "id": "HHH-C2-CASE12:accessible:t3:a3-what-dated",
       "persistId": "a3-what-dated",
-      "pageId": "accessible-record-08",
+      "pageId": "accessible-record-09",
       "taskId": 3,
       "label": "Accessible Task 3 what the 407 million year figure dates",
       "minPx": 76,
@@ -43,7 +43,7 @@
     {
       "id": "HHH-C2-CASE12:accessible:t3:a3-why",
       "persistId": "a3-why",
-      "pageId": "accessible-record-08",
+      "pageId": "accessible-record-09",
       "taskId": 3,
       "label": "Accessible Task 3 why the fossil date is not an origin date",
       "minPx": 76,
@@ -52,7 +52,7 @@
     {
       "id": "HHH-C2-CASE12:accessible:t5:a5-in-kind",
       "persistId": "a5-in-kind",
-      "pageId": "accessible-record-11",
+      "pageId": "accessible-record-12",
       "taskId": 5,
       "label": "Accessible Task 5 why the fictional field is different in kind",
       "minPx": 100,
@@ -61,7 +61,7 @@
     {
       "id": "HHH-C2-CASE12:accessible:t6:a6-corrected",
       "persistId": "a6-corrected",
-      "pageId": "accessible-record-12",
+      "pageId": "accessible-record-13",
       "taskId": 6,
       "label": "Accessible Task 6 corrected restatement of the overcorrection",
       "minPx": 100,
@@ -70,7 +70,7 @@
     {
       "id": "HHH-C2-CASE12:accessible:t7:a7-p1",
       "persistId": "a7-p1",
-      "pageId": "accessible-record-13",
+      "pageId": "accessible-record-14",
       "taskId": 7,
       "label": "Accessible Task 7 Part 1 statement",
       "minPx": 72,
@@ -79,7 +79,7 @@
     {
       "id": "HHH-C2-CASE12:accessible:t7:a7-p2",
       "persistId": "a7-p2",
-      "pageId": "accessible-record-13",
+      "pageId": "accessible-record-14",
       "taskId": 7,
       "label": "Accessible Task 7 Part 2 statement",
       "minPx": 72,
@@ -88,7 +88,7 @@
     {
       "id": "HHH-C2-CASE12:accessible:t7:a7-p3",
       "persistId": "a7-p3",
-      "pageId": "accessible-record-13",
+      "pageId": "accessible-record-14",
       "taskId": 7,
       "label": "Accessible Task 7 Part 3 statement",
       "minPx": 72,
@@ -97,7 +97,7 @@
     {
       "id": "HHH-C2-CASE12:accessible:t7:a7-p4",
       "persistId": "a7-p4",
-      "pageId": "accessible-record-13",
+      "pageId": "accessible-record-14",
       "taskId": 7,
       "label": "Accessible Task 7 Part 4 statement",
       "minPx": 72,
@@ -106,7 +106,7 @@
     {
       "id": "HHH-C2-CASE12:accessible:t7:a7-p5",
       "persistId": "a7-p5",
-      "pageId": "accessible-record-13",
+      "pageId": "accessible-record-14",
       "taskId": 7,
       "label": "Accessible Task 7 Part 5 statement",
       "minPx": 72,
@@ -115,7 +115,7 @@
     {
       "id": "HHH-C2-CASE12:accessible:t7:a7-p6",
       "persistId": "a7-p6",
-      "pageId": "accessible-record-13",
+      "pageId": "accessible-record-14",
       "taskId": 7,
       "label": "Accessible Task 7 Part 6 the final qualified synthesis",
       "minPx": 148,
@@ -124,7 +124,7 @@
     {
       "id": "HHH-C2-CASE12:accessible:t8:a8-reason",
       "persistId": "a8-reason",
-      "pageId": "accessible-record-14",
+      "pageId": "accessible-record-15",
       "taskId": 8,
       "label": "Accessible Task 8 why that field was chosen",
       "minPx": 76,
@@ -133,7 +133,7 @@
     {
       "id": "HHH-C2-CASE12:accessible:t8:a8-evidence",
       "persistId": "a8-evidence",
-      "pageId": "accessible-record-14",
+      "pageId": "accessible-record-15",
       "taskId": 8,
       "label": "Accessible Task 8 evidence that would strengthen the claim",
       "minPx": 76,
@@ -347,7 +347,7 @@
         "pageId": "student-record-09",
         "taskId": 3,
         "label": "Task 3 what the 407 million year figure dates",
-        "minPx": 60,
+        "minPx": 72,
         "maxPx": 300
       },
       {
@@ -356,7 +356,7 @@
         "pageId": "student-record-09",
         "taskId": 3,
         "label": "Task 3 why the fossil date is not an origin date",
-        "minPx": 60,
+        "minPx": 72,
         "maxPx": 300
       },
       {
@@ -365,7 +365,7 @@
         "pageId": "student-record-11",
         "taskId": 5,
         "label": "Task 5 why the fictional field is different in kind",
-        "minPx": 72,
+        "minPx": 96,
         "maxPx": 320
       },
       {
@@ -437,7 +437,7 @@
         "pageId": "student-record-14",
         "taskId": 8,
         "label": "Task 8 why that field was chosen",
-        "minPx": 48,
+        "minPx": 68,
         "maxPx": 280
       },
       {

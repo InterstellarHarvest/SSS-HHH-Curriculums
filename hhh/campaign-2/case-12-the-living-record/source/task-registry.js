@@ -17,7 +17,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
     "student": 14,
     "teacher": 7,
     "answer": 5,
-    "accessible": 14
+    "accessible": 15
   },
   "learningGoal": "Evaluate a biological claim by separating what science has documented, what direct fossil evidence shows, what is inferred rather than observed, what is supported only in particular biological systems, what remains debated because the generalization is not established, and what belongs only to the fictional First Garden.",
   "guidingQuestion": "How should a careful record distinguish what science directly shows, what evidence supports only in some systems, what scientists still debate, what is inferred, and what belongs only to the First Garden?",
@@ -73,8 +73,8 @@ window.HHH_CASE12_TASK_REGISTRY = {
         "attribute": "real-inferred",
         "statusMarker": "inferred",
         "covers": [
-          "that mycorrhizal symbiosis is older than the oldest fossil that preserves it",
-          "the earlier chronology reached from calibrated phylogenetic trees and genomic evidence rather than from a preserved specimen"
+          "how deep-time inference is constructed when the fossil record is sparse: fossil evidence combined with calibrated phylogenetic trees and genomic evidence",
+          "the earlier history reconstructed from that combination rather than read from a preserved specimen"
         ],
         "rule": "A conclusion reached from other evidence rather than observed directly. It is a real scientific conclusion and it is not a direct observation. No role may print an inferred date as though a fossil had been found at that date."
       },
@@ -111,7 +111,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
           "IN-WORLD INSTRUMENT SCAN",
           "IN-WORLD CHEMICAL SURVEY",
           "IN-WORLD RECORD UNDER OVERWRITE",
-          "OPTIONAL CONTEXT - NOT ASSESSED"
+          "OPTIONAL CONTEXT - NOT REQUIRED"
         ],
         "covers": [
           "the First Garden, its terraces, its restoration and its deliberately cultivated continuous network",
@@ -150,7 +150,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "sourceId": "ilreth-testimony",
       "runtimeStatus": "OPTIONAL_INSIGHT",
       "curriculumStatus": "OPTIONAL_UNASSESSED",
-      "rule": "Delegate Ilreth-Mar is an insight source in the runtime and is deliberately NOT elevated to required curriculum evidence. It is retained in both learner editions as clearly marked optional context under the printed label OPTIONAL CONTEXT - NOT ASSESSED, inside a [data-optional-context] container. No task obligation, no Answer Key exemplar, no acceptable-variation note and no rubric criterion depends on it, and no keyed response can be reached only through it. A learner who ignores it entirely can complete every scored obligation."
+      "rule": "Delegate Ilreth-Mar is an insight source in the runtime and is deliberately NOT elevated to required curriculum evidence. It is retained in both learner editions as clearly marked optional context under the printed label OPTIONAL CONTEXT - NOT REQUIRED, inside a [data-optional-context] container. The formal assessment status is recorded here, in the Teacher Edition and in this registry; the learner editions carry the instructional fact that the card is optional and that nothing on those pages depends on it, and carry no grading-policy commentary. No task obligation, no Answer Key exemplar, no acceptable-variation note and no rubric criterion depends on it, and no keyed response can be reached only through it. A learner who ignores it entirely can complete every scored obligation."
     },
     "unassessedNarrative": {
       "id": "pattern-interject",
@@ -171,7 +171,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
         "trackerStatus": "RESOLVED_VERIFIED",
         "resolvedGameCommit": "d9fc16baf272cb543c29cbd0c06ec85efad60be8",
         "auditFinding": "The fun fact framed a 450-million-year-old plant-fungus partnership as if directly fossil-documented, when fine-detail arbuscular-mycorrhizal fossil evidence is about 407 Ma and older origins are inference.",
-        "curriculumPreservation": "The curriculum preserves the correction and makes it the spine of Task 3. Direct fossil evidence at about 407 Ma carries the DIRECT FOSSIL EVIDENCE band with its own certified source; the older origin carries the INFERRED band with its own certified source; Figure 1 draws them in visibly different treatments; and no role prints an exact origin date for mycorrhizal symbiosis."
+        "curriculumPreservation": "The curriculum preserves the correction and makes it the spine of Task 3. Direct fossil evidence at about 407 Ma carries the DIRECT FOSSIL EVIDENCE band with its own certified source; the reconstructed earlier history carries the INFERRED band with its own certified source; Figure 1 draws them in visibly different treatments; and no role prints an exact origin date for mycorrhizal symbiosis."
       }
     ],
     "rule": "The game is not modified, the game audit is not reopened, no game remediation is initiated and the shared remediation tracker is left untouched. Both C2 L5 dependencies were already RESOLVED_VERIFIED at the authorized parent; this case records that resolution and preserves it.",
@@ -260,7 +260,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
         "caseSourceId": "deep-time-record",
         "printedLabel": "F2",
         "band": "real-fossil",
-        "citation": "Christine Strullu-Derrien, Raymond Wightman, Liam P. McDonnell, Genoveva Evans, Frédéric A. Fercoq, Paul Kenrick, Andrea C. Ferrari & Sebastian Schornack, “An arbuscular mycorrhiza from the 407-million-year-old Windyfield Chert identified through advanced fluorescence and Raman imaging”",
+        "citation": "Christine Strullu-Derrien, Raymond Wightman, Liam P. McDonnell, Gareth Evans, Frédéric A. Fercoq, Paul Kenrick, Andrea C. Ferrari & Sebastian Schornack, “An arbuscular mycorrhiza from the 407-million-year-old Windyfield Chert identified through advanced fluorescence and Raman imaging”",
         "publication": "New Phytologist",
         "volumeIssuePages": "249(1): 448–459",
         "date": "January 2026 (published online 12 November 2025)",
@@ -300,8 +300,8 @@ window.HHH_CASE12_TASK_REGISTRY = {
         "auditAttributionStatus": "NOT_IN_FROZEN_AUDIT_BIBLIOGRAPHY",
         "additionToEstate": {
           "necessity": "GENUINELY_NECESSARY",
-          "why": "The locked design requires the curriculum to teach that the earlier origin of mycorrhizal symbiosis is inference rather than direct fossil evidence, and to keep that inference visibly separate from the 407 Ma fossil. The three locked core sources do not support the inference side of that distinction: H17 and H18 address common mycorrhizal networks and not deep-time chronology, and H19 establishes the fossil and states that the geological record is sparse but does not itself set out the phylogenetic basis of the earlier chronology. Without a fourth certified source the packet would have to either drop the inference half of Task 3, which the locked design forbids, or assert it from general knowledge, which the brief forbids. This review is the minimal addition that closes the gap: it is by the same lead author as the certified fossil source, it is a peer-reviewed review in the same journal, and it carries a dedicated section on the limits of palaeontological versus genetic approaches.",
-          "scopeLimit": "This source is used for exactly one instructional purpose: to certify that the geological record of mycorrhizal associations is sparse and that the earlier chronology is reached with calibrated phylogenetic trees and genomic evidence rather than by direct observation. No other claim in the packet rests on it, and it does not extend the case into a survey of mycorrhizal evolution.",
+          "why": "The locked design requires the curriculum to teach that deep-time reconstruction is inference rather than direct fossil evidence, and to keep that inference visibly separate from the 407 Ma fossil. The three locked core sources do not support the inference side of that distinction: H17 and H18 address common mycorrhizal networks and not deep-time chronology, and H19 establishes the fossil and states that the geological record is sparse but does not itself set out the phylogenetic basis of the earlier chronology. Without a fourth certified source the packet would have to either drop the inference half of Task 3, which the locked design forbids, or assert it from general knowledge, which the brief forbids. This review is the minimal addition that closes the gap: it is by the same lead author as the certified fossil source, it is a peer-reviewed review in the same journal, and it carries a dedicated section on the limits of palaeontological versus genetic approaches.",
+          "scopeLimit": "This source is used for exactly one instructional purpose: HOW DEEP-TIME INFERENCE IS CONSTRUCTED WHEN THE FOSSIL RECORD IS SPARSE. It certifies that the geological record of mycorrhizal associations is sparse, that a chronology cannot be read from one specimen alone, that researchers combine palaeontological evidence with calibrated phylogenetic trees and phylogenomic or genomic evidence, and that the resulting reconstruction is inference rather than direct observation. It is NOT used to print or certify the proposition that the partnership is older than the oldest fossil that preserves it. No other claim in the packet rests on it, and it does not extend the case into a survey of mycorrhizal evolution.",
           "frozenAuditRule": "Adding this source to Case 12's certified estate does not amend the frozen Phase 1 audit bibliography and nothing in this package claims that it does. The audit's H17, H18 and H19 remain exactly as recorded."
         },
         "supports": [
@@ -313,11 +313,12 @@ window.HHH_CASE12_TASK_REGISTRY = {
         ],
         "doesNotSupport": [
           "any exact date for the first mycorrhiza",
-          "that an inferred earlier origin has been directly observed",
+          "that the partnership is older than the oldest fossil that preserves it, which this packet neither prints nor certifies",
+          "that a reconstructed earlier history has been directly observed",
           "any claim about common mycorrhizal network transfer between plants",
           "any claim about the First Garden or anything in the fictional case"
         ],
-        "mandatoryQualification": "This source certifies that an earlier chronology exists and how it is reached. It does not supply a number the packet may print as a date. No role prints an exact origin date for mycorrhizal symbiosis, and the Answer Key refuses one.",
+        "mandatoryQualification": "This source certifies HOW deep-time history is reconstructed when the fossil record is sparse, and that the reconstruction is inference rather than observation. It is not used to certify a comparative age proposition, it does not supply a number the packet may print as a date, no role prints an exact origin date for mycorrhizal symbiosis, and the Answer Key refuses one.",
         "answersAuditFinding": "HHH-GAME-C2L5-002"
       }
     ],
@@ -349,7 +350,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "accessible"
     ],
     "answersAuditFinding": "HHH-GAME-C2L5-002",
-    "rule": "Direct fossil evidence and older evolutionary inference are two different things and are kept visibly and instructionally separate everywhere deep time appears. The fossil is dated; the earlier origin is not.",
+    "rule": "Direct fossil evidence and deep-time reconstruction are two different things and are kept visibly and instructionally separate everywhere deep time appears. The fossil is dated; the reconstruction is inferred, and no comparative age proposition is printed or certified.",
     "directSide": {
       "statusBand": "real-fossil",
       "certifiedBy": "strullu-derrien-2026",
@@ -361,20 +362,22 @@ window.HHH_CASE12_TASK_REGISTRY = {
     "inferredSide": {
       "statusBand": "real-inferred",
       "certifiedBy": "strullu-derrien-2018",
-      "printedClaim": "that the partnership is older than the oldest fossil that preserves it",
+      "printedClaim": "that the fossil record gives only part of the history, that a chronology cannot be read from one specimen alone, and that researchers reconstruct the earlier history by combining fossil evidence with calibrated phylogenetic trees and genomic evidence - a reconstruction that is inference rather than direct observation",
+      "withdrawnClaim": "that the partnership is older than the oldest fossil that preserves it - withdrawn as a printed or certified proposition, because the certified estate supports the METHOD of deep-time reconstruction rather than that comparative age statement",
       "howItIsReached": "calibrated phylogenetic trees and genomic evidence, in a geological record the review itself calls sparse",
       "prohibitedNumber": true,
-      "prohibitedNumberRule": "No role prints a numeric date for the inferred earlier origin, because no source in the certified estate supports a specific figure. Figure 1 draws the inferred interval open-ended and prints that it is deliberately undated."
+      "prohibitedNumberRule": "No role prints a numeric date for the reconstructed earlier history, because no source in the certified estate supports a specific figure. Figure 1 draws the inferred interval open-ended and prints that it is deliberately undated."
     },
     "requiredPrintedDistinctions": [
       "that 407 million years is the age of the fossil and of the association preserved in it, not the date mycorrhizae first evolved",
-      "that the earlier origin is inferred rather than observed",
+      "that the earlier history is reconstructed rather than observed, and that the reconstruction is inference",
       "that no exact first-mycorrhiza date is known, and none is printed here"
     ],
     "prohibitedCollapses": [
       "presenting about 407 million years ago as the origin of mycorrhizal symbiosis",
-      "presenting the inferred earlier origin as direct fossil evidence",
-      "printing any specific numeric date for the inferred origin",
+      "presenting the reconstructed earlier history as direct fossil evidence",
+      "printing or certifying the proposition that the partnership is older than the oldest fossil that preserves it",
+      "printing any specific numeric date for the reconstructed earlier history",
       "treating the absence of older fossils as evidence that no older association existed"
     ]
   },
@@ -608,7 +611,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
       {
         "id": "deep-time-record",
         "source": "deep-time-record",
-        "what": "the documented occurrence of mycorrhizas, the dated direct fossil evidence and the separately marked inferred earlier origin",
+        "what": "the documented occurrence of mycorrhizas, the dated direct fossil evidence and the separately marked inferred reconstruction of earlier history",
         "runtimeStatus": "NOT_IN_RUNTIME"
       },
       {
@@ -632,7 +635,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
     "optionalRuntimeSourceRetainedUnassessed": {
       "id": "ilreth-testimony",
       "what": "Delegate Ilreth-Mar, the reform sceptic whose own observation turned them",
-      "rule": "Retained in both learner editions as clearly marked optional context under the printed label OPTIONAL CONTEXT - NOT ASSESSED. It is not a required curriculum strand, no task obligation depends on it, and no Answer Key exemplar, acceptable-variation note or rubric criterion refers to it. It is present because a hostile witness is worth meeting, not because the reasoning needs it."
+      "rule": "Retained in both learner editions as clearly marked optional context under the printed label OPTIONAL CONTEXT - NOT REQUIRED, with the formal not-assessed status held in the Teacher Edition and in this registry rather than printed to learners. It is not a required curriculum strand, no task obligation depends on it, and no Answer Key exemplar, acceptable-variation note or rubric criterion refers to it. It is present because a hostile witness is worth meeting, not because the reasoning needs it."
     },
     "gameRouteIsOptional": true,
     "prohibited": [
@@ -645,7 +648,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
     ],
     "teacherMustProvide": [
       "the launch step and the source-status notice read aloud before any learner meets the First Garden",
-      "the statement that the Ilreth-Mar card is optional and is not assessed",
+      "the statement that the Ilreth-Mar card is optional and is not assessed, which the Teacher Edition carries and the learner editions do not",
       "the two separate statements of the in-world finding and the real-world boundary",
       "the reminder that debated does not mean refuted, given before Task 6"
     ]
@@ -697,7 +700,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
         "student": "student-record-05",
         "teacher": "teacher-guide-03",
         "answer": null,
-        "accessible": "accessible-record-07"
+        "accessible": "accessible-record-05"
       },
       "editions": [
         "student",
@@ -725,7 +728,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
         "student": "student-record-09",
         "teacher": "teacher-guide-03",
         "answer": "answer-key-01",
-        "accessible": "accessible-record-08"
+        "accessible": "accessible-record-09"
       },
       "editions": [
         "student",
@@ -753,7 +756,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
         "student": "student-record-10",
         "teacher": "teacher-guide-03",
         "answer": "answer-key-02",
-        "accessible": "accessible-record-09"
+        "accessible": "accessible-record-10"
       },
       "editions": [
         "student",
@@ -781,7 +784,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
         "student": "student-record-11",
         "teacher": "teacher-guide-03",
         "answer": "answer-key-03",
-        "accessible": "accessible-record-11"
+        "accessible": "accessible-record-12"
       },
       "editions": [
         "student",
@@ -811,7 +814,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
         "student": "student-record-12",
         "teacher": "teacher-guide-03",
         "answer": "answer-key-03",
-        "accessible": "accessible-record-12"
+        "accessible": "accessible-record-13"
       },
       "editions": [
         "student",
@@ -840,7 +843,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
         "student": "student-record-13",
         "teacher": "teacher-guide-03",
         "answer": "answer-key-04",
-        "accessible": "accessible-record-13"
+        "accessible": "accessible-record-14"
       },
       "editions": [
         "student",
@@ -868,7 +871,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
         "student": "student-record-14",
         "teacher": "teacher-guide-03",
         "answer": "answer-key-05",
-        "accessible": "accessible-record-14"
+        "accessible": "accessible-record-15"
       },
       "editions": [
         "student",
@@ -1052,11 +1055,11 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "id": "ilreth-testimony",
       "printedLabel": null,
       "band": "fictional-case",
-      "sublabel": "OPTIONAL CONTEXT - NOT ASSESSED",
+      "sublabel": "OPTIONAL CONTEXT - NOT REQUIRED",
       "title": "Delegate Ilreth-Mar",
       "what": "A delegate who came to the summit expecting to record that knowledge does not travel between species, and who reports that the evidence turned them.",
       "establishes": "nothing that any task requires",
-      "cannotEstablish": "anything at all for scoring purposes; it is not assessed",
+      "cannotEstablish": "anything at all for scoring purposes; it is not assessed, and the learner editions say only that it is optional and that nothing on those pages depends on it",
       "optional": true,
       "studentPage": "student-record-04",
       "accessiblePage": "accessible-record-04"
@@ -1091,14 +1094,14 @@ window.HHH_CASE12_TASK_REGISTRY = {
           "certifiedBy": [
             "strullu-derrien-2018"
           ],
-          "what": "that the partnership is older than the oldest fossil preserving it, a conclusion reached with calibrated phylogenetic trees and genomic evidence rather than by direct observation, and for which this packet prints no date"
+          "what": "how the earlier history is reconstructed when the fossil record is sparse - fossil evidence combined with calibrated phylogenetic trees and genomic evidence, as inference rather than direct observation, and for which this packet prints no date"
         }
       ],
       "what": "One brief carrying three separately labelled and separately statused blocks, because the distinction between them is the thing Task 3 assesses.",
       "establishes": "what is documented, what a fossil directly shows and dates, and what is inferred instead of observed",
       "cannotEstablish": "when mycorrhizal symbiosis began",
       "studentPage": "student-record-06",
-      "accessiblePage": "accessible-record-05"
+      "accessiblePage": "accessible-record-06"
     },
     {
       "id": "network-dispute",
@@ -1113,7 +1116,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "establishes": "that three named generalizations are insufficiently supported or without peer-reviewed published evidence, and why methodology and alternative explanations matter",
       "cannotEstablish": "that transfer through common mycorrhizal networks never occurs",
       "studentPage": "student-record-07",
-      "accessiblePage": "accessible-record-06"
+      "accessiblePage": "accessible-record-07"
     },
     {
       "id": "network-counterperspective",
@@ -1128,7 +1131,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "establishes": "that transfer occurs in the particular biological systems mycoheterotrophy documents, so that a learner does not overcorrect to the claim that networks do nothing",
       "cannotEstablish": "the three generalizations Source G evaluated",
       "studentPage": "student-record-08",
-      "accessiblePage": "accessible-record-06"
+      "accessiblePage": "accessible-record-07"
     }
   ],
   "answerKeyReachability": {
@@ -1187,19 +1190,19 @@ window.HHH_CASE12_TASK_REGISTRY = {
         "caseSourceId": "deep-time-record",
         "printedLabel": "F",
         "studentPage": "student-record-06",
-        "accessiblePage": "accessible-record-05"
+        "accessiblePage": "accessible-record-06"
       },
       {
         "caseSourceId": "network-dispute",
         "printedLabel": "G",
         "studentPage": "student-record-07",
-        "accessiblePage": "accessible-record-06"
+        "accessiblePage": "accessible-record-07"
       },
       {
         "caseSourceId": "network-counterperspective",
         "printedLabel": "H",
         "studentPage": "student-record-08",
-        "accessiblePage": "accessible-record-06"
+        "accessiblePage": "accessible-record-07"
       }
     ],
     "forbiddenOffRouteEvidence": [
@@ -1446,16 +1449,16 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "what": "The dates and statements are supplied in full and the learner classifies them as DIRECT EVIDENCE or INFERENCE.",
       "effect": "The learner does not reconstruct a chronology; the classification and the two written responses are unchanged.",
       "whyNotALeak": "The Student edition also supplies the statements. Classification is the assessed reasoning in both editions.",
-      "declaredIn": "accessible-record-08",
+      "declaredIn": "accessible-record-09",
       "differenceClass": "parity"
     },
     {
       "id": "t4-row-modelled-and-contributions-prefilled",
       "task": "4",
       "what": "Source A's row is completed as a worked example, and the contribution cell is prefilled for four of the remaining seven sources.",
-      "effect": "The learner completes eleven of sixteen cells, including every limitation cell.",
+      "effect": "The learner completes ten of the sixteen cells - three contribution cells and seven limitation cells. Every limitation cell except the worked example's remains the learner's.",
       "whyNotALeak": "The modelled row is the one whose limit is most obvious. The limitation cells, which are the reasoning the task exists to assess, all remain the learner's, including for the documented and fossil sources.",
-      "declaredIn": "accessible-record-09",
+      "declaredIn": "accessible-record-10",
       "differenceClass": "declared-reduction"
     },
     {
@@ -1464,7 +1467,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "what": "One obviously fictional claim and one obviously direct-fossil claim are pre-placed as examples.",
       "effect": "The learner places eight of the ten claims; the closing written response is unchanged.",
       "whyNotALeak": "The two pre-placed claims are the two least contested placements in the set. Every placement that requires distinguishing documented from supported-in-some-systems from debated from inferred remains the learner's.",
-      "declaredIn": "accessible-record-11",
+      "declaredIn": "accessible-record-12",
       "differenceClass": "declared-reduction"
     },
     {
@@ -1473,7 +1476,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "what": "The four formulations are supplied with a verdict word bank of three options and a sentence frame for each reason.",
       "effect": "The learner supplies every verdict and every reason; the frame supplies the sentence shape only.",
       "whyNotALeak": "The Student edition supplies the four formulations too. The frame does not name which verdict applies, and the corrected restatement is written without a frame.",
-      "declaredIn": "accessible-record-12",
+      "declaredIn": "accessible-record-13",
       "differenceClass": "declared-reduction"
     },
     {
@@ -1482,7 +1485,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "what": "Each of Parts 1 to 5 carries a status-specific sentence frame naming what that status requires.",
       "effect": "No obligation changes. Part 6, the final qualified synthesis, carries no frame and is written independently.",
       "whyNotALeak": "The frames restate the status definitions already printed in the notice in both editions. The judgment that has to be made in each part is untouched, and the synthesis is unframed.",
-      "declaredIn": "accessible-record-13",
+      "declaredIn": "accessible-record-14",
       "differenceClass": "chunking"
     },
     {
@@ -1491,7 +1494,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "what": "A worked six-part example is printed using an out-of-case topic.",
       "effect": "The learner sees the shape of the product without seeing any of its content.",
       "whyNotALeak": "The example uses a subject that appears nowhere in this case, so it models structure and leaks no placement, verdict or finding.",
-      "declaredIn": "accessible-record-12",
+      "declaredIn": "accessible-record-13",
       "differenceClass": "accessible-only"
     },
     {
@@ -1552,7 +1555,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
       {
         "id": "optionalEvidenceRequired",
         "what": "The optional Ilreth-Mar context silently becoming necessary for a scored answer.",
-        "positiveMarker": "the Ilreth-Mar card sits inside [data-optional-context] and prints OPTIONAL CONTEXT - NOT ASSESSED"
+        "positiveMarker": "the Ilreth-Mar card sits inside [data-optional-context], prints OPTIONAL CONTEXT - NOT REQUIRED, and states that nothing on those pages depends on it"
       },
       {
         "id": "case12AssertsCapstoneLifecycle",
@@ -1630,7 +1633,7 @@ window.HHH_CASE12_TASK_REGISTRY = {
         "allowedConcepts": [
           "optionalEvidenceRequired"
         ],
-        "why": "The optional card names itself as optional and unassessed; the concept exists to stop it being relied on, not to stop it existing."
+        "why": "The optional card names itself as optional and states that nothing on those pages depends on it; the concept exists to stop it being relied on, not to stop it existing."
       }
     ]
   },
