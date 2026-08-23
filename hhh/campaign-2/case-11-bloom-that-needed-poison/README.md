@@ -331,22 +331,65 @@ Registered exemptions are concept-scoped rather than blanket: `teacher-misconcep
 
 | Validator | Result |
 | --- | --- |
-| `apps/curriculum-editor/tests/validate_hhh_case11_bloom_that_needed_poison.py` | **PASS 558/558**, including 15 mutation controls (30 assertions: each protection is asserted to hold on the real package and to fail on its own deliberate defect) |
-| `apps/curriculum-editor/tests/validate_static.py --skip-mutation-tests` | **PASS 815/815** |
-| `shared/validation/validate_hhh_activation.py` | **PASS**, 15 units, 13 editor-ready |
-| `shared/validation/validate_canonical_case_structure.py` | **PASS**, 26 cases, no failures |
+All values below are **measured at the released state**, after pin resolution — not carried over
+from the candidate measurement.
+
+| Validator | Result |
+| --- | --- |
+| `apps/curriculum-editor/tests/validate_hhh_case11_bloom_that_needed_poison.py` | **PASS 673/673**, including 29 mutation controls (58 assertions: each protection is asserted to hold on the real package and to fail on its own deliberate defect). The candidate measured 558/558; the increase is entirely release-state coverage |
+| `apps/curriculum-editor/tests/validate_static.py --skip-mutation-tests` | **PASS 815/815** — unchanged from the owner-approved printable baseline |
+| `shared/validation/validate_hhh_activation.py` | **PASS**, 15 units, 13 editor-ready, 21 tracked game dependencies, 9 required blocking findings |
+| `shared/validation/validate_canonical_case_structure.py` | **PASS**, 26 cases, no failures, 121 commit references checked |
 | `shared/validation/validate_layout_overrides.py` | **PASS**, 26 cases |
-| `shared/validation/validate_release_integrity.py` | **PASS 988/988** across 26 registered cases |
-| `shared/validation/run_curriculum_browser_harness.py` | **PASS 2790/2790**, zero JavaScript errors |
+| `shared/validation/validate_release_integrity.py` | **PASS 1018/1018** across 26 registered cases, **26 of 26 fully certified** against their pinned commit (the candidate state was 988/988 with 25 certified, because Case 11 was then an uncertified `DRAFT`) |
+| `shared/validation/run_curriculum_browser_harness.py` | **PASS 2790/2790**, zero JavaScript errors — an identical assertion-name set to the owner-approved baseline, zero lost and zero gained |
+| `apps/curriculum-editor/tests/test_hhh_operational_validation.py` | **PASS 27/27** |
+| `apps/curriculum-editor/tests/test_corrective_release_lifecycle.py` | **PASS 39/39** |
+| `apps/curriculum-editor/tests/test_server_lifecycle.py` | **PASS 11/11** |
+| `apps/curriculum-editor/tests/test_authoring_service.py` | **PASS 13/13** |
 
-Regression against released units: HHH Cases 04, 05, 06, C1 Synthesis, 07, 08, 09 and 10 all pass
-unchanged, and the shared operational test suite passes 27/27.
+Regression against released units, re-run after release conversion: Case 07 **PASS 671/671**,
+Case 08 **PASS 919/919**, Case 09 **PASS 1066/1066**, Case 10 **PASS 1602/1602**, HHH Campaign 1
+Case 04 **PASS** (99 assertions, zero failures), Case 05 **PASS 383/383**, Case 06 **PASS 820/820**
+and the C1 Synthesis **PASS 206/206**. The Case 09 and Case 10 release records state 1067/1067 and
+1603/1603; this validation machine registers one assertion fewer than the Linux machine those
+baselines were authored on — a known platform difference already recorded by the Case 10 release,
+not a regression. The delta against the immediately preceding measurement on this machine is zero.
 
-**Browser-harness note.** The stock runner could not launch on this machine: no bundled
-`chrome-headless-shell` exists for the installed Playwright build. That is an environment
-limitation, not a harness timeout and not a Case 11 defect. The repository's own runner was
-imported unmodified from a temporary local wrapper that defaults the launch channel to system
-Chrome; the wrapper is not committed. No repository tooling was changed to obtain the result.
+**Printable parity.** `content.html`, `presentation.css` and `layout-overrides.json` are
+byte-identical to the owner-approved baseline `1f335a6`, compared against that commit's own blobs.
+`task-registry.js` differs in exactly two of its 1338 leaves, proven by whole-object comparison with
+identical key sets and identical top-level key order. All four role DOM hashes are identical, all 29
+pages fit in colour and grayscale with zero overflow and zero clipping, every publication footer is
+contained inside its own `.page-frame`, and all eight printable-surface renders across both colour
+modes are byte-identical images. The only rendered difference anywhere is the editor's own
+non-printing authoring status chip, which is editor chrome, sits outside every `.page` element and
+is never printed.
+
+**SSS mutation suites were not run**, and their omission is recorded rather than assumed. This
+release changes no validation logic outside this case's own scoped validator, no shared curriculum
+architecture, no shared rendering code and no release-integrity behaviour, so they are out of scope
+under the repository's proportional validation policy.
+
+**Browser-harness note — an environment condition, not a Case 11 result.** This machine's
+`ms-playwright` cache does not contain the bundled Chromium revision the installed Playwright build
+expects, so the stock invocation cannot start its default executable before any assertion runs. The
+repository's own harness was run **unmodified** from a temporary untracked wrapper whose only effect
+is to default the launch channel to the locally installed Google Chrome; the wrapper is not
+committed and was deleted after the run. No repository tooling was changed to obtain the result, and
+the same condition was present before release conversion, so it is a machine condition rather than a
+release regression. Repairing the local Playwright install is a separate PMO decision. The browser
+named here is the engineering measurement tool on the validation machine; it is not a description of
+the owner's review or print environment.
+
+**Scoped-validator chaining — recorded, not silently accepted.** Released Cases 07 to 10 each chain
+their scoped validator into `validate_static.py`. Case 11 does not: the candidate did not add that
+line and release conversion did not add it either, because no repository contract requires it and
+`validate_static.py` is outside this conversion's authorized file scope. Until that one-line
+chaining is added under PMO authorization, a Case 11 regression would not be caught by the static
+suite. The scoped validator was run directly for this release, and Case 11 *is* reached indirectly
+by `validate_static.py` through the canonical case-structure and release-integrity validators it
+invokes.
 
 ### Two registration edits outside the unit
 

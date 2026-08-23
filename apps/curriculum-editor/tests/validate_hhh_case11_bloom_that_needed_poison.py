@@ -1107,7 +1107,7 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
     for label, text in (("release record", release_text),
                         ("owner approval record", approval_text)):
         results.check(f"the {label} states that no owner print method is asserted",
-                      "no browser, printer" in text, label)
+                      "no browser, printer" in _prose(text), label)
     browser_name_pattern = re.compile(r"\bchrome\b|\bsafari\b|\bfirefox\b|\bedge\b", re.I)
     engineering_tooling_entries = {"browser", "browserRunnerEnvironment", "rolePageCountsAndFit",
                                    "printableParity"}
