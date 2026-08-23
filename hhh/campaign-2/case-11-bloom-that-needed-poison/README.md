@@ -8,7 +8,7 @@ Sources A to E were written for the game. The only real-world material in the pa
 two published peer-reviewed studies about real organisms on Earth
 **Instructional type:** `CORE_CASE`
 **Version:** 0.1
-**Status:** `DRAFT` — unreleased candidate
+**Status:** `APPROVED_STABLE` — released 2026-08-23
 **Blueprint:** `hhh/blueprint/HHH_CURRICULUM_BLUEPRINT_v1.0.md`, Core Case 11
 **Audit baseline:** `hhh/audit/HHH_MASTER_GAME_AUDIT_v0.1.md`
 **Game commit:** `d9fc16baf272cb543c29cbd0c06ec85efad60be8`
@@ -20,19 +20,74 @@ and a separate statement of what real radiation research does and does not prove
 was written. Produced against curriculum main
 `a25df261a9db0d0e8f4b0001a4bba3796bcaa0dc` and the approved Blueprint.
 
-## Candidate state
+## Release state
 
 | Gate | State |
 | --- | --- |
-| Package status | `DRAFT` |
-| Owner review | `OWNER_REVIEW_NOT_STARTED` |
-| Print status | `NOT_RUN` |
-| Release record | none — no `history/` directory exists |
-| Approval record | none |
+| Package status | `APPROVED_STABLE` |
+| Owner review | `OWNER_REVIEW_PASS` |
+| Print status | `PASS` |
+| Approval date | 2026-08-23 |
+| Owner | Nate / Owner |
+| Release record | [`history/release-v0.1.json`](history/release-v0.1.json) |
+| Approval record | [`history/CASE11_OWNER_APPROVAL_v0.1.md`](history/CASE11_OWNER_APPROVAL_v0.1.md) |
 
-**This candidate is unreleased.** No owner visual review has been performed, no physical print test
-has been run, and no approval or release record exists. Nothing in this package may be read as a
-claim that either gate has been met.
+The owner passed both gates and approved the byte set for release. The owner gave **one
+statement**, and that one statement covered both gates. It is recorded exactly as given and is
+**not** split into two invented per-gate quotations:
+
+> approved, including print.
+
+| Gate | Result | Owner evidence |
+| --- | --- | --- |
+| On-screen visual and content review | **PASS** | the single statement `approved, including print.` |
+| Owner print review | **PASS** | the same single statement `approved, including print.` |
+
+Its approved interpretation is only that owner on-screen/content/visual review passed and that
+owner print review passed. Earlier HHH cases were approved with two separate per-gate owner
+statements; Case 11 was not, and no per-gate approval token was invented for this case. The owner
+supplied no browser, printer, print scale, paper type, paper size, colour or grayscale print mode,
+print setting or physical-print method, and none is asserted anywhere in this release; the
+engineering colour and grayscale render measurements in the release record are a separate internal
+measurement and are not a description of the owner's review or print environment.
+
+### Printable baseline and certified-source commit are not the same commit
+
+| | Commit |
+| --- | --- |
+| **Owner-approved printable baseline** | `1f335a6ecc5cc6cb770a4b39e69737f094a5a7e0` |
+| **Released certified-source commit** | the release-conversion commit recorded in [`history/release-v0.1.json`](history/release-v0.1.json) |
+
+The owner reviewed and printed `1f335a6`. Release conversion changes no printable source:
+`content.html`, `presentation.css` and `layout-overrides.json` are byte-identical to that commit,
+and only `task-registry.js` moves, in its two lifecycle keys, neither of which renders. Because the
+released `task-registry.js` bytes first exist at the release-conversion commit, that commit is the
+first in this line whose tree carries the complete released four-source byte set, and the release
+record's source pins name it rather than the printable baseline. The two are recorded separately
+and deliberately, and conflating them is the error this section exists to prevent.
+
+**No owner-approved bundle exists and none is claimed.** The release-history schema requires no
+bundle field, and there is no evidence that the owner inspected or approved any bundle file.
+
+### Release provenance
+
+Two linear commits carried this case to owner approval. The original candidate did **not** pass its
+independent review.
+
+| # | Stage | Outcome |
+| --- | --- | --- |
+| 1 | `876140e1418809c9355590252efcca56d2b73388` | Original implementation candidate. |
+| 2 | Independent implementation review | `CASE11_IMPLEMENTATION_INDEPENDENT_REVIEW_BLOCKED` — one material blocker. |
+| 3 | `1f335a6ecc5cc6cb770a4b39e69737f094a5a7e0` | Bounded print remediation closing that blocker. |
+| 4 | Independent remediation verification | `CASE11_IMPLEMENTATION_INDEPENDENT_REVIEW_PASS`. |
+| 5 | Owner review, on screen and in print | **PASS** — `approved, including print.` |
+
+The one material blocker was malformed HTML nesting on Answer Key page 4: a stray unmatched
+`</div>` closed `.page-frame` early, placing the publication footer at the top of the printed page,
+outside the frame. The remediation removed exactly that stray closing `div`, recomputed the content
+source hash, restored tag balance, restored Answer Key page 4 footer containment, produced a full
+29-page print pass in colour and grayscale, and preserved all previously passing instructional
+findings. No post-owner independent review was commissioned for Case 11 and none is claimed.
 
 Production is HTML-only. No canonical PDF artifact exists, PDF generation is not a release gate, and
 any PDF exported from the browser is noncanonical and carries no accessibility guarantee.
@@ -47,10 +102,39 @@ task registry; neither is overwritten with the other.
 | Finding | Class | What this package does |
 | --- | --- | --- |
 | `HHH-GAME-C2L4-001` | `CURRICULUM_QUALIFICATION_REQUIRED` | Carried in full. The game's fun fact can sound stronger than settled science when it describes a melanized fungus as converting gamma radiation into usable energy. The packet prints the documented results as results and the energy-harvesting idea inside a separately bordered block declaring `data-evidence-layer="real-interpretation"` and the visible status `RESEARCH INTERPRETATION · NOT SETTLED`, quoting the authors' own hedging. **No C2 L4 runtime remediation is required for this curriculum build.** |
-| `HHH-DOC-C2L4-001` | `NONBLOCKING_POLISH` | **Not fixed here.** The game README still describes Campaign 2 using "radiation hormesis" while the shipped runtime is the fictional karreth case. That is handled separately under PMO control. The curriculum does not depend on the README wording: no role quotes it, no role uses the phrase, and the case is described from the runtime and the audit's own static content inventory instead. |
+| `HHH-DOC-C2L4-001` | `NONBLOCKING_POLISH` | **Closed externally, in the game repository, not by this curriculum.** The game README described Campaign 2 using the retired "radiation hormesis" framing while the shipped runtime is the fictional karreth case. The correction was made under PMO control in the game repository; see *External game-documentation dependency closure* below. The curriculum never depended on the README wording: no role quotes it, no role uses the phrase, and the case is described from the runtime and the audit's own static content inventory instead. |
 
-The game repository is read-only for this work. The game is not modified, the game audit is not
-reopened, no game remediation is initiated, and the shared remediation tracker is untouched.
+The game repository is read-only for this work. The game is not modified by this curriculum, the
+game audit is not reopened, no game remediation is initiated, and the shared remediation tracker is
+untouched.
+
+### External game-documentation dependency closure
+
+**Three game provenance facts, kept distinct.** Conflating any two of them is the error this
+section exists to prevent.
+
+| Fact | Commit |
+| --- | --- |
+| Phase 1 audited game baseline | `9b8545ed6ecf98b337326390400076e36789e056` |
+| Case 11 reviewed runtime/evidence baseline (`gameCommit`) | `d9fc16baf272cb543c29cbd0c06ec85efad60be8` |
+| Current game repository main at release | `d0a4104dfa837ab1b44905a460b941022ba108e1` |
+
+`HHH-DOC-C2L4-001` was closed by a **README-only** correction. The correction candidate
+`d0a4104dfa837ab1b44905a460b941022ba108e1` removed the stale "radiation hormesis" description, its
+independent review disposition was `CASE11_GAME_README_CORRECTION_INDEPENDENT_REVIEW_PASS`, and it
+was fast-forward integrated into game main.
+
+**That change touched `README.md` only.** Every non-README tracked game object, including the C2 L4
+runtime data, remained byte-identical. This is an **external documentation dependency closure**, not
+a C2 L4 runtime change. Accordingly the task registry's runtime/evidence `gameCommit` remains
+`d9fc16b` and was deliberately **not** advanced to `d0a4104`: the runtime this curriculum was
+reviewed against did not change, so re-pinning it would assert a review that never happened.
+`d0a4104` is recorded in release provenance only — never as an audited baseline, and never as this
+case's runtime-evidence baseline.
+
+`HHH-GAME-C2L4-001` was **not** remediated in the runtime. It remains
+`CURRICULUM_QUALIFICATION_REQUIRED` and `OPEN_AT_AUDITED_GAME_BASELINE` by design, handled by the
+curriculum's science qualification rather than by altering the game.
 
 ## Central learning goal
 
@@ -270,11 +354,22 @@ Activating a package-backed case requires two entries in the browser harness's a
 per-case eligibility maps, one Accessible and one Student. The harness holds those literally on
 purpose, and a case absent from them silently receives zero resize-eligibility, layout-panel and
 invalid-default coverage — the defect its own comment records. Cases 07 to 10 each added their
-own pair in exactly the same way; this candidate adds `"HHH-C2-CASE11": 15` to both.
+own pair in exactly the same way; this case added `"HHH-C2-CASE11": 15` to both at candidate
+stage. **Release conversion does not touch them**: the harness registration is a rendering-
+eligibility fact, not a lifecycle fact, and no repository contract requires a release-state edit
+to it.
 
 ## Preservation
 
-This candidate adds one new unit, one registry field and two per-case entries in the browser
-harness's eligibility maps. It changes no released HHH case, no SSS source, no shared contract, no
-shared validator, no shared rendering code and nothing in the HHH game repository. Cases 07 to 10
-are byte-preserved.
+This release adds files under `hhh/campaign-2/case-11-bloom-that-needed-poison/` and touches
+nothing else in the curriculum tree. Outside the package the only changes are the narrowly
+necessary registration and then release conversion of the existing Case 11 entry in the shared case
+registry, the registration of the case in the browser-harness eligibility maps, and the Case 11
+scoped validator.
+
+It changes no released HHH case, no SSS source, no shared contract, no shared schema, no shared
+rendering code and nothing in the HHH game repository. Cases 07 to 10 are byte-preserved. Case 12
+and the Program Capstone remain planned registry reservations with no `editorPackage`, no history
+record and no approval; this release asserts nothing about their lifecycle. The shared
+game-remediation dependency tracker
+`hhh/production/data/HHH_GAME_REMEDIATION_DEPENDENCY_TRACKER_v1.0.json` is untouched.

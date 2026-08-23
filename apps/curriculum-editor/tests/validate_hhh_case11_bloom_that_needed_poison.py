@@ -70,6 +70,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -86,9 +87,60 @@ LAYOUT_SCHEMA = ROOT / "shared/implementation/layout-overrides.schema.v1.json"
 CASE_ID = "HHH-C2-CASE11"
 LEARNER_ROLES = ("student", "accessible")
 ALL_ROLES = ("student", "teacher", "answer", "accessible")
+# THREE DISTINCT GAME PROVENANCE FACTS. GAME_COMMIT is this case's reviewed RUNTIME AND
+# EVIDENCE baseline - the runtime the curriculum was actually built and reviewed against.
+# It is deliberately NOT defined as "whatever the game repository's main happens to be",
+# and it was NOT advanced when game main moved through a documentation-only commit.
 GAME_COMMIT = "d9fc16baf272cb543c29cbd0c06ec85efad60be8"
 AUDITED_GAME_COMMIT = "9b8545ed6ecf98b337326390400076e36789e056"
+# The README-only correction that closed HHH-DOC-C2L4-001 in the game repository. It is an
+# EXTERNAL DOCUMENTATION CLOSURE and is permitted in release provenance narrative only. It
+# may never appear as this case's runtime/evidence baseline or as an audited baseline.
+README_CLOSURE_GAME_COMMIT = "d0a4104dfa837ab1b44905a460b941022ba108e1"
 OWNER = "Nate / Owner"
+HISTORY = UNIT / "history"
+RELEASE_RECORD = HISTORY / "release-v0.1.json"
+OWNER_APPROVAL_RECORD = HISTORY / "CASE11_OWNER_APPROVAL_v0.1.md"
+RELEASE_RECORD_PATH = "hhh/campaign-2/case-11-bloom-that-needed-poison/history/release-v0.1.json"
+APPROVAL_DATE = "2026-08-23"
+UNIT_PATH = "hhh/campaign-2/case-11-bloom-that-needed-poison"
+# The exact byte set the owner reviewed and printed. It is NOT the certified-source commit:
+# the released task-registry.js bytes are created by release conversion, so the release
+# pins name the release-conversion commit. Conflating the two is the error these checks
+# exist to prevent.
+OWNER_PRINTABLE_BASELINE = "1f335a6ecc5cc6cb770a4b39e69737f094a5a7e0"
+ORIGINAL_CANDIDATE_COMMIT = "876140e1418809c9355590252efcca56d2b73388"
+# ONE owner statement, covering BOTH gates. Case 11 was not approved with two per-gate
+# statements, and manufacturing a second quotation would be a fabrication.
+OWNER_STATEMENT = "approved, including print."
+# Per-gate approval tokens that were NEVER uttered by the owner for this case. They are
+# listed here only so the validator can prove they appear nowhere in the release records.
+FABRICATED_OWNER_TOKENS = ("CASE11_OWNER_SCREEN_REVIEW_PASS", "CASE11_OWNER_PRINT_PASS",
+                           "CASE11_OWNER_REVIEW_APPROVED", "CASE11_PRINT_REVIEW_APPROVED")
+# The printable sources the owner approved. Release conversion may not move a byte of them;
+# only task-registry.js is restamped, and only in its lifecycle leaves.
+FROZEN_PRINTABLE_SOURCES = {
+    "content.html": "5ea13b55cfd1b0868e033e3943878d638e6411e46b022af866455039f53f386b",
+    "presentation.css": "7ab8d0763b6d7db2a3be418b1fad0b3b339137f629fb04d98f1746bc32fe5f3a",
+    "layout-overrides.json": "48c04563bcc9eeadd26c01e26f36d0c712121cf79627f8349d816250c1b92b20",
+}
+# The only two task-registry leaves release conversion is permitted to move.
+RELEASE_LIFECYCLE_LEAVES = {"status": ("DRAFT", "APPROVED_STABLE"),
+                            "ownerReviewStatus": ("OWNER_REVIEW_NOT_STARTED", "OWNER_REVIEW_PASS")}
+PENDING_TOKEN_PATTERN = re.compile(r"COMMIT_[A-Z]_PENDING|PENDING|TBD|XXX|PLACEHOLDER")
+COMMIT_PATTERN = re.compile(r"^[a-f0-9]{40}$")
+RESOLVED_COMMIT_FIELDS = ("originalReleaseApprovalCommit",
+                          "canonicalSourceApprovalCommit",
+                          "formerArtifactRecoveryCommit")
+SOURCE_FILES = (("content", "content.html"), ("presentation", "presentation.css"),
+                ("taskRegistry", "task-registry.js"),
+                ("layoutOverrides", "layout-overrides.json"))
+# The Case 11 review line, recorded verbatim so a later edit cannot quietly invent a
+# disposition that never happened or drop one that did. The ORIGINAL CANDIDATE WAS BLOCKED.
+REVIEW_LINE_COMMITS = (ORIGINAL_CANDIDATE_COMMIT, OWNER_PRINTABLE_BASELINE)
+INDEPENDENT_DISPOSITIONS = ("CASE11_IMPLEMENTATION_INDEPENDENT_REVIEW_BLOCKED",
+                            "CASE11_IMPLEMENTATION_INDEPENDENT_REVIEW_PASS")
+GAME_README_DISPOSITION = "CASE11_GAME_README_CORRECTION_INDEPENDENT_REVIEW_PASS"
 DISPLAY_ORDER = 13
 DISPLAY_LABEL = "11 - The Bloom That Needed Poison"
 TITLE = "The Bloom That Needed Poison"
@@ -531,13 +583,131 @@ def p_source_hashes_match(html_text: str, reg: dict, pkg: dict) -> bool:
                                  ("layoutOverrides", "layout-overrides.json")))
 
 
-def p_candidate_lifecycle(html_text: str, reg: dict, pkg: dict) -> bool:
-    """The candidate stays DRAFT with no release record and no owner approval."""
-    return (pkg["status"] == "DRAFT" and reg["status"] == "DRAFT"
-            and reg["ownerReviewStatus"] == "OWNER_REVIEW_NOT_STARTED"
-            and pkg["approval"]["printStatus"] == "NOT_RUN"
-            and "releaseHistory" not in pkg
-            and not (UNIT / "history").exists())
+# Mutation controls cannot rewrite files on disk, so the record-reading predicates below
+# accept an injected substitute through reserved package keys. A real package never carries
+# them, so the standing positive control always reads the real records from disk.
+def _release_record_text(pkg: dict):
+    if "__releaseRecordText__" in pkg:
+        return pkg["__releaseRecordText__"]
+    return RELEASE_RECORD.read_text(encoding="utf-8") if RELEASE_RECORD.is_file() else None
+
+
+def _approval_record_text(pkg: dict):
+    if "__approvalRecordText__" in pkg:
+        return pkg["__approvalRecordText__"]
+    return (OWNER_APPROVAL_RECORD.read_text(encoding="utf-8")
+            if OWNER_APPROVAL_RECORD.is_file() else None)
+
+
+def _readme_text(pkg: dict):
+    if "__readmeText__" in pkg:
+        return pkg["__readmeText__"]
+    return (UNIT / "README.md").read_text(encoding="utf-8")
+
+
+def _prose(text: str) -> str:
+    """Normalise a record for PROSE-PHRASE matching only.
+
+    Release records are hand-written Markdown and hand-written JSON strings, so a required
+    phrase is routinely broken across a line wrap or interrupted by ``**`` emphasis or a
+    backtick. Matching raw substrings would make these assertions test the author's line
+    breaks rather than the claim, and would fail for a record that says exactly the right
+    thing. Emphasis markers and backticks are removed, whitespace is collapsed and the
+    result is lowercased. Exact-quotation checks - the owner statement, the fabricated
+    per-gate tokens, the commit pins - deliberately do NOT use this and stay byte-exact.
+    """
+    return re.sub(r"\s+", " ", text.replace("**", "").replace("`", "").replace("\\n", " ")).lower()
+
+
+def _source_hashes_on_disk(pkg: dict):
+    if "__sourceHashesOnDisk__" in pkg:
+        return pkg["__sourceHashesOnDisk__"]
+    return {key: hashlib.sha256((SOURCE / name).read_bytes()).hexdigest()
+            for key, name in SOURCE_FILES}
+
+
+def p_released_lifecycle(html_text: str, reg: dict, pkg: dict) -> bool:
+    """The release carries APPROVED_STABLE, OWNER_REVIEW_PASS and a real release record."""
+    return (pkg["status"] == "APPROVED_STABLE" and reg["status"] == "APPROVED_STABLE"
+            and reg["ownerReviewStatus"] == "OWNER_REVIEW_PASS"
+            and pkg["approval"]["printStatus"] == "PASS"
+            and pkg["approval"]["status"] == "APPROVED"
+            and pkg["approval"].get("date") == APPROVAL_DATE
+            and pkg.get("releaseHistory") == RELEASE_RECORD_PATH
+            and _release_record_text(pkg) is not None
+            and _approval_record_text(pkg) is not None)
+
+
+def p_release_record_valid(html_text: str, reg: dict, pkg: dict) -> bool:
+    """A release record exists, is schema-valid and carries no placeholder pin."""
+    raw = _release_record_text(pkg)
+    if raw is None or PENDING_TOKEN_PATTERN.search(raw):
+        return False
+    record = json.loads(raw)
+    if not all(COMMIT_PATTERN.fullmatch(str(record.get(field, "")))
+               for field in RESOLVED_COMMIT_FIELDS):
+        return False
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import validate_static as _vs
+    schema = json.loads(RELEASE_SCHEMA.read_text(encoding="utf-8"))
+    return not _vs.schema_errors(record, schema) and set(record) <= set(schema["properties"])
+
+
+def p_release_source_hashes_agree(html_text: str, reg: dict, pkg: dict) -> bool:
+    """The release record's source hashes match the package's and the bytes on disk."""
+    raw = _release_record_text(pkg)
+    if raw is None:
+        return False
+    record = json.loads(raw)
+    return record["sourceHashes"] == pkg["sourceHashes"] == _source_hashes_on_disk(pkg)
+
+
+def p_printable_baseline_preserved(html_text: str, reg: dict, pkg: dict) -> bool:
+    """The three frozen printable sources still carry their owner-approved bytes."""
+    on_disk = _source_hashes_on_disk(pkg)
+    return (on_disk["content"] == FROZEN_PRINTABLE_SOURCES["content.html"]
+            and on_disk["presentation"] == FROZEN_PRINTABLE_SOURCES["presentation.css"]
+            and on_disk["layoutOverrides"] == FROZEN_PRINTABLE_SOURCES["layout-overrides.json"])
+
+
+def p_owner_statement_not_fabricated(html_text: str, reg: dict, pkg: dict) -> bool:
+    """The one exact owner statement survives and no per-gate token is invented."""
+    scanned = (_approval_record_text(pkg), _release_record_text(pkg), _readme_text(pkg))
+    if any(text is None for text in scanned):
+        return False
+    if any(token in text for text in scanned for token in FABRICATED_OWNER_TOKENS):
+        return False
+    return all(OWNER_STATEMENT in text for text in scanned)
+
+
+def p_no_owner_print_method(html_text: str, reg: dict, pkg: dict) -> bool:
+    """No print environment detail is attributed to the owner."""
+    text = _approval_record_text(pkg)
+    if text is None:
+        return False
+    patterns = (r"\b100\s?%", r"\bactual size\b", r"\bletter paper\b", r"\bA4\b",
+                r"\bduplex\b", r"\bchrome\b", r"\bsafari\b", r"\bfirefox\b",
+                r"\blaserjet\b", r"\binkjet\b", r"\bfit to page\b")
+    return not any(re.search(pattern, text, re.I) for pattern in patterns)
+
+
+def p_game_provenance_not_conflated(html_text: str, reg: dict, pkg: dict) -> bool:
+    """The runtime/evidence baseline is not overwritten by the README-closure commit."""
+    runtime = reg["runtimeDependency"]
+    return (reg["gameCommit"] == GAME_COMMIT
+            and runtime["currentGameCommit"] == GAME_COMMIT
+            and runtime["auditedGameCommit"] == AUDITED_GAME_COMMIT
+            and README_CLOSURE_GAME_COMMIT not in json.dumps(reg)
+            and len({AUDITED_GAME_COMMIT, GAME_COMMIT, README_CLOSURE_GAME_COMMIT}) == 3)
+
+
+def p_no_future_lifecycle_coupling(html_text: str, reg: dict, pkg: dict) -> bool:
+    """Neither release record asserts a Case 12 or Capstone lifecycle state."""
+    release_raw, approval_raw = _release_record_text(pkg), _approval_record_text(pkg)
+    if release_raw is None or approval_raw is None:
+        return False
+    combined = release_raw + approval_raw
+    return "HHH-C2-CASE12" not in combined and "HHH-C2-CAPSTONE" not in combined
 
 
 def swap_layer(html_text: str, source_id: str, new_layer: str) -> str:
@@ -560,35 +730,45 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
     texts = {role: role_text(soup, role) for role in ALL_ROLES}
     teacher_text, answer_text = texts["teacher"], texts["answer"]
 
-    # --- IDENTITY AND CANDIDATE LIFECYCLE -----------------------------------
+    # --- IDENTITY AND RELEASED LIFECYCLE ------------------------------------
     results.check("package identity is HHH-C2-CASE11 v0.1 CORE_CASE in campaign-2",
                   (package["id"], package["version"], package["instructionalType"],
                    package["curriculum"], package["campaign"], package["title"])
                   == (CASE_ID, "0.1", "CORE_CASE", "HHH", "campaign-2", TITLE),
                   json.dumps({k: package.get(k) for k in ("id", "version", "instructionalType", "title")}))
-    results.check("the package and task registry both carry the unreleased candidate lifecycle",
-                  package["status"] == "DRAFT" and registry["status"] == "DRAFT"
-                  and registry["ownerReviewStatus"] == "OWNER_REVIEW_NOT_STARTED"
+    # Release conversion turned the candidate-state lifecycle assertions below into
+    # released-state obligations. Nothing was deleted: every gate the candidate checked in
+    # one direction is still checked, in the other.
+    results.check("the package and task registry both carry the released lifecycle",
+                  package["status"] == "APPROVED_STABLE" and registry["status"] == "APPROVED_STABLE"
+                  and registry["ownerReviewStatus"] == "OWNER_REVIEW_PASS"
                   and registry["version"] == "0.1"
-                  and package["approval"]["status"] == "OWNER_REVIEW_NOT_STARTED"
-                  and package["approval"]["printStatus"] == "NOT_RUN"
+                  and package["approval"]["status"] == "APPROVED"
+                  and package["approval"]["printStatus"] == "PASS"
                   and package["approval"]["owner"] == OWNER
-                  and "date" not in package["approval"],
+                  and package["approval"]["date"] == APPROVAL_DATE,
                   json.dumps({"package": package["status"], "registry": registry["status"],
                               "approval": package["approval"]}))
-    results.check("the candidate claims no release record and no owner approval",
-                  "releaseHistory" not in package and not (UNIT / "history").exists(),
-                  sorted(p.name for p in UNIT.iterdir()))
-    results.check("the unit directory holds only README.md and source/",
+    results.check("the package points at the release record",
+                  package.get("releaseHistory") == RELEASE_RECORD_PATH,
+                  package.get("releaseHistory"))
+    results.check("the owner approval record and the release record both exist",
+                  OWNER_APPROVAL_RECORD.is_file() and RELEASE_RECORD.is_file(),
+                  sorted(x.name for x in HISTORY.iterdir()) if HISTORY.is_dir() else "no history/")
+    results.check("the unit directory holds only README.md, source/ and history/",
                   sorted(p.name for p in UNIT.iterdir() if p.name != ".DS_Store")
-                  == ["README.md", "source"],
+                  == ["README.md", "history", "source"],
                   sorted(p.name for p in UNIT.iterdir()))
+    results.check("history/ holds only the owner approval record and the release record",
+                  sorted(p.name for p in HISTORY.iterdir() if p.name != ".DS_Store")
+                  == ["CASE11_OWNER_APPROVAL_v0.1.md", "release-v0.1.json"],
+                  sorted(p.name for p in HISTORY.iterdir()))
     results.check("the source directory holds exactly the four canonical sources plus the package",
                   sorted(p.name for p in SOURCE.iterdir() if p.name != ".DS_Store")
                   == ["case-package.json", "content.html", "layout-overrides.json",
                       "presentation.css", "task-registry.js"],
                   sorted(p.name for p in SOURCE.iterdir()))
-    results.check("the candidate adds no generated artifact, published role HTML or PDF",
+    results.check("the release added no generated artifact, published role HTML or PDF",
                   not [q for q in UNIT.rglob("*")
                        if q.suffix.lower() in {".pdf", ".png", ".jpg", ".jpeg", ".svg", ".docx"}
                        or (q.suffix.lower() == ".html" and q.name != "content.html")],
@@ -627,18 +807,22 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
     shared = json.loads(REGISTRY_FILE.read_text(encoding="utf-8"))
     entry = next(c for cur in shared["curricula"] if cur["id"] == "HHH"
                  for camp in cur["campaigns"] for c in camp["cases"] if c["id"] == CASE_ID)
-    results.check("the shared registry entry carries the exact locked identity and the candidate lifecycle",
-                  entry["status"] == "DRAFT" and entry["packageStatus"] == "DRAFT"
+    results.check("the shared registry entry carries the exact locked identity and the released lifecycle",
+                  entry["status"] == "APPROVED_STABLE" and entry["packageStatus"] == "APPROVED"
                   and entry["displayOrder"] == DISPLAY_ORDER and entry["displayLabel"] == DISPLAY_LABEL
                   and entry["title"] == TITLE
                   and entry["instructionalType"] == "CORE_CASE" and entry["version"] == "0.1"
                   and entry["editorShell"] == "1.0"
                   and entry["centralWorkflow"] == "CANONICAL"
                   and entry["editorPackage"] == EDITOR_PACKAGE
-                  and "historyRecord" not in entry
-                  and entry["approval"] == {"owner": OWNER, "status": "OWNER_REVIEW_NOT_STARTED",
-                                            "printStatus": "NOT_RUN"},
+                  and entry["historyRecord"] == RELEASE_RECORD_PATH
+                  and entry["approval"] == {"date": APPROVAL_DATE, "owner": OWNER,
+                                            "status": "APPROVED", "printStatus": "PASS"},
                   json.dumps(entry))
+    results.check("the shared registry and the package name the same release record",
+                  entry["historyRecord"] == package.get("releaseHistory") == RELEASE_RECORD_PATH,
+                  json.dumps({"registry": entry.get("historyRecord"),
+                              "package": package.get("releaseHistory")}))
     all_hhh = [c["id"] for cur in shared["curricula"] if cur["id"] == "HHH"
                for camp in cur["campaigns"] for c in camp["cases"]]
     results.check("exactly one HHH-C2-CASE11 identity exists in the shared registry",
@@ -658,16 +842,364 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
     results.check("the registry display label and the package identity agree",
                   registry["displayLabel"] == entry["displayLabel"] == DISPLAY_LABEL
                   and registry["title"] == package["title"] == entry["title"] == TITLE)
-    # Release-history readiness. No release record exists at candidate stage. The shared
-    # schema must exist so that a Case 11 release record can later be validated directly
-    # against it, which is the standing workaround for validate_static.py's HHH gap in
-    # its release-history schema loop. No release record is fabricated here to satisfy
-    # a future condition.
-    results.check("the shared release-history schema exists for a later direct validation",
+    results.check("the shared release-history schema exists for the direct validation below",
                   RELEASE_SCHEMA.is_file(), str(RELEASE_SCHEMA))
-    results.check("no Case 11 release record exists anywhere in the tree",
-                  not list(UNIT.rglob("release-*.json")),
-                  [str(q) for q in UNIT.rglob("release-*.json")])
+    results.check("exactly one Case 11 release record exists in the tree",
+                  [q.name for q in UNIT.rglob("release-*.json")] == ["release-v0.1.json"],
+                  [str(q.relative_to(UNIT)) for q in UNIT.rglob("release-*.json")])
+
+    # --- THE RELEASE RECORD --------------------------------------------------
+    # The release record is only trustworthy if it agrees with the package it describes,
+    # resolves every commit pin to a real SHA, and can be shown to describe a tree that
+    # actually carries the bytes it claims.
+    release = json.loads(RELEASE_RECORD.read_text(encoding="utf-8"))
+    release_text = json.dumps(release)
+    approval_text = OWNER_APPROVAL_RECORD.read_text(encoding="utf-8")
+    readme_text = (UNIT / "README.md").read_text(encoding="utf-8")
+    results.check("release record identity, version, owner and date match the package",
+                  (release["schemaVersion"], release["caseId"], release["curriculumVersion"],
+                   release["status"], release["approvalDate"], release["owner"])
+                  == (1, CASE_ID, package["version"], "APPROVED_STABLE",
+                      package["approval"]["date"], package["approval"]["owner"]),
+                  json.dumps({k: release.get(k) for k in
+                              ("schemaVersion", "caseId", "curriculumVersion",
+                               "status", "approvalDate", "owner")}))
+    results.check("the release record, the package and the shared registry agree on owner and date",
+                  release["owner"] == package["approval"]["owner"] == entry["approval"]["owner"] == OWNER
+                  and release["approvalDate"] == package["approval"]["date"]
+                  == entry["approval"]["date"] == APPROVAL_DATE,
+                  json.dumps({"record": [release["owner"], release["approvalDate"]],
+                              "package": package["approval"], "registry": entry["approval"]}))
+    results.check("release record source hashes match the certified source hashes",
+                  release["sourceHashes"] == package["sourceHashes"],
+                  json.dumps({"release": release["sourceHashes"],
+                              "package": package["sourceHashes"]}))
+    results.check("release record page counts match the package role structure",
+                  release["rolePageCounts"]
+                  == {role: package["rolePageStructure"][role]["pageCount"] for role in ALL_ROLES},
+                  json.dumps(release["rolePageCounts"]))
+    results.check("release record page counts match the declared 8/7/4/10 and the task registry",
+                  release["rolePageCounts"] == EXPECTED_PAGES == registry["roles"],
+                  json.dumps({"record": release["rolePageCounts"], "registry": registry["roles"]}))
+    for field in RESOLVED_COMMIT_FIELDS:
+        results.check(f"release record {field} is a resolved 40-character commit",
+                      bool(COMMIT_PATTERN.fullmatch(str(release.get(field, "")))),
+                      release.get(field))
+    results.check("no pending or placeholder token survives anywhere in the release record",
+                  not PENDING_TOKEN_PATTERN.search(RELEASE_RECORD.read_text(encoding="utf-8")),
+                  sorted(set(PENDING_TOKEN_PATTERN.findall(
+                      RELEASE_RECORD.read_text(encoding="utf-8")))))
+    results.check("no pending or placeholder token survives in the owner approval record",
+                  not PENDING_TOKEN_PATTERN.search(approval_text),
+                  sorted(set(PENDING_TOKEN_PATTERN.findall(approval_text))))
+    results.check("the release record carries measured validation rather than the provisional stub",
+                  release["acceptedValidation"].get("status") == "PASS"
+                  and "caseScopedValidator" in release["acceptedValidation"],
+                  release["acceptedValidation"].get("status"))
+    # The certified-source commit must actually carry the four hashes the record claims.
+    # Checking the record against itself would prove nothing.
+    certified = release["canonicalSourceApprovalCommit"]
+    blobs = {}
+    for key, filename in SOURCE_FILES:
+        try:
+            blobs[key] = hashlib.sha256(subprocess.run(
+                ["git", "show", f"{certified}:{UNIT_PATH}/source/{filename}"],
+                cwd=ROOT, check=True, capture_output=True).stdout).hexdigest()
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            blobs[key] = None
+    results.check("the certified-source commit really carries the released source bytes",
+                  blobs == release["sourceHashes"], json.dumps(blobs))
+    results.check("the working tree still carries the released source bytes",
+                  {key: hashlib.sha256((SOURCE / filename).read_bytes()).hexdigest()
+                   for key, filename in SOURCE_FILES} == release["sourceHashes"])
+    results.check("every commit pin in the release record resolves to a real commit",
+                  all(subprocess.run(["git", "cat-file", "-e", f"{release[field]}^{{commit}}"],
+                                     cwd=ROOT, capture_output=True).returncode == 0
+                      for field in RESOLVED_COMMIT_FIELDS),
+                  json.dumps({f: release[f] for f in RESOLVED_COMMIT_FIELDS}))
+    # The printable baseline is a separate fact and must never be overwritten by the
+    # certified-source commit, nor silently equated with it.
+    results.check("the owner approval record names the owner-approved printable baseline",
+                  OWNER_PRINTABLE_BASELINE in approval_text)
+    results.check("the release record preserves the printable baseline separately from the certified commit",
+                  OWNER_PRINTABLE_BASELINE in release_text and certified != OWNER_PRINTABLE_BASELINE,
+                  json.dumps({"printableBaseline": OWNER_PRINTABLE_BASELINE,
+                              "certifiedSourceCommit": certified}))
+    results.check("the README preserves the printable baseline separately from the certified commit",
+                  OWNER_PRINTABLE_BASELINE in readme_text)
+    results.check("the owner approval record separates the owner-approved from the released task-registry hash",
+                  release["sourceHashes"]["taskRegistry"] in approval_text
+                  and FROZEN_PRINTABLE_SOURCES["content.html"] in approval_text
+                  and "not true, and is not claimed here" in _prose(approval_text))
+
+    # --- PRINTABLE PARITY AGAINST THE OWNER BASELINE -------------------------
+    # Release conversion is only legitimate if it moved no printable byte. This is proven
+    # against the owner-approved commit itself, not against the record's claim.
+    baseline_blobs = {}
+    for filename in FROZEN_PRINTABLE_SOURCES:
+        try:
+            baseline_blobs[filename] = hashlib.sha256(subprocess.run(
+                ["git", "show", f"{OWNER_PRINTABLE_BASELINE}:{UNIT_PATH}/source/{filename}"],
+                cwd=ROOT, check=True, capture_output=True).stdout).hexdigest()
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            baseline_blobs[filename] = None
+    for filename, expected in FROZEN_PRINTABLE_SOURCES.items():
+        live = hashlib.sha256((SOURCE / filename).read_bytes()).hexdigest()
+        results.check(f"{filename} is byte-identical to the owner-approved printable baseline",
+                      live == expected == baseline_blobs[filename],
+                      json.dumps({"baseline": baseline_blobs[filename], "released": live}))
+    # task-registry.js is the one source release conversion may restamp, and only in the two
+    # lifecycle leaves. Whole-object comparison, so a quiet instructional edit hidden behind
+    # an identical leaf count cannot pass.
+    try:
+        baseline_registry = json.loads(re.sub(
+            r"^\s*window\.[A-Z0-9_]+\s*=\s*", "",
+            subprocess.run(["git", "show",
+                            f"{OWNER_PRINTABLE_BASELINE}:{UNIT_PATH}/source/task-registry.js"],
+                           cwd=ROOT, check=True, capture_output=True).stdout.decode("utf-8")
+        ).rstrip().removesuffix(";"))
+    except (subprocess.CalledProcessError, FileNotFoundError, json.JSONDecodeError):
+        baseline_registry = None
+
+    def _leaves(node, prefix=""):
+        found = {}
+        if isinstance(node, dict):
+            for key, value in node.items():
+                found.update(_leaves(value, f"{prefix}.{key}" if prefix else key))
+        elif isinstance(node, list):
+            for index, value in enumerate(node):
+                found.update(_leaves(value, f"{prefix}[{index}]"))
+        else:
+            found[prefix] = node
+        return found
+
+    baseline_leaves = _leaves(baseline_registry) if baseline_registry is not None else {}
+    released_leaves = _leaves(registry)
+    results.check("the task registry key set is unchanged from the owner-approved baseline",
+                  bool(baseline_leaves) and set(baseline_leaves) == set(released_leaves),
+                  json.dumps({"onlyBaseline": sorted(set(baseline_leaves) - set(released_leaves))[:20],
+                              "onlyReleased": sorted(set(released_leaves) - set(baseline_leaves))[:20]}))
+    results.check("the task registry top-level key order is unchanged from the owner-approved baseline",
+                  baseline_registry is not None and list(baseline_registry) == list(registry),
+                  json.dumps({"baseline": list(baseline_registry or {})[:8],
+                              "released": list(registry)[:8]}))
+    moved = {k: (baseline_leaves.get(k), released_leaves.get(k))
+             for k in released_leaves if baseline_leaves.get(k) != released_leaves.get(k)}
+    results.check("only the two non-rendering lifecycle leaves moved in the task registry",
+                  moved == {k: v for k, v in RELEASE_LIFECYCLE_LEAVES.items()},
+                  json.dumps(moved))
+    results.check("no instructional, historical, certification or rendering task-registry leaf moved",
+                  all(k in RELEASE_LIFECYCLE_LEAVES for k in moved), sorted(moved))
+    # The lifecycle leaves are non-rendering by construction: neither string may appear on
+    # any printable page.
+    for leaf, (_, released_value) in RELEASE_LIFECYCLE_LEAVES.items():
+        results.check(f"the {leaf} lifecycle value renders on no printable page",
+                      not any(released_value.lower() in texts[role].lower() for role in ALL_ROLES),
+                      released_value)
+
+    # --- THE OWNER GATE, RECORDED EXACTLY AND ONCE ---------------------------
+    # The owner gave ONE statement covering BOTH gates. Splitting it into two per-gate
+    # quotations, or inventing a token phrase for either gate, would be a fabrication.
+    for label, text in (("owner approval record", approval_text),
+                        ("release record", release_text),
+                        ("README", readme_text)):
+        results.check(f"the {label} preserves the exact owner statement verbatim",
+                      OWNER_STATEMENT in text, OWNER_STATEMENT)
+    results.check("the owner approval record quotes the single owner statement exactly once",
+                  approval_text.count(f"> {OWNER_STATEMENT}") == 1,
+                  approval_text.count(f"> {OWNER_STATEMENT}"))
+    for label, text in (("owner approval record", approval_text),
+                        ("release record", release_text),
+                        ("README", readme_text)):
+        leaked = [token for token in FABRICATED_OWNER_TOKENS if token in text]
+        results.check(f"the {label} invents no per-gate owner quotation", not leaked, leaked)
+    results.check("no record claims the owner gave two separate statements",
+                  all("two separate statements" not in text.lower()
+                      and "two owner statements" not in text.lower()
+                      for text in (approval_text, release_text, readme_text)))
+    for label, text in (("owner approval record", approval_text),
+                        ("release record", release_text)):
+        results.check(f"the {label} states that one statement covered both gates",
+                      "covered both gates" in _prose(text), label)
+    results.check("the owner approval record states both gates and the approval date",
+                  APPROVAL_DATE in approval_text and OWNER in approval_text
+                  and "**PASS**" in approval_text, APPROVAL_DATE)
+
+    # --- THE REVIEW LINE, PRESERVED TRUTHFULLY -------------------------------
+    for commit in REVIEW_LINE_COMMITS:
+        results.check(f"the owner approval record records the review-line commit {commit[:7]}",
+                      commit in approval_text, commit)
+    for disposition in INDEPENDENT_DISPOSITIONS:
+        results.check(f"the release record and the owner approval record record {disposition} exactly",
+                      disposition in release_text and disposition in approval_text, disposition)
+    results.check("the original candidate is recorded as BLOCKED, not as having passed",
+                  "CASE11_IMPLEMENTATION_INDEPENDENT_REVIEW_BLOCKED" in approval_text
+                  and ORIGINAL_CANDIDATE_COMMIT in approval_text
+                  and "did not pass" in approval_text.lower())
+    results.check("the one material blocker is recorded truthfully in both records",
+                  all("page 4" in text.lower() and "page-frame" in text
+                      and "footer" in text.lower() and "div" in text.lower()
+                      for text in (approval_text, release_text)))
+    results.check("no independent disposition is invented beyond the two that occurred",
+                  not re.search(
+                      r"CASE11_IMPLEMENTATION_INDEPENDENT(?!_REVIEW_BLOCKED|_REVIEW_PASS)",
+                      release_text + approval_text + readme_text),
+                  sorted(set(re.findall(r"CASE11_IMPLEMENTATION_INDEPENDENT[A-Z_]*",
+                                        release_text + approval_text + readme_text))))
+    results.check("no post-owner independent review is claimed for this case",
+                  "no post-owner independent review" in (approval_text + release_text).lower()
+                  and "none is claimed" in (approval_text + release_text).lower())
+
+    # --- THE EXTERNAL GAME-DOCUMENTATION CLOSURE -----------------------------
+    # Three provenance facts, three distinct commits. The README correction is an EXTERNAL
+    # DOCUMENTATION closure and may never stand in for the runtime/evidence baseline.
+    results.check("the three game provenance commits are three distinct values",
+                  len({AUDITED_GAME_COMMIT, GAME_COMMIT, README_CLOSURE_GAME_COMMIT}) == 3)
+    results.check("the task registry runtime/evidence gameCommit is still the reviewed baseline",
+                  registry["gameCommit"] == GAME_COMMIT
+                  and registry["runtimeDependency"]["currentGameCommit"] == GAME_COMMIT
+                  and registry["runtimeDependency"]["auditedGameCommit"] == AUDITED_GAME_COMMIT,
+                  json.dumps({"gameCommit": registry["gameCommit"],
+                              "current": registry["runtimeDependency"]["currentGameCommit"],
+                              "audited": registry["runtimeDependency"]["auditedGameCommit"]}))
+    results.check("the README-closure commit is not re-pinned into the task registry anywhere",
+                  README_CLOSURE_GAME_COMMIT not in json.dumps(registry),
+                  README_CLOSURE_GAME_COMMIT)
+    results.check("the README-closure commit is not pinned as this case's package provenance",
+                  README_CLOSURE_GAME_COMMIT not in json.dumps(package))
+    results.check("the release record records the README closure and its independent disposition",
+                  README_CLOSURE_GAME_COMMIT in release_text
+                  and GAME_README_DISPOSITION in release_text
+                  and "HHH-DOC-C2L4-001" in release_text)
+    results.check("the owner approval record records the README closure the same way",
+                  README_CLOSURE_GAME_COMMIT in approval_text
+                  and GAME_README_DISPOSITION in approval_text
+                  and "HHH-DOC-C2L4-001" in approval_text)
+    results.check("the records state the README correction touched README.md only",
+                  all("readme.md only" in _prose(text) and "byte-identical" in _prose(text)
+                      for text in (approval_text, release_text)))
+    results.check("no record describes the README closure as a C2 L4 runtime change",
+                  all("runtime change" not in _prose(text)
+                      or "not a c2 l4 runtime change" in _prose(text)
+                      or "not a runtime change" in _prose(text)
+                      for text in (approval_text, release_text, readme_text)))
+    results.check("the records state the runtime/evidence gameCommit was deliberately not re-pinned",
+                  all("not re-pinned" in _prose(text) or "not advanced" in _prose(text)
+                      for text in (approval_text, release_text)))
+    results.check("HHH-GAME-C2L4-001 is still recorded as handled by curriculum qualification",
+                  all("HHH-GAME-C2L4-001" in text for text in (approval_text, release_text))
+                  and "not remediated in the runtime" in _prose(approval_text)
+                  and "was not remediated in the runtime" in _prose(release_text))
+
+    # --- NO OWNER PRINT METHOD, NO PDF, NO BUNDLE ----------------------------
+    # Word-anchored on purpose: a bare substring scan would match hexadecimal inside a
+    # commit pin or a source hash and report a paper size that nobody wrote.
+    print_method_patterns = (r"\b100\s?%", r"\bactual size\b", r"\bletter paper\b", r"\bA4\b",
+                             r"\bduplex\b", r"\bchrome\b", r"\bsafari\b", r"\bfirefox\b",
+                             r"\blaserjet\b", r"\binkjet\b", r"\bfit to page\b",
+                             r"\bprint scale of\b", r"\bat \d+\s?% scale\b")
+    owner_facing = (("release record acceptedPrintStatus", release["acceptedPrintStatus"]),
+                    ("release record migration notes", json.dumps(release["migrationNotes"])),
+                    ("owner approval record", approval_text))
+    for label, text in owner_facing:
+        leaked = [pattern for pattern in print_method_patterns if re.search(pattern, text, re.I)]
+        results.check(f"the {label} asserts no owner print method", not leaked, leaked)
+    for label, text in (("release record", release_text),
+                        ("owner approval record", approval_text)):
+        results.check(f"the {label} states that no owner print method is asserted",
+                      "no browser, printer" in text, label)
+    browser_name_pattern = re.compile(r"\bchrome\b|\bsafari\b|\bfirefox\b|\bedge\b", re.I)
+    engineering_tooling_entries = {"browser", "browserRunnerEnvironment", "rolePageCountsAndFit",
+                                   "printableParity"}
+    named_tooling = sorted(key for key, value in release["acceptedValidation"].items()
+                           if isinstance(value, str) and browser_name_pattern.search(value))
+    results.check("only declared engineering entries name a browser anywhere in the record",
+                  set(named_tooling) <= engineering_tooling_entries, named_tooling)
+    for key in named_tooling:
+        value = release["acceptedValidation"][key]
+        results.check(f"acceptedValidation.{key} declares its browser as engineering measurement, "
+                      "not the owner's environment",
+                      "not a description of the owner" in value or "not the owner's" in value, key)
+    results.check("the release record keeps production HTML-only with no canonical PDF",
+                  "html-only" in _prose(release["artifactPolicy"])
+                  and "no canonical pdf artifact exists" in _prose(release["acceptedPrintStatus"]))
+    results.check("the owner approval record states that no canonical PDF was approved or required",
+                  "No canonical PDF was produced, approved, or required" in approval_text)
+    results.check("the release record records no former generated artifact, verified not assumed",
+                  release["formerArtifacts"]["status"] == "NO_FORMER_GENERATED_ARTIFACTS"
+                  and "every path ever committed" in release["formerArtifacts"]["reason"].lower(),
+                  release["formerArtifacts"]["status"])
+    results.check("the release record claims no owner-approved bundle",
+                  "bundle" not in release_text.lower()
+                  or "no owner-approved bundle exists and none is claimed" in release_text.lower())
+    results.check("the owner approval record claims no owner-approved bundle",
+                  "no owner-approved bundle exists and none is claimed" in approval_text.lower())
+    results.check("no prior approved release is claimed for a first release",
+                  release["priorApprovedReleases"] == [] and release["retiredArtifacts"] == []
+                  and "correctiveOf" not in release)
+
+    # --- THE RECORD AGAINST ITS OWN SHARED SCHEMA ----------------------------
+    # The release-history schema loop in validate_static.py is bound to the SSS partition
+    # and never reaches an HHH package, so an HHH release record would otherwise ship
+    # unvalidated against its own schema. This closes that gap for Case 11, reusing the
+    # shared helper and the shared schema rather than introducing or modifying either.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import validate_static as _vs  # noqa: E402
+    history_schema = json.loads(RELEASE_SCHEMA.read_text(encoding="utf-8"))
+    schema_findings = _vs.schema_errors(release, history_schema)
+    results.check("the release record validates against case-release-history.schema.v1.json",
+                  not schema_findings, schema_findings)
+    results.check("the release record declares no field the shared schema does not define",
+                  set(release) <= set(history_schema["properties"]),
+                  sorted(set(release) - set(history_schema["properties"])))
+    results.check("every schema-required release field is present",
+                  set(history_schema["required"]) <= set(release),
+                  sorted(set(history_schema["required"]) - set(release)))
+    results.check("the release record carries the frozen role DOM baselines",
+                  set(release["frozenNonAccessibleDomBaselines"]) == {"student", "teacher", "answer", "note"}
+                  and all(re.fullmatch(r"[a-f0-9]{64}", release["frozenNonAccessibleDomBaselines"][role])
+                          for role in ("student", "teacher", "answer")))
+    live_dom = {role: _vs.role_dom_hash(soup, role) for role in ALL_ROLES}
+    results.check("the frozen role DOM baselines match the released content.html",
+                  all(release["frozenNonAccessibleDomBaselines"][role] == live_dom[role]
+                      for role in ("student", "teacher", "answer")),
+                  json.dumps(live_dom))
+    results.check("the recorded Accessible DOM hash matches the released content.html",
+                  live_dom["accessible"] in release["frozenNonAccessibleDomBaselines"]["note"],
+                  live_dom["accessible"])
+    # All four role DOM hashes must equal those of the owner-approved printable baseline.
+    try:
+        baseline_soup = BeautifulSoup(subprocess.run(
+            ["git", "show", f"{OWNER_PRINTABLE_BASELINE}:{UNIT_PATH}/source/content.html"],
+            cwd=ROOT, check=True, capture_output=True).stdout.decode("utf-8"), "html.parser")
+        baseline_dom = {role: _vs.role_dom_hash(baseline_soup, role) for role in ALL_ROLES}
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        baseline_dom = {}
+    results.check("all four role DOM hashes are identical to the owner-approved printable baseline",
+                  baseline_dom == live_dom and bool(baseline_dom),
+                  json.dumps({"baseline": baseline_dom, "released": live_dom}))
+
+    # --- NO RELEASE METADATA ON A CLASSROOM PAGE -----------------------------
+    release_metadata_tokens = ("originalReleaseApprovalCommit", "canonicalSourceApprovalCommit",
+                               "formerArtifactRecoveryCommit", "acceptedValidation",
+                               "frozenNonAccessibleDomBaselines", "priorApprovedReleases",
+                               "acceptedPrintStatus", "APPROVED_STABLE", "OWNER_REVIEW_PASS",
+                               OWNER_PRINTABLE_BASELINE, ORIGINAL_CANDIDATE_COMMIT, certified,
+                               README_CLOSURE_GAME_COMMIT, OWNER_STATEMENT)
+    for role in ALL_ROLES:
+        leaked = [token for token in release_metadata_tokens if token.lower() in texts[role].lower()]
+        results.check(f"{role}: no release metadata reaches a printable page", not leaked, leaked)
+
+    # --- NO FUTURE LIFECYCLE COUPLING ----------------------------------------
+    # Case 10's release line had to be corrected because it froze a forward assertion about
+    # a later case. This validator asserts nothing about Case 12 or the Capstone, and says
+    # so where a future author will read it.
+    results.check("this release asserts no Case 12 or Capstone lifecycle state anywhere",
+                  "HHH-C2-CASE12" not in release_text and "HHH-C2-CAPSTONE" not in release_text
+                  and "HHH-C2-CASE12" not in approval_text
+                  and "HHH-C2-CAPSTONE" not in approval_text)
+    results.check("this release reserves no future displayOrder",
+                  not re.search(r"displayOrder\s*1[4-9]", release_text + approval_text))
 
     # --- THE TWO OPEN AUDIT DEPENDENCIES ------------------------------------
     tracker = json.loads(TRACKER_FILE.read_text(encoding="utf-8"))
@@ -1705,9 +2237,82 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
         ("a source hash that stops matching its bytes is detectable",
          p_source_hashes_match, html, registry,
          mutate_package(lambda p: p["sourceHashes"].__setitem__("content", "0" * 64))),
-        ("a candidate quietly claiming release is detectable",
-         p_candidate_lifecycle, html, registry,
-         mutate_package(lambda p: p.__setitem__("status", "APPROVED_STABLE"))),
+        # --- RELEASE-STATE MUTATION COVERAGE ---------------------------------
+        ("a release that silently reverts to the candidate lifecycle is detectable",
+         p_released_lifecycle, html, registry,
+         mutate_package(lambda p: p.__setitem__("status", "DRAFT"))),
+        ("a release whose owner review is not marked passed is detectable",
+         p_released_lifecycle, html,
+         mutate_registry(lambda r: r.__setitem__("ownerReviewStatus", "OWNER_REVIEW_NOT_STARTED")),
+         package),
+        ("a released package that stops pointing at its release record is detectable",
+         p_released_lifecycle, html, registry,
+         mutate_package(lambda p: p.pop("releaseHistory", None))),
+        ("a missing release record is detectable",
+         p_release_record_valid, html, registry,
+         mutate_package(lambda p: p.__setitem__("__releaseRecordText__", None))),
+        ("an unresolved placeholder pin surviving into the release record is detectable",
+         p_release_record_valid, html, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__releaseRecordText__",
+             RELEASE_RECORD.read_text(encoding="utf-8").replace(
+                 json.loads(RELEASE_RECORD.read_text(encoding="utf-8"))["canonicalSourceApprovalCommit"],
+                 "COMMIT_A_PENDING")))),
+        ("a release record that stops validating against the shared schema is detectable",
+         p_release_record_valid, html, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__releaseRecordText__",
+             json.dumps({**json.loads(RELEASE_RECORD.read_text(encoding="utf-8")),
+                         "undeclaredField": "not in the schema"})))),
+        ("a source hash that stops matching the released bytes is detectable",
+         p_release_source_hashes_agree, html, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__sourceHashesOnDisk__",
+             {**{k: v for k, v in p["sourceHashes"].items()}, "content": "0" * 64}))),
+        ("a release record whose hashes disagree with the package is detectable",
+         p_release_source_hashes_agree, html, registry,
+         mutate_package(lambda p: p["sourceHashes"].__setitem__("presentation", "1" * 64))),
+        ("a printable source moving off the owner-approved baseline is detectable",
+         p_printable_baseline_preserved, html, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__sourceHashesOnDisk__",
+             {"content": "2" * 64, "presentation": FROZEN_PRINTABLE_SOURCES["presentation.css"],
+              "taskRegistry": p["sourceHashes"]["taskRegistry"],
+              "layoutOverrides": FROZEN_PRINTABLE_SOURCES["layout-overrides.json"]}))),
+        ("a fabricated per-gate owner quotation is detectable",
+         p_owner_statement_not_fabricated, html, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__approvalRecordText__",
+             OWNER_APPROVAL_RECORD.read_text(encoding="utf-8")
+             + "\n\n> CASE11_OWNER_PRINT_PASS\n"))),
+        ("losing the exact owner statement is detectable",
+         p_owner_statement_not_fabricated, html, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__approvalRecordText__",
+             OWNER_APPROVAL_RECORD.read_text(encoding="utf-8").replace(OWNER_STATEMENT,
+                                                                       "approved.")))),
+        ("an invented owner print method is detectable",
+         p_no_owner_print_method, html, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__approvalRecordText__",
+             OWNER_APPROVAL_RECORD.read_text(encoding="utf-8")
+             + "\n\nThe owner printed at 100% on letter paper.\n"))),
+        ("re-pinning the runtime/evidence gameCommit to the README-closure commit is detectable",
+         p_game_provenance_not_conflated, html,
+         mutate_registry(lambda r: r.__setitem__("gameCommit", README_CLOSURE_GAME_COMMIT)),
+         package),
+        ("advancing currentGameCommit to the README-closure commit is detectable",
+         p_game_provenance_not_conflated, html,
+         mutate_registry(lambda r: r["runtimeDependency"].__setitem__(
+             "currentGameCommit", README_CLOSURE_GAME_COMMIT)),
+         package),
+        ("coupling this release to a future Case 12 lifecycle is detectable",
+         p_no_future_lifecycle_coupling, html, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__releaseRecordText__",
+             RELEASE_RECORD.read_text(encoding="utf-8").replace(
+                 '"retiredArtifacts": []',
+                 '"retiredArtifacts": [], "_note": "HHH-C2-CASE12 remains DRAFT"')))),
     ]
     for name, predicate, mutated_html, mutated_registry, mutated_package in mutations:
         results.check(f"mutation control holds on the real package: {name}",
