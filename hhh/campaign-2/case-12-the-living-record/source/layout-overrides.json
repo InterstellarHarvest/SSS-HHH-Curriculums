@@ -1,0 +1,657 @@
+{
+  "schemaVersion": 1,
+  "caseId": "HHH-C2-CASE12",
+  "edition": "accessible",
+  "stepPx": 4,
+  "areas": [
+    {
+      "id": "HHH-C2-CASE12:accessible:t2:a2-requires",
+      "persistId": "a2-requires",
+      "pageId": "accessible-record-07",
+      "taskId": 2,
+      "label": "Accessible Task 2 what a strong network claim would have to show",
+      "minPx": 76,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CASE12:accessible:t2:a2-check",
+      "persistId": "a2-check",
+      "pageId": "accessible-record-07",
+      "taskId": 2,
+      "label": "Accessible Task 2 one thing you would check",
+      "minPx": 76,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CASE12:accessible:t2:a2-provisional",
+      "persistId": "a2-provisional",
+      "pageId": "accessible-record-07",
+      "taskId": 2,
+      "label": "Accessible Task 2 provisional reading",
+      "minPx": 76,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CASE12:accessible:t3:a3-what-dated",
+      "persistId": "a3-what-dated",
+      "pageId": "accessible-record-08",
+      "taskId": 3,
+      "label": "Accessible Task 3 what the 407 million year figure dates",
+      "minPx": 76,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CASE12:accessible:t3:a3-why",
+      "persistId": "a3-why",
+      "pageId": "accessible-record-08",
+      "taskId": 3,
+      "label": "Accessible Task 3 why the fossil date is not an origin date",
+      "minPx": 76,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CASE12:accessible:t5:a5-in-kind",
+      "persistId": "a5-in-kind",
+      "pageId": "accessible-record-11",
+      "taskId": 5,
+      "label": "Accessible Task 5 why the fictional field is different in kind",
+      "minPx": 100,
+      "maxPx": 360
+    },
+    {
+      "id": "HHH-C2-CASE12:accessible:t6:a6-corrected",
+      "persistId": "a6-corrected",
+      "pageId": "accessible-record-12",
+      "taskId": 6,
+      "label": "Accessible Task 6 corrected restatement of the overcorrection",
+      "minPx": 100,
+      "maxPx": 360
+    },
+    {
+      "id": "HHH-C2-CASE12:accessible:t7:a7-p1",
+      "persistId": "a7-p1",
+      "pageId": "accessible-record-13",
+      "taskId": 7,
+      "label": "Accessible Task 7 Part 1 statement",
+      "minPx": 72,
+      "maxPx": 300
+    },
+    {
+      "id": "HHH-C2-CASE12:accessible:t7:a7-p2",
+      "persistId": "a7-p2",
+      "pageId": "accessible-record-13",
+      "taskId": 7,
+      "label": "Accessible Task 7 Part 2 statement",
+      "minPx": 72,
+      "maxPx": 300
+    },
+    {
+      "id": "HHH-C2-CASE12:accessible:t7:a7-p3",
+      "persistId": "a7-p3",
+      "pageId": "accessible-record-13",
+      "taskId": 7,
+      "label": "Accessible Task 7 Part 3 statement",
+      "minPx": 72,
+      "maxPx": 300
+    },
+    {
+      "id": "HHH-C2-CASE12:accessible:t7:a7-p4",
+      "persistId": "a7-p4",
+      "pageId": "accessible-record-13",
+      "taskId": 7,
+      "label": "Accessible Task 7 Part 4 statement",
+      "minPx": 72,
+      "maxPx": 300
+    },
+    {
+      "id": "HHH-C2-CASE12:accessible:t7:a7-p5",
+      "persistId": "a7-p5",
+      "pageId": "accessible-record-13",
+      "taskId": 7,
+      "label": "Accessible Task 7 Part 5 statement",
+      "minPx": 72,
+      "maxPx": 300
+    },
+    {
+      "id": "HHH-C2-CASE12:accessible:t7:a7-p6",
+      "persistId": "a7-p6",
+      "pageId": "accessible-record-13",
+      "taskId": 7,
+      "label": "Accessible Task 7 Part 6 the final qualified synthesis",
+      "minPx": 148,
+      "maxPx": 400
+    },
+    {
+      "id": "HHH-C2-CASE12:accessible:t8:a8-reason",
+      "persistId": "a8-reason",
+      "pageId": "accessible-record-14",
+      "taskId": 8,
+      "label": "Accessible Task 8 why that field was chosen",
+      "minPx": 76,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CASE12:accessible:t8:a8-evidence",
+      "persistId": "a8-evidence",
+      "pageId": "accessible-record-14",
+      "taskId": 8,
+      "label": "Accessible Task 8 evidence that would strengthen the claim",
+      "minPx": 76,
+      "maxPx": 320
+    }
+  ],
+  "lockedAreas": [
+    {
+      "persistId": "a-name",
+      "reason": "identity"
+    },
+    {
+      "persistId": "a-date",
+      "reason": "identity"
+    },
+    {
+      "persistId": "a-class",
+      "reason": "identity"
+    },
+    {
+      "persistId": "a1-term-1",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-2",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-3",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-4",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-5",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-6",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a3-s1",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a3-s2",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a3-s3",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a3-s4",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a3-s5",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a3-s6",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a4-r2-lim",
+      "reason": "compact-answer"
+    },
+    {
+      "persistId": "a4-r3-lim",
+      "reason": "compact-answer"
+    },
+    {
+      "persistId": "a4-r4-con",
+      "reason": "compact-answer"
+    },
+    {
+      "persistId": "a4-r4-lim",
+      "reason": "compact-answer"
+    },
+    {
+      "persistId": "a4-r5-con",
+      "reason": "compact-answer"
+    },
+    {
+      "persistId": "a4-r5-lim",
+      "reason": "compact-answer"
+    },
+    {
+      "persistId": "a4-r6-lim",
+      "reason": "compact-answer"
+    },
+    {
+      "persistId": "a4-r7-lim",
+      "reason": "compact-answer"
+    },
+    {
+      "persistId": "a4-r8-con",
+      "reason": "compact-answer"
+    },
+    {
+      "persistId": "a4-r8-lim",
+      "reason": "compact-answer"
+    },
+    {
+      "persistId": "a5-c1",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a5-c4",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a5-c5",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a5-c6",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a5-c7",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a5-c8",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a5-c9",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a5-c10",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a6-v1",
+      "reason": "status"
+    },
+    {
+      "persistId": "a6-r1",
+      "reason": "compact-answer"
+    },
+    {
+      "persistId": "a6-v2",
+      "reason": "status"
+    },
+    {
+      "persistId": "a6-r2",
+      "reason": "compact-answer"
+    },
+    {
+      "persistId": "a6-v3",
+      "reason": "status"
+    },
+    {
+      "persistId": "a6-r3",
+      "reason": "compact-answer"
+    },
+    {
+      "persistId": "a6-v4",
+      "reason": "status"
+    },
+    {
+      "persistId": "a6-r4",
+      "reason": "compact-answer"
+    },
+    {
+      "persistId": "a8-status",
+      "reason": "compact-answer"
+    }
+  ],
+  "overrides": {},
+  "student": {
+    "edition": "student",
+    "areas": [
+      {
+        "id": "HHH-C2-CASE12:student:t2:t2-requires",
+        "persistId": "t2-requires",
+        "pageId": "student-record-05",
+        "taskId": 2,
+        "label": "Task 2 what a strong network claim would have to show",
+        "minPx": 56,
+        "maxPx": 300
+      },
+      {
+        "id": "HHH-C2-CASE12:student:t2:t2-check",
+        "persistId": "t2-check",
+        "pageId": "student-record-05",
+        "taskId": 2,
+        "label": "Task 2 one thing you would check",
+        "minPx": 56,
+        "maxPx": 300
+      },
+      {
+        "id": "HHH-C2-CASE12:student:t2:t2-provisional",
+        "persistId": "t2-provisional",
+        "pageId": "student-record-05",
+        "taskId": 2,
+        "label": "Task 2 provisional reading",
+        "minPx": 56,
+        "maxPx": 300
+      },
+      {
+        "id": "HHH-C2-CASE12:student:t3:t3-what-dated",
+        "persistId": "t3-what-dated",
+        "pageId": "student-record-09",
+        "taskId": 3,
+        "label": "Task 3 what the 407 million year figure dates",
+        "minPx": 60,
+        "maxPx": 300
+      },
+      {
+        "id": "HHH-C2-CASE12:student:t3:t3-why",
+        "persistId": "t3-why",
+        "pageId": "student-record-09",
+        "taskId": 3,
+        "label": "Task 3 why the fossil date is not an origin date",
+        "minPx": 60,
+        "maxPx": 300
+      },
+      {
+        "id": "HHH-C2-CASE12:student:t5:t5-in-kind",
+        "persistId": "t5-in-kind",
+        "pageId": "student-record-11",
+        "taskId": 5,
+        "label": "Task 5 why the fictional field is different in kind",
+        "minPx": 72,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CASE12:student:t6:t6-corrected",
+        "persistId": "t6-corrected",
+        "pageId": "student-record-12",
+        "taskId": 6,
+        "label": "Task 6 corrected restatement of the overcorrection",
+        "minPx": 72,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CASE12:student:t7:t7-p1",
+        "persistId": "t7-p1",
+        "pageId": "student-record-13",
+        "taskId": 7,
+        "label": "Task 7 Part 1 statement",
+        "minPx": 56,
+        "maxPx": 280
+      },
+      {
+        "id": "HHH-C2-CASE12:student:t7:t7-p2",
+        "persistId": "t7-p2",
+        "pageId": "student-record-13",
+        "taskId": 7,
+        "label": "Task 7 Part 2 statement",
+        "minPx": 56,
+        "maxPx": 280
+      },
+      {
+        "id": "HHH-C2-CASE12:student:t7:t7-p3",
+        "persistId": "t7-p3",
+        "pageId": "student-record-13",
+        "taskId": 7,
+        "label": "Task 7 Part 3 statement",
+        "minPx": 56,
+        "maxPx": 280
+      },
+      {
+        "id": "HHH-C2-CASE12:student:t7:t7-p4",
+        "persistId": "t7-p4",
+        "pageId": "student-record-13",
+        "taskId": 7,
+        "label": "Task 7 Part 4 statement",
+        "minPx": 56,
+        "maxPx": 280
+      },
+      {
+        "id": "HHH-C2-CASE12:student:t7:t7-p5",
+        "persistId": "t7-p5",
+        "pageId": "student-record-13",
+        "taskId": 7,
+        "label": "Task 7 Part 5 statement",
+        "minPx": 56,
+        "maxPx": 280
+      },
+      {
+        "id": "HHH-C2-CASE12:student:t7:t7-p6",
+        "persistId": "t7-p6",
+        "pageId": "student-record-13",
+        "taskId": 7,
+        "label": "Task 7 Part 6 the final qualified synthesis",
+        "minPx": 148,
+        "maxPx": 400
+      },
+      {
+        "id": "HHH-C2-CASE12:student:t8:t8-reason",
+        "persistId": "t8-reason",
+        "pageId": "student-record-14",
+        "taskId": 8,
+        "label": "Task 8 why that field was chosen",
+        "minPx": 48,
+        "maxPx": 280
+      },
+      {
+        "id": "HHH-C2-CASE12:student:t8:t8-evidence",
+        "persistId": "t8-evidence",
+        "pageId": "student-record-14",
+        "taskId": 8,
+        "label": "Task 8 evidence that would strengthen the claim",
+        "minPx": 76,
+        "maxPx": 320
+      }
+    ],
+    "lockedAreas": [
+      {
+        "persistId": "student-name",
+        "reason": "identity"
+      },
+      {
+        "persistId": "student-date",
+        "reason": "identity"
+      },
+      {
+        "persistId": "student-class",
+        "reason": "identity"
+      },
+      {
+        "persistId": "t1-term-1",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-2",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-3",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-4",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-5",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-6",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t3-s1",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t3-s2",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t3-s3",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t3-s4",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t3-s5",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t3-s6",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t4-r1-con",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t4-r1-lim",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t4-r2-con",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t4-r2-lim",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t4-r3-con",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t4-r3-lim",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t4-r4-con",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t4-r4-lim",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t4-r5-con",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t4-r5-lim",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t4-r6-con",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t4-r6-lim",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t4-r7-con",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t4-r7-lim",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t4-r8-con",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t4-r8-lim",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t5-c1",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-c2",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-c3",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-c4",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-c5",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-c6",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-c7",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-c8",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-c9",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-c10",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t6-v1",
+        "reason": "status"
+      },
+      {
+        "persistId": "t6-r1",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t6-v2",
+        "reason": "status"
+      },
+      {
+        "persistId": "t6-r2",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t6-v3",
+        "reason": "status"
+      },
+      {
+        "persistId": "t6-r3",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t6-v4",
+        "reason": "status"
+      },
+      {
+        "persistId": "t6-r4",
+        "reason": "compact-answer"
+      },
+      {
+        "persistId": "t8-status",
+        "reason": "compact-answer"
+      }
+    ],
+    "overrides": {}
+  }
+}

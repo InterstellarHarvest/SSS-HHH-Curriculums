@@ -1,0 +1,332 @@
+/* ============================================================================
+   HHH Campaign 2 · Core Case 12 — The Living Record
+   Case-specific presentation only. Shared visual and component styles come from
+   the editor shell; this sheet layers the TAA institutional tokens and every
+   class this case invents.
+
+   Colour never carries meaning on its own. Every source-status distinction is
+   also carried by a printed word, and every figure states its own rule in text,
+   so the whole packet survives grayscale and photocopying unchanged.
+   ========================================================================== */
+
+* { box-sizing: border-box; }
+
+:root {
+  --paper: #ffffff;
+  --ink: #18212b;
+  --muted: #5c6672;
+  --rule: #cfd6dd;
+  --panel: #f5eddd;
+  --panel-light: #fbf6ec;
+  --neutral-field: #f3f5f7;
+  --institution: #8a5a00;
+  --record-cyan: #0b6f82;
+  --accent-dark: #6b4600;
+  --accent-pale: #f8f1e2;
+
+  /* One token pair per source-status band. The band's identity is printed in
+     words on every card; these only tint the chip and its field. */
+  --status-documented: #1d5b34;      --status-documented-field: #eef5f0;
+  --status-fossil: #6b4600;          --status-fossil-field: #f8f1e2;
+  --status-inferred: #4a4a72;        --status-inferred-field: #f0f0f6;
+  --status-some-systems: #0b6f82;    --status-some-systems-field: #eaf4f6;
+  --status-debated: #8a3a12;         --status-debated-field: #faefe9;
+  --status-fictional: #5a5a5a;       --status-fictional-field: #f2f2f2;
+  --status-schematic: #45505c;       --status-schematic-field: #f3f5f7;
+
+  --primary: var(--institution);
+  --secondary: var(--record-cyan);
+  --page-w: 8.5in;
+  --page-h: 11in;
+  --margin-top: .5in; --margin-right: .5in; --margin-bottom: .5in; --margin-left: .5in;
+  --radius: 3px;
+}
+
+html, body { background: var(--neutral-field); color: var(--ink); }
+.workspace { display: block; }
+.page { width: var(--page-w); height: var(--page-h); background: var(--paper); color: var(--ink); }
+.page .page-frame { padding: var(--margin-top) var(--margin-right) var(--margin-bottom) var(--margin-left); }
+.content { font: 9.35pt/1.23 Arial, Helvetica, sans-serif; }
+
+/* The shared protected sheet sizes only .saa-insignia, so HHH sizes its own. */
+.taa-insignia { width: .58in; height: .58in; }
+.continuation-header .taa-insignia { width: .34in; height: .34in; }
+
+/* ── Guiding-question callout and the source-status notice ────────────────── */
+.callout { border: 1.1pt solid var(--institution); background: var(--accent-pale); border-radius: var(--radius); padding: .07in .11in; margin: .06in 0; }
+.callout .label, .status-note .label, .verdict-bank .label, .transfer-claim .label, .worked-example .label {
+  display: block; font-size: 6.6pt; letter-spacing: .07em; text-transform: uppercase; color: var(--institution); font-weight: 700; margin-bottom: .03in; }
+.callout p { margin: 0; font-size: 9.8pt; }
+
+.status-note { border: .75pt solid var(--rule); border-left: 2.4pt solid var(--institution); background: var(--panel-light); border-radius: var(--radius); padding: .07in .11in; margin: .06in 0; }
+.status-note > p { margin: 0 0 .035in; }
+.report-list { list-style: none; margin: .05in 0; padding: 0; }
+.report-list li { margin: 0 0 .028in; padding-left: .02in; font-size: 8.4pt; line-height: 1.17; }
+.status-rule { margin: .04in 0 0; padding-top: .035in; border-top: .75pt solid var(--rule); font-size: 8.4pt; }
+
+/* Status chips. The chip prints its own band name, so hue is decoration. */
+.status-chip { display: inline-block; font-size: 6.5pt; font-weight: 700; letter-spacing: .05em;
+  padding: .012in .05in; border: .75pt solid currentColor; border-radius: 2px; }
+.status-documented   { color: var(--status-documented);   background: var(--status-documented-field); }
+.status-fossil       { color: var(--status-fossil);       background: var(--status-fossil-field); }
+.status-inferred     { color: var(--status-inferred);     background: var(--status-inferred-field); }
+.status-some-systems { color: var(--status-some-systems); background: var(--status-some-systems-field); }
+.status-debated      { color: var(--status-debated);      background: var(--status-debated-field); }
+.status-fictional    { color: var(--status-fictional);    background: var(--status-fictional-field); }
+.status-schematic    { color: var(--status-schematic);    background: var(--status-schematic-field); }
+
+/* ── Headings, directions, prompts ────────────────────────────────────────── */
+.support-heading { font-size: 9.6pt; color: var(--institution); border-bottom: .75pt solid var(--rule); padding-bottom: .02in; margin: .075in 0 .045in; }
+.directions { margin: .04in 0 .06in; }
+.acc-note { font-size: 8.5pt; color: var(--muted); border-left: 1.6pt solid var(--record-cyan); padding-left: .07in; margin: .05in 0; }
+.ct-rule { font-size: 8.6pt; border-top: .75pt solid var(--rule); padding-top: .05in; margin-top: .07in; }
+.prompt-list { margin: .04in 0; padding-left: .17in; }
+.prompt-list > li { margin-bottom: .05in; }
+.response-label { display: block; margin: .04in 0 .02in; }
+.response-label .part { font-weight: 700; color: var(--institution); }
+.memo-frame { display: block; font-size: 8.2pt; font-style: italic; color: var(--muted); margin: .015in 0 .02in; }
+.task-block { margin-top: .12in; }
+
+/* ── Task 1 glossary and applied statements ──────────────────────────────── */
+.glossary { display: grid; grid-template-columns: 1fr 1fr; gap: .022in .09in; margin: .04in 0 .05in; padding: .05in .07in;
+  border: .75pt solid var(--rule); background: var(--neutral-field); border-radius: var(--radius); }
+.gl-item { font-size: 8.1pt; line-height: 1.18; }
+.gl-item dt { display: inline; font-weight: 700; }
+.gl-item dd { display: inline; margin: 0; }
+.gl-item dt::after { content: " — "; }
+.term-list { margin: .04in 0; padding-left: .17in; }
+.term-list li { margin-bottom: .04in; }
+.acc-term-list { margin: .04in 0; padding-left: .17in; }
+.acc-term-item { margin-bottom: .06in; }
+.acc-hint { display: block; font-size: 8pt; color: var(--muted); margin-top: .015in; }
+
+/* ── Dossier source cards ────────────────────────────────────────────────── */
+.dossier { display: block; }
+.dossier-card { border: .75pt solid var(--rule); border-left: 2.4pt solid var(--institution); border-radius: var(--radius);
+  padding: .06in .09in; margin: .05in 0; background: var(--paper); }
+.dossier-card h3 { font-size: 9.3pt; margin: 0 0 .04in; }
+.dossier-card h4 { font-size: 8.8pt; margin: .06in 0 .03in; }
+.dossier-card p { margin: .022in 0; }
+.optional-card { border-left-color: var(--muted); border-style: dashed; background: var(--neutral-field); }
+.source-status { display: block; font-size: 6.4pt; font-weight: 700; letter-spacing: .055em; color: var(--institution); margin-top: .012in; }
+.optional-card .source-status { color: var(--muted); }
+.sub-block { border-top: .75pt solid var(--rule); padding-top: .03in; margin-top: .035in; }
+.alt-note { font-size: 8.1pt; background: var(--neutral-field); border-left: 1.6pt solid var(--muted); padding: .028in .05in; }
+.cite-line { font-size: 7.4pt; color: var(--muted); }
+.terminal-title { display: block; font-size: 6.4pt; font-weight: 700; letter-spacing: .06em; color: var(--muted); margin-top: .04in; }
+.terminal { font: 7.6pt/1.22 "Courier New", Courier, monospace; white-space: pre; background: var(--neutral-field);
+  border: .75pt solid var(--rule); border-radius: 2px; padding: .05in .07in; margin: .02in 0 .03in; overflow: hidden; }
+
+/* ── Tables ──────────────────────────────────────────────────────────────── */
+.data-table { width: 100%; border-collapse: collapse; margin: .04in 0 .045in; font-size: 8.2pt; }
+.data-table caption { caption-side: top; text-align: left; font-size: 6.8pt; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--muted); font-weight: 700; padding-bottom: .02in; }
+.data-table th, .data-table td { border: .75pt solid var(--rule); padding: .026in .042in; vertical-align: top; text-align: left; }
+.data-table thead th { background: var(--panel); font-size: 7.6pt; }
+.data-table tbody th { font-weight: 400; }
+.src-letter { display: inline-block; font-weight: 700; color: var(--institution); min-width: .15in; }
+.src-note { display: block; font-size: 6.4pt; letter-spacing: .04em; color: var(--muted); font-weight: 700; }
+.prefilled { background: var(--neutral-field); font-style: italic; }
+.model-row { background: var(--panel-light); }
+.model-example { display: inline-block; font-size: 6.2pt; letter-spacing: .05em; font-weight: 700;
+  color: var(--institution); border: .75pt solid currentColor; border-radius: 2px; padding: 0 .03in; }
+.record-split td { width: 50%; }
+.rubric-table { font-size: 7.4pt; }
+.rubric-table th, .rubric-table td { padding: .03in .04in; }
+/* Dense Teacher reference tables. These are lookup surfaces read at a desk, not
+   learner body copy, and they follow the rubric table's established density. */
+.architecture-table, .digest-table, .standards-table { font-size: 7.8pt; }
+.architecture-table th, .architecture-table td,
+.digest-table th, .digest-table td,
+.standards-table th, .standards-table td { padding: .022in .038in; }
+.standards-table .std-code { display: block; font-weight: 700; white-space: nowrap; }
+.digest-table th[scope="row"] { white-space: nowrap; }
+
+/* ── Response areas ──────────────────────────────────────────────────────────
+   Each fill class is set from the response the task actually asks for, never
+   from the space left on the page. */
+.response { border: 1.1pt solid var(--ink); border-radius: var(--radius); background: var(--paper); display: block; margin: .02in 0 .05in; }
+.response.short  { min-height: .55in; }
+.response.medium { min-height: .95in; }
+.response.roomy  { min-height: 1.15in; }
+.response.short.fill-provisional { min-height: .58in; }
+.response.short.fill-precise     { min-height: .62in; }
+.response.short.fill-in-kind     { min-height: .78in; }
+.response.short.fill-corrected   { min-height: .78in; }
+.response.short.fill-finding     { min-height: .60in; }
+.response.short.fill-transfer    { min-height: .52in; }
+.response.medium.fill-transfer   { min-height: .82in; }
+.response.roomy.fill-synthesis   { min-height: 1.55in; }
+
+.inline-response { display: inline-block; min-width: 1.35in; border-bottom: 1.1pt solid var(--ink); }
+.table-response { display: block; min-height: .30in; border: .75pt solid var(--ink); border-radius: 2px; background: var(--paper); }
+.table-response.dt-cell { min-height: .26in; }
+.table-response.cl-cell { min-height: .34in; }
+.table-response.cv-cell { min-height: .28in; }
+.table-response.vd-cell { min-height: .30in; }
+.table-response.rs-cell { min-height: .40in; }
+
+/* Accessible fills. Every Accessible constructed-response area is at least as
+   tall as its Student counterpart for the same obligation; none is smaller. */
+.accessible .response.medium.fill-provisional { min-height: .82in; }
+.accessible .response.medium.fill-precise     { min-height: .82in; }
+.accessible .response.roomy.fill-in-kind      { min-height: 1.05in; }
+.accessible .response.roomy.fill-corrected    { min-height: 1.05in; }
+.accessible .response.medium.fill-finding     { min-height: .78in; }
+.accessible .response.roomy.fill-synthesis    { min-height: 1.55in; }
+.accessible .table-response.cl-cell { min-height: .38in; }
+.accessible .table-response.rs-cell { min-height: .44in; }
+
+/* ── Figure 1 · deep time ────────────────────────────────────────────────────
+   The inferred band is dashed and open; the direct band is solid and closed.
+   The difference is also stated in words inside the figure, so nothing depends
+   on seeing the line style. */
+.deeptime { border: .75pt solid var(--rule); border-radius: var(--radius); padding: .06in .08in; background: var(--paper); }
+.dt-bands { list-style: none; margin: 0; padding: 0; }
+.dt-band { border: 1.1pt solid var(--ink); border-radius: var(--radius); padding: .038in .055in; margin: 0 0 .032in; font-size: 8.1pt; }
+.dt-inferred { border-style: dashed; border-left: none; background: var(--status-inferred-field); padding-left: .10in; }
+.dt-direct { border-style: solid; background: var(--status-fossil-field); }
+.dt-today { border-style: solid; background: var(--status-documented-field); }
+.dt-tag { display: block; font-size: 6.6pt; font-weight: 700; letter-spacing: .06em; }
+.dt-body { display: block; margin-top: .015in; }
+.dt-edge { display: block; font-size: 7pt; font-style: italic; color: var(--muted); margin-top: .02in; }
+.dt-age { display: block; font-weight: 700; margin-top: .02in; }
+.dt-rule { font-size: 8pt; border-top: .75pt solid var(--rule); padding-top: .04in; margin: .04in 0 0; }
+
+/* ── Figure 2 · two claims ───────────────────────────────────────────────── */
+.twoclaims { border: .75pt solid var(--rule); border-radius: var(--radius); padding: .06in .08in; }
+.tc-panels { display: block; }
+.tc-panel { border: 1.1pt solid var(--ink); border-radius: var(--radius); padding: .055in .075in; font-size: 8.1pt; }
+.tc-established { background: var(--status-documented-field); }
+.tc-stronger { background: var(--paper); }
+.tc-head { display: block; font-weight: 700; font-size: 8.4pt; }
+.tc-status { display: block; font-size: 6.5pt; font-weight: 700; letter-spacing: .055em; margin: .015in 0; }
+.tc-art { display: flex; gap: .06in; align-items: center; margin: .03in 0; }
+.tc-node { border: .75pt solid var(--ink); border-radius: 2px; padding: .01in .05in; font-size: 7.4pt; }
+.tc-swap { font-size: 10pt; }
+.tc-divider { text-align: center; margin: .045in 0; }
+.tc-divider span { display: inline-block; font-size: 6.6pt; font-weight: 700; letter-spacing: .09em;
+  border-top: 1.5pt solid var(--ink); border-bottom: 1.5pt solid var(--ink); padding: .015in .09in; }
+.tc-split { display: grid; grid-template-columns: 1fr 1fr; gap: .07in; margin-top: .03in; }
+.tc-half { border: .75pt solid var(--rule); border-radius: 2px; padding: .04in .055in; background: var(--neutral-field); }
+.tc-half p { margin: 0; }
+.tc-rule { font-size: 8pt; border-top: .75pt solid var(--rule); padding-top: .04in; margin: .05in 0 0; }
+
+/* ── Figure 3 · evidence-status convergence ─────────────────────────────────
+   Laid out as a fan of distinct destinations, never as a ranked ladder. The
+   fictional lane sits behind its own printed divider. */
+.converge { border: .75pt solid var(--rule); border-radius: var(--radius); padding: .06in .08in; }
+.cv-entry { display: flex; align-items: center; gap: .05in; font-size: 7.4pt; color: var(--muted); margin-bottom: .03in; }
+.cv-fan { font-size: 10pt; }
+.cv-group-head { display: block; font-size: 6.6pt; font-weight: 700; letter-spacing: .07em; color: var(--muted); margin-bottom: .025in; }
+.cv-fields { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .04in .07in; }
+.cv-field { border: .75pt solid var(--ink); border-radius: 2px; padding: .04in .055in; font-size: 7.7pt; background: var(--neutral-field); }
+.cv-name { display: block; font-weight: 700; font-size: 7.2pt; letter-spacing: .03em; }
+.cv-use { display: block; color: var(--muted); }
+.cv-divider { text-align: center; margin: .05in 0 .035in; }
+.cv-divider span { display: inline-block; font-size: 6.6pt; font-weight: 700; letter-spacing: .09em;
+  border-top: 1.5pt solid var(--ink); border-bottom: 1.5pt solid var(--ink); padding: .015in .09in; }
+.cv-lane .cv-fields { grid-template-columns: 1fr; }
+.cv-fictional { border-style: dashed; border-width: 1.1pt; background: var(--status-fictional-field); }
+.cv-rule { font-size: 8pt; border-top: .75pt solid var(--rule); padding-top: .04in; margin: .045in 0 0; }
+
+/* ── Figure 4 · the First Garden ─────────────────────────────────────────── */
+.garden { border: .75pt solid var(--rule); border-radius: var(--radius); padding: .06in .08in; }
+.garden-panels { display: grid; grid-template-columns: 1fr 1fr; gap: .09in; }
+.garden-panel { border: 1.1pt solid var(--ink); border-radius: var(--radius); padding: .05in .07in; background: var(--paper); }
+.gp-head { display: block; font-size: 6.6pt; font-weight: 700; letter-spacing: .06em; margin-bottom: .03in; }
+.gp-terraces { list-style: none; margin: 0; padding: 0; text-align: center; }
+.gp-t { border: .75pt solid var(--ink); border-radius: 2px; padding: .02in 0; font-size: 7.6pt; }
+.gp-well { background: var(--status-documented-field); }
+.gp-fail { background: var(--neutral-field); color: var(--muted); }
+.gp-link { font-size: 7pt; line-height: 1; color: var(--ink); }
+.gp-cut { font-size: 9pt; line-height: 1; font-weight: 700; }
+.gp-note { font-size: 7.6pt; margin: .03in 0 0; }
+.gp-rule { font-size: 8pt; border-top: .75pt solid var(--rule); padding-top: .04in; margin: .05in 0 0; }
+
+.case-figure { margin: .055in 0; }
+.fig-meta { display: block; font-size: 6.4pt; font-weight: 700; letter-spacing: .05em; color: var(--muted); }
+
+/* ── The qualified evidence-status finding ───────────────────────────────────
+   Six separately titled, separately bordered parts. They are deliberately not
+   a single stack: the product must not read as one claim with pooled evidence. */
+.finding { border: 1.5pt solid var(--institution); border-radius: var(--radius); padding: .055in .07in; margin: .045in 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: .04in; align-items: start; }
+.finding-part { border: .75pt solid var(--rule); border-radius: var(--radius); padding: .035in .055in; }
+/* The five status statements sit two to a row; the synthesis spans the full width.
+   Six separately titled, separately bordered, separately scored parts either way -
+   the grid changes how they are arranged, never that they stay apart. */
+.finding-synthesis { grid-column: 1 / -1; }
+.fp-num { display: inline-block; font-size: 6.5pt; font-weight: 700; letter-spacing: .07em; color: var(--institution); }
+.fp-status { display: inline-block; font-size: 6.5pt; font-weight: 700; letter-spacing: .055em; margin-left: .06in; }
+.fp-ask { font-size: 8.1pt; margin: .015in 0 .015in; }
+.finding-synthesis { border-width: 1.1pt; border-color: var(--ink); background: var(--panel-light); margin-top: .01in; }
+/* Inside a finding part the status frame sits directly under its prompt; the frame
+   is a sentence starter, not a separate block, so it carries no leading gap. */
+.finding-part .memo-frame { margin-top: 0; margin-bottom: .012in; }
+.worked-example { border: .75pt dashed var(--record-cyan); border-radius: var(--radius); padding: .06in .08in; margin: .05in 0; background: var(--neutral-field); font-size: 8.1pt; }
+.worked-example p { margin: .02in 0; }
+
+/* ── Task 6 verdict bank and Task 8 transfer claim ───────────────────────── */
+.verdict-bank { border: .75pt solid var(--rule); border-radius: var(--radius); padding: .05in .08in; margin: .04in 0; background: var(--neutral-field); }
+.vb-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .05in; font-size: 7.8pt; }
+.transfer-claim { border: 1.1pt solid var(--record-cyan); border-radius: var(--radius); padding: .06in .09in; margin: .05in 0; background: var(--neutral-field); }
+.transfer-claim p { margin: .02in 0; }
+.transfer-claim .tc-note { font-size: 8.2pt; }
+
+/* ── Teacher components ──────────────────────────────────────────────────── */
+.teacher-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .045in; margin: .04in 0; }
+.teacher-card { border: .75pt solid var(--rule); border-left: 1.6pt solid var(--record-cyan); border-radius: var(--radius); padding: .038in .055in; font-size: 8.1pt; }
+.teacher-card strong { display: block; margin-bottom: .02in; }
+.teacher-card p { margin: 0; }
+.teacher-rule { font-size: 8.3pt; border-top: .75pt solid var(--rule); border-bottom: .75pt solid var(--rule); padding: .04in 0; margin: .05in 0; }
+.procedure { margin: .04in 0; padding-left: .19in; }
+.procedure li { margin-bottom: .028in; }
+.objective-list, .check-list, .source-list { margin: .04in 0; padding-left: .19in; }
+.objective-list li, .check-list li, .source-list li { margin-bottom: .022in; }
+.source-list { font-size: 8.1pt; }
+.src-use { color: var(--muted); font-style: italic; }
+.task-reference { font-weight: 700; }
+
+/* ── Answer Key components ───────────────────────────────────────────────── */
+.answer-block { border: .75pt solid var(--rule); border-left: 2.4pt solid var(--record-cyan); border-radius: var(--radius);
+  padding: .045in .07in; margin: .03in 0 .04in; background: var(--panel-light); }
+.answer-block p { margin: .022in 0; }
+.answer-list { margin: .02in 0; padding-left: .19in; }
+.answer-list li { margin-bottom: .025in; }
+.ans-label { font-weight: 700; color: var(--institution); }
+.key-note { font-size: 8.1pt; margin: .022in 0; }
+.task-not-keyed { border: .75pt dashed var(--muted); border-radius: var(--radius); padding: .05in .07in; background: var(--neutral-field); }
+.key-matrix { font-size: 7.8pt; }
+.key-matrix th, .key-matrix td { padding: .022in .038in; }
+
+/* ── Grayscale ───────────────────────────────────────────────────────────────
+   Every tinted surface flattens to ink on a neutral field. Nothing in this case
+   depends on hue: each status chip prints its band name, each figure prints its
+   own rule, and the inferred/direct distinction is carried by a dashed versus
+   solid border and by the words beside it. */
+.grayscale .callout,
+.grayscale .status-note,
+.grayscale .transfer-claim,
+.grayscale .worked-example,
+.grayscale .answer-block,
+.grayscale .finding,
+.grayscale .finding-synthesis,
+.grayscale .teacher-card,
+.grayscale .dossier-card,
+.grayscale .verdict-bank { border-color: var(--ink); background: var(--paper); }
+.grayscale .status-chip,
+.grayscale .dt-inferred, .grayscale .dt-direct, .grayscale .dt-today,
+.grayscale .tc-established, .grayscale .tc-stronger, .grayscale .tc-half,
+.grayscale .cv-field, .grayscale .cv-fictional,
+.grayscale .gp-well, .grayscale .gp-fail,
+.grayscale .prefilled, .grayscale .model-row,
+.grayscale .data-table thead th { color: var(--ink); background: var(--neutral-field); }
+.grayscale .source-status,
+.grayscale .callout .label, .grayscale .status-note .label,
+.grayscale .support-heading,
+.grayscale .fp-num, .grayscale .ans-label,
+.grayscale .src-letter, .grayscale .model-example,
+.grayscale .response-label .part { color: var(--ink); }
+.grayscale .gp-fail, .grayscale .cv-use, .grayscale .cite-line,
+.grayscale .src-note, .grayscale .dt-edge { color: var(--muted); }

@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 2,
+  "id": "HHH-C2-CASE12",
+  "curriculum": "HHH",
+  "instructionalType": "CORE_CASE",
+  "campaign": "campaign-2",
+  "title": "The Living Record",
+  "subtitle": "Campaign 2 · Case 12 · First Garden, Earth, 2387 — a fictional case",
+  "location": "First Garden, Earth",
+  "version": "0.1",
+  "status": "DRAFT",
+  "approval": {
+    "owner": "Nate / Owner",
+    "status": "OWNER_REVIEW_NOT_STARTED",
+    "printStatus": "NOT_RUN"
+  },
+  "institutionalIdentity": {
+    "id": "TAA",
+    "name": "Temporal Agricultural Archive",
+    "lockupLines": [
+      "Temporal",
+      "Agricultural",
+      "Archive"
+    ],
+    "insigniaSelector": ".taa-insignia"
+  },
+  "documentKey": "HHH-C2-CASE12:v0.1:curriculum-editor-v2",
+  "supportedRoles": [
+    "student",
+    "teacher",
+    "answer",
+    "accessible"
+  ],
+  "defaultRole": "student",
+  "shell": {
+    "version": "1.0",
+    "toolbar": "shared/implementation/editor-shell/v1.0/toolbar.html",
+    "styles": [
+      "shared/implementation/editor-shell/v1.0/curriculum-components.css",
+      "shared/implementation/editor-shell/v1.0/editor-shell.css",
+      "shared/implementation/editor-shell/v1.0/cer.css"
+    ],
+    "icons": "shared/implementation/editor-shell/v1.0/icons.svg"
+  },
+  "content": {
+    "source": "hhh/campaign-2/case-12-the-living-record/source/content.html",
+    "format": "html-fragment"
+  },
+  "presentation": {
+    "source": "hhh/campaign-2/case-12-the-living-record/source/presentation.css",
+    "isolation": "shadow-dom",
+    "sharedVisualStyles": true,
+    "sharedComponentStyles": true
+  },
+  "taskRegistry": {
+    "source": "hhh/campaign-2/case-12-the-living-record/source/task-registry.js",
+    "global": "HHH_CASE12_TASK_REGISTRY",
+    "schemaVersion": 1
+  },
+  "layoutOverrides": {
+    "source": "hhh/campaign-2/case-12-the-living-record/source/layout-overrides.json",
+    "schemaVersion": 1
+  },
+  "assets": [
+    {
+      "id": "phosphor-icon-sprite",
+      "type": "image/svg+xml",
+      "source": "shared/implementation/editor-shell/v1.0/icons.svg",
+      "embed": true
+    },
+    {
+      "id": "taa-insignia",
+      "type": "image/svg+xml",
+      "source": "shared/assets/insignia/taa.svg",
+      "selector": ".taa-insignia",
+      "embed": true
+    },
+    {
+      "id": "case12-source-status-notice",
+      "type": "html-css-diagrams",
+      "selector": "[data-source-status-notice]",
+      "embed": true
+    },
+    {
+      "id": "case12-deep-time-figure",
+      "type": "html-css-diagrams",
+      "selector": "[data-deep-time-contract]",
+      "embed": true
+    },
+    {
+      "id": "case12-two-claims-figure",
+      "type": "html-css-diagrams",
+      "selector": "[data-two-claims-contract]",
+      "embed": true
+    },
+    {
+      "id": "case12-status-convergence-figure",
+      "type": "html-css-diagrams",
+      "selector": "[data-status-convergence-contract]",
+      "embed": true
+    },
+    {
+      "id": "case12-first-garden-figure",
+      "type": "html-css-diagrams",
+      "selector": "[data-first-garden-contract]",
+      "embed": true
+    },
+    {
+      "id": "case12-record-split",
+      "type": "html-css-diagrams",
+      "selector": "[data-record-split]",
+      "embed": true
+    },
+    {
+      "id": "case12-optional-context",
+      "type": "html-css-diagrams",
+      "selector": "[data-optional-context]",
+      "embed": true
+    },
+    {
+      "id": "case12-contribution-matrix",
+      "type": "html-css-diagrams",
+      "selector": "[data-contribution-matrix]",
+      "embed": true
+    },
+    {
+      "id": "case12-network-claim-audit",
+      "type": "html-css-diagrams",
+      "selector": "[data-network-claim-audit]",
+      "embed": true
+    },
+    {
+      "id": "case12-deep-time-boundary",
+      "type": "html-css-diagrams",
+      "selector": "[data-deep-time-boundary]",
+      "embed": true
+    },
+    {
+      "id": "case12-first-garden-boundary",
+      "type": "html-css-diagrams",
+      "selector": "[data-first-garden-boundary]",
+      "embed": true
+    },
+    {
+      "id": "case12-qualified-finding",
+      "type": "html-css-diagrams",
+      "selector": "[data-qualified-finding]",
+      "embed": true
+    },
+    {
+      "id": "case12-transfer-claim",
+      "type": "html-css-diagrams",
+      "selector": "[data-transfer-claim]",
+      "embed": true
+    }
+  ],
+  "rolePageStructure": {
+    "student": {
+      "documentRole": "Student Mission",
+      "pageCount": 14
+    },
+    "teacher": {
+      "documentRole": "Teacher Guide",
+      "pageCount": 7
+    },
+    "answer": {
+      "documentRole": "Answer Key",
+      "pageCount": 5
+    },
+    "accessible": {
+      "documentRole": "Accessible Mission",
+      "pageCount": 14
+    }
+  },
+  "outputs": {
+    "complete": "HHH_C2_CASE12_CURRICULUM_EDITOR_v0.1_CUSTOM.html",
+    "student": "HHH_C2_CASE12_STUDENT_MISSION_v0.1_CUSTOM.html",
+    "teacher": "HHH_C2_CASE12_TEACHER_GUIDE_v0.1_CUSTOM.html",
+    "answer": "HHH_C2_CASE12_ANSWER_KEY_v0.1_CUSTOM.html",
+    "accessible": "HHH_C2_CASE12_ACCESSIBLE_MISSION_v0.1_CUSTOM.html"
+  },
+  "defaultToolbarState": {
+    "role": "student",
+    "fillMode": true,
+    "editMode": false,
+    "marginTop": 0.5,
+    "marginRight": 0.5,
+    "marginBottom": 0.5,
+    "marginLeft": 0.5,
+    "density": "normal",
+    "grayscale": false,
+    "guides": false,
+    "boundaries": true
+  },
+  "accessibility": {
+    "language": "en",
+    "documentTitle": "HHH Campaign 2 Case 12 v0.1 — The Living Record Curriculum Editor",
+    "loadAnnouncement": "Case 12 The Living Record v0.1 curriculum package loaded. Student Mission selected.",
+    "extendedDescriptionSelectors": [
+      ".extended-description",
+      ".alt-support",
+      "figure figcaption"
+    ],
+    "pdfNotice": "Browser PDF export does not guarantee PDF accessibility. Any PDF distributed requires separate accessibility verification."
+  },
+  "sourceHashes": {
+    "content": "5b2b160e936c785dc2f0520ef972f2d3c065a1e6b7c6a982fb16bd14a93fb10d",
+    "presentation": "af4dfc826f41c19916f20ad12b5437090f540af680868c3cd46b13812ec4d20c",
+    "taskRegistry": "d1bcc2f6fb8f1b8246e057024ccaf5f8f73468fbadef25731d977d1249d4c116",
+    "layoutOverrides": "b1b3c846edb736e3264871fade5b98bdc45323bd60f217445d4ef855c5d1c9e5"
+  }
+}

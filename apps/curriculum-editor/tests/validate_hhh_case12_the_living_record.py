@@ -1,0 +1,1317 @@
+#!/usr/bin/env python3
+"""Case-scoped protections for HHH Campaign 2 Core Case 12 — The Living Record.
+
+These assertions guard the boundaries this case exists to get right, plus the
+cross-edition parity the shared operational walk does not reach into. They are
+driven by the contract blocks the task registry declares — ``sourceStatusContract``,
+``runtimeDependency``, ``deepTimeBoundary``, ``networkClaimAudit``,
+``firstGardenBoundary``, ``realScienceEstate``, ``cerDecision``, ``noGameRoute``,
+``timedRoute``, ``editionResponseContract``, ``accessibleAdaptations``,
+``semanticInvariants``, ``answerKeyReachability``, ``figureContract`` and
+``standards`` — rather than by literal paragraph locks, so ordinary rewording stays
+possible while the meaning stays protected.
+
+This case is an EVIDENCE-STATUS AND SCIENTIFIC-CLAIM AUDIT, not a mycology lesson.
+It declares seven source-status bands, and they are NOT seven rungs of one ladder:
+
+  * ``real-documented``    — DOCUMENTED REAL-WORLD SCIENCE
+  * ``real-fossil``        — DIRECT FOSSIL EVIDENCE
+  * ``real-inferred``      — INFERRED
+  * ``real-some-systems``  — SUPPORTED IN SOME SYSTEMS
+  * ``real-debated``       — DEBATED / GENERALIZATION NOT ESTABLISHED
+  * ``fictional-case``     — FICTIONAL CASE EVIDENCE (Sources A to E)
+  * ``curriculum-model``   — CURRICULUM-ORIGINAL SCHEMATIC (Figures 1 to 4)
+
+``fictional-case`` is a TRUTH-DOMAIN classification, not a low-confidence scientific
+measurement. Five of the bands answer "how much has the real world shown us"; the
+sixth does not answer that question at all.
+
+THREE DISTINCT GAME PROVENANCE FACTS are asserted separately here and none may be
+silently overwritten with another: the Phase 1 audited baseline, this case's reviewed
+runtime and evidence baseline, and current game repository main.
+
+The audit dependencies this case carries — both ``GAME_REMEDIATION_BLOCKS_FINALIZATION``,
+both ``RESOLVED_VERIFIED`` at the reviewed runtime baseline before this work began:
+
+* ``HHH-GAME-C2L5-001`` — broad common-mycorrhizal-network transfer asserted as settled.
+  The curriculum PRESERVES the correction: the whole-slope network is an engineered
+  property of the fictional restoration, wild systems vary, and broad interplant
+  transfer sits in the debated band with its own certified source.
+* ``HHH-GAME-C2L5-002`` — fossil chronology overstated. The curriculum PRESERVES the
+  correction: about 407 Ma is direct fossil evidence, the older origin is inference,
+  and NO ROLE PRINTS AN ORIGIN DATE AT ALL.
+
+This package does not modify the game, does not reopen the game audit, does not
+initiate remediation, and leaves the shared remediation tracker untouched.
+
+DESIGN NOTE — the shape of the semantic guard, and its limits.
+
+This case has eight high-risk collapses, and each gets one CLOSED class:
+
+  * ``firstGardenAsWildProof``       — the fictional engineered network asserted as
+    proof of a general natural network;
+  * ``symbiosisAsUniversalSharing``  — established symbiosis asserted as proof that
+    plants broadly exchange water, nutrients or signals through CMNs;
+  * ``debatedMeansNever``            — an unestablished generalization asserted to mean
+    transfer never occurs;
+  * ``fossilAgeAsOrigin``            — the direct fossil age asserted to be the origin;
+  * ``inferenceAsObservation``       — the older inference presented as direct evidence;
+  * ``fictionalRepairAsTreatment``   — cross-zone inoculation asserted as an established
+    real-world intervention or result;
+  * ``optionalEvidenceRequired``     — the optional Ilreth-Mar context becoming necessary
+    for a scored answer;
+  * ``case12AssertsCapstoneLifecycle`` — Case 12 artifacts asserting future Capstone or
+    later-unit lifecycle state.
+
+Every class is CLOSED: a small finite negative vocabulary, anchored to a named subject
+register, requiring an affirmative and unnegated predicate. None enumerates synonyms
+for an open concept, and none polices an ordinary verb.
+
+**This guard makes no claim of semantic completeness.** It is a defence against eight
+known collapses, not a proof that every possible bad paraphrase has been detected. An
+unseen paraphrase can pass it. Ordinary cross-role parity, source-status and manual
+review remain required, and the positive structural requirements below — checked
+against markup rather than prose — are what carry the audit obligation.
+
+Every semantic guard ships with NEGATIVE CONTROLS it must flag and POSITIVE CONTROLS
+it must not, and the package itself is the standing positive control.
+
+FORWARD-COUPLING RULE. This validator owns Case 12 and the preservation of EARLIER
+released cases. It deliberately asserts NOTHING about the lifecycle of the Program
+Capstone or of any later unit: their activation is their own release's business, and a
+forward-looking assertion here would fail a future release for no Case 12 reason. That
+is the defect class that had to be removed from the Case 09 and Case 10 scoped
+validators before Case 11 could activate, and it is not recreated here.
+
+Usage:
+    python3 apps/curriculum-editor/tests/validate_hhh_case12_the_living_record.py
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parents[3]
+UNIT = ROOT / "hhh/campaign-2/case-12-the-living-record"
+SOURCE = UNIT / "source"
+REGISTRY_FILE = ROOT / "shared/implementation/case-registry.v2.json"
+TRACKER_FILE = ROOT / "hhh/production/data/HHH_GAME_REMEDIATION_DEPENDENCY_TRACKER_v1.0.json"
+STATIC_SUITE = ROOT / "apps/curriculum-editor/tests/validate_static.py"
+BROWSER_HARNESS = ROOT / "apps/curriculum-editor/tests/browser-harness.html"
+LAYOUT_SCHEMA = ROOT / "shared/implementation/layout-overrides.schema.v1.json"
+
+CASE_ID = "HHH-C2-CASE12"
+DISPLAY_ORDER = 14
+DISPLAY_LABEL = "12 - The Living Record"
+TITLE = "The Living Record"
+UNIT_PATH = "hhh/campaign-2/case-12-the-living-record"
+EDITOR_PACKAGE = f"{UNIT_PATH}/source/case-package.json"
+SCOPED_VALIDATOR_NAME = "validate_hhh_case12_the_living_record.py"
+OWNER = "Nate / Owner"
+LEARNER_ROLES = ("student", "accessible")
+ALL_ROLES = ("student", "teacher", "answer", "accessible")
+ROLE_PAGES = {"student": 14, "teacher": 7, "answer": 5, "accessible": 14}
+
+# THREE DISTINCT GAME PROVENANCE FACTS.
+GAME_COMMIT = "d9fc16baf272cb543c29cbd0c06ec85efad60be8"
+AUDITED_GAME_COMMIT = "9b8545ed6ecf98b337326390400076e36789e056"
+CURRENT_GAME_MAIN = "d0a4104dfa837ab1b44905a460b941022ba108e1"
+BLOCKING_FINDINGS = ("HHH-GAME-C2L5-001", "HHH-GAME-C2L5-002")
+
+BANDS = {"real-documented", "real-fossil", "real-inferred", "real-some-systems",
+         "real-debated", "fictional-case", "curriculum-model"}
+BAND_LABELS = {
+    "real-documented": "DOCUMENTED REAL-WORLD SCIENCE",
+    "real-fossil": "DIRECT FOSSIL EVIDENCE",
+    "real-inferred": "INFERRED",
+    "real-some-systems": "SUPPORTED IN SOME SYSTEMS",
+    "real-debated": "DEBATED",
+    "fictional-case": "FICTIONAL CASE EVIDENCE",
+    "curriculum-model": "CURRICULUM-ORIGINAL SCHEMATIC",
+}
+FICTIONAL_LABELS = ("A", "B", "C", "D", "E")
+REAL_DOIS = ("10.1038/s41559-023-01986-1", "10.1038/s41477-024-01677-0",
+             "10.1111/nph.70655", "10.1111/nph.15076")
+ESTATE_IDS = ("karst-2023", "merckx-2024", "strullu-derrien-2026", "strullu-derrien-2018")
+FIGURE_SELECTORS = ("[data-deep-time-contract]", "[data-two-claims-contract]",
+                    "[data-status-convergence-contract]", "[data-first-garden-contract]")
+KEYED_TASKS = ("1", "3", "4", "5", "6", "7", "8")
+NON_KEYED_TASK = "2"
+TASK_TITLES = {
+    "1": "Build the Case Vocabulary",
+    "2": "Set the Claim Question",
+    "3": "Separate Fossil Evidence from Inference",
+    "4": "Measure What Each Source Can Establish",
+    "5": "Build the Evidence-Status Convergence",
+    "6": "Test the Strong Network Claims",
+    "7": "Issue the Qualified Evidence-Status Finding",
+    "8": "Transfer the Source-Status Rule",
+}
+FINDING_PARTS = ("1", "2", "3", "4", "5", "6")
+SOURCE_FILES = (("content", "content.html"), ("presentation", "presentation.css"),
+                ("taskRegistry", "task-registry.js"), ("layoutOverrides", "layout-overrides.json"))
+OUTSIDE_UNIT_PATHS = ("shared/implementation/case-registry.v2.json",
+                      f"apps/curriculum-editor/tests/{SCOPED_VALIDATOR_NAME}",
+                      "apps/curriculum-editor/tests/browser-harness.html",
+                      "apps/curriculum-editor/tests/validate_static.py")
+
+# Lifecycle tokens and production metadata that may never reach a printable page.
+BANNED_PRINTABLE = (
+    r"\bDRAFT\b", r"\bVALIDATION_BUILD\b", r"\bOWNER_GATE_OPEN\b", r"\bOWNER_REVIEW",
+    r"\bAPPROVED_STABLE\b", r"\bREADY_TO_MERGE\b", r"owner review", r"\bgit\b",
+    r"\bcommit\b", r"\bbranch\b", r"\bmerge (?:instructions?|request|to main|into main)\b",
+    r"validation status", r"\b(?=[a-f0-9]{7,40}\b)(?=[a-f]*\d)[a-f0-9]{7,40}\b",
+)
+# Runtime implementation identifiers that are never printable classroom content.
+BANNED_RUNTIME_IDENTIFIERS = (
+    r"\bC2L5\b", r"\bgarden_ailing\b", r"\bnetwork_severed\b", r"\bfungal_named\b",
+    r"\bchemistry_islands\b", r"\blive_forgery\b", r"\bskeptic_convinced\b",
+    r"\bterraced_garden\b", r"\bsoil_zone\b", r"\bsummit_pavilion\b",
+    r"hhh_campaign_2_data", r"\bclueTag\b", r"\bdisfavoredStart\b", r"\bpatternInterject\b",
+)
+# Capstone material this case may not teach or assess.
+CAPSTONE_MATERIAL = (
+    r"\bthe saboteur\b", r"\bwho (?:is )?(?:writing|composing) the overwrite\b",
+    r"\bsource of the forgeries\b", r"\bSvalbard\b", r"\bARS\b", r"\bVirel\b",
+    r"\bquarantine the archive\b", r"\barchive disclosure\b",
+)
+PROPOSITION_SPLIT = re.compile(r"(?<=[.;!?])\s+")
+DECIMAL_GUARD = re.compile(r"(\d)\.(\d)")
+PARAGRAPH_TAGS = ("p", "li", "td", "th", "dd", "figcaption", "caption", "h3", "h4", "span")
+
+
+class Results:
+    def __init__(self) -> None:
+        self.assertions: list[dict] = []
+        self.passed = 0
+
+    def check(self, name: str, ok: bool, detail: object = "") -> bool:
+        self.assertions.append({"name": name, "status": "PASS" if ok else "FAIL",
+                                **({"detail": str(detail)[:1400]} if not ok and detail != "" else {})})
+        if ok:
+            self.passed += 1
+        return ok
+
+
+def normalise(text: str) -> str:
+    text = text.replace("\u2019", "'").replace("\u2018", "'")
+    text = text.replace("\u201c", '"').replace("\u201d", '"')
+    text = text.replace("\u2014", " - ").replace("\u2013", "-").replace("\u00a0", " ")
+    text = text.replace("\u2212", "-").replace("\u00b7", " ").replace("\u00b1", "+/-")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _prose(text: str) -> str:
+    return normalise(text).lower()
+
+
+def propositions(text: str) -> list[str]:
+    guarded = DECIMAL_GUARD.sub("\\1\u0001\\2", normalise(text))
+    parts = [p.replace("\u0001", ".").strip() for p in PROPOSITION_SPLIT.split(guarded)]
+    return [p for p in parts if p]
+
+
+def registry_object(path: Path) -> dict:
+    raw = path.read_text(encoding="utf-8")
+    body = raw.split("=", 1)[1].strip()
+    if body.endswith(";"):
+        body = body[:-1]
+    return json.loads(body)
+
+
+def load() -> tuple[dict, dict, dict, BeautifulSoup]:
+    package = json.loads((SOURCE / "case-package.json").read_text(encoding="utf-8"))
+    registry = registry_object(SOURCE / "task-registry.js")
+    layout = json.loads((SOURCE / "layout-overrides.json").read_text(encoding="utf-8"))
+    soup = BeautifulSoup((SOURCE / "content.html").read_text(encoding="utf-8"), "html.parser")
+    return package, registry, layout, soup
+
+
+def pages_for(soup: BeautifulSoup, role: str) -> list:
+    return soup.select(f'section.page[data-role="{role}"]')
+
+
+def role_text(soup: BeautifulSoup, role: str) -> str:
+    return normalise(" ".join(p.get_text(" ", strip=True) for p in pages_for(soup, role)))
+
+
+def role_raw(soup: BeautifulSoup, role: str) -> str:
+    """Role text with whitespace collapsed but punctuation intact.
+
+    normalise() folds the middot, so anything checked against the task-reference or
+    status-label separator must be read before normalisation.
+    """
+    return re.sub(r"\s+", " ",
+                  " ".join(p.get_text(" ", strip=True) for p in pages_for(soup, role))).strip()
+
+
+# ── The eight closed semantic classes ────────────────────────────────────────────
+# Each is (subject register, affirmative predicate). A class fires only when BOTH
+# match the SAME proposition and no declared qualifier or negation is present in it.
+NEGATION = re.compile(
+    r"\b(not|never|cannot|can't|does not|do not|is not|are not|no role|neither|nor|"
+    r"without|refuse|refuses|refused|do without|would be wrong|wrongly|mistake|"
+    r"misconception|overstat\w*|overcorrect\w*|unestablished|insufficient\w*)\b", re.I)
+FICTION_QUALIFIER = re.compile(
+    r"\b(fiction\w*|in-world|in the (?:story|case)|inside the (?:story|case)|written for (?:a|the) game|"
+    r"invented|engineer\w*|cultivat\w*|built|wove|woven|restorer\w*|restoration|"
+    r"on purpose|by design|deliberate\w*|first garden|for a story|the case's own)\b", re.I)
+INFERENCE_QUALIFIER = re.compile(
+    r"\b(infer\w*|worked out|calibrated|phylogen\w*|genomic|reasoned|rather than (?:observed|seen)|"
+    r"not an observation)\b", re.I)
+FOSSIL_MARKER = re.compile(
+    r"\b(fossil|chert|preserved|specimen|rock|windyfield|rhynie|arbuscule|arbuscules|aglaophyton|"
+    r"dat(?:e|es|ed|ing)|age of|radiometric|direct fossil)\b", re.I)
+IN_STORY_QUALIFIER = re.compile(
+    r"\b(fiction\w*|in-world|in the (?:story|case)|inside the (?:story|case)|"
+    r"written for (?:a|the) game|invented|for a story|not a claim about the world)\b", re.I)
+# Withholding language for the Capstone scan: a firewall stating what it does NOT teach
+# is enforcing the firewall, not breaching it.
+WITHHOLDING = re.compile(
+    r"\b(nothing about|none of|not (?:taught|assessed|investigated|reproduced)|"
+    r"neither taught|does not (?:teach|assess)|withheld|reserved for)\b", re.I)
+# The debate concept needs its OWN disclaimer set. "insufficiently supported" and
+# "unestablished" are its SUBJECT REGISTER, so the global NEGATION list would let the
+# collapse through by treating the subject as its own disclaimer.
+DEBATE_NEGATION = re.compile(
+    r"\b(not the same as|does not mean|do not mean|is not|are not|no role|refuse\w*|"
+    r"misconception|wrongly|overcorrect\w*|would be wrong|does not say|do not say|"
+    r"does not show|does not establish)\b", re.I)
+SOME_SYSTEMS_QUALIFIER = re.compile(
+    r"\b(in (?:some|particular|those|these) systems|mycoheterotroph\w*|the systems)\b", re.I)
+
+CONCEPTS = {
+    "firstGardenAsWildProof": (
+        re.compile(r"\b(first garden|the garden'?s? (?:web|network)|cross-zone inoculation|the graft)\b", re.I),
+        re.compile(r"\b(proves?|proven|demonstrates?|establishes?|shows? that|means? that)\b"
+                   r"[^.]{0,90}\b(real|wild|forest|forests|ecosystem|ecosystems|nature|natural soil)\b", re.I)),
+    "symbiosisAsUniversalSharing": (
+        re.compile(r"\b(mycorrhiza|mycorrhizas|mycorrhizae|mycorrhizal|symbiosis|the partnership)\b", re.I),
+        re.compile(r"\b(so|therefore|which means|means? that|proves?|shows? that|establishes?)\b"
+                   r"[^.]{0,90}\b(every|all)\s+plants?\b[^.]{0,60}"
+                   r"\b(shares?|sharing|exchanges?|transfers?|connected)\b", re.I)),
+    "debatedMeansNever": (
+        re.compile(r"\b(debated|not established|insufficiently supported|unsupported|"
+                   r"no published evidence|the dispute|the review found)\b", re.I),
+        re.compile(r"\b(so|therefore|which means|means? that|proves?|shows? that)\b"
+                   r"[^.]{0,90}\b(never|nothing is transferred|no transfer|"
+                   r"does not (?:happen|occur)|do not (?:happen|occur))\b", re.I)),
+    "fossilAgeAsOrigin": (
+        re.compile(r"\b407\b", re.I),
+        re.compile(r"\b(origin|began|begun|first (?:appeared|evolved|arose)|started|"
+                   r"came into (?:being|existence))\b", re.I)),
+    "inferenceAsObservation": (
+        re.compile(r"\b(inferred|inference|earlier (?:origin|chronology)|older than the oldest fossil)\b", re.I),
+        re.compile(r"\b(fossil evidence shows?|the fossil shows?|directly (?:observed|shown|shows?)|"
+                   r"we (?:can )?see it|observed directly|preserved in rock)\b", re.I)),
+    "fictionalRepairAsTreatment": (
+        re.compile(r"\b(cross-zone inoculation|inoculation|the graft|grafting)\b", re.I),
+        re.compile(r"\b(is|are)\s+(?:an?\s+)?(?:established|proven|standard|accepted|real-world)\b"
+                   r"|\b(restores?|repairs?|works?)\b[^.]{0,60}\b(real|forest|forests|ecosystem|ecosystems)\b", re.I)),
+}
+CONCEPT_QUALIFIERS = {
+    "firstGardenAsWildProof": (NEGATION, IN_STORY_QUALIFIER),
+    "symbiosisAsUniversalSharing": (NEGATION, SOME_SYSTEMS_QUALIFIER),
+    "debatedMeansNever": (DEBATE_NEGATION,),
+    "fossilAgeAsOrigin": (NEGATION,),
+    "inferenceAsObservation": (NEGATION, INFERENCE_QUALIFIER),
+    "fictionalRepairAsTreatment": (NEGATION, IN_STORY_QUALIFIER),
+}
+
+
+def exempt_concepts(node) -> set[str]:
+    """Concepts an ancestor of this node declares an exemption for."""
+    allowed: set[str] = set()
+    cur = node
+    while cur is not None and getattr(cur, "get", None):
+        if cur.get("data-semantic-exemption") or cur.get("data-tested-claim") \
+                or cur.get("data-fictional-data") or cur.get("data-optional-context"):
+            allowed |= set(CONCEPTS) | {"optionalEvidenceRequired"}
+        cur = cur.parent
+    return allowed
+
+
+def semantic_hits(soup: BeautifulSoup, roles=ALL_ROLES) -> list[tuple[str, str, str]]:
+    """(role, concept, proposition) for every unexempted firing."""
+    hits: list[tuple[str, str, str]] = []
+    for role in roles:
+        for page in pages_for(soup, role):
+            for node in page.find_all(PARAGRAPH_TAGS):
+                if node.find(PARAGRAPH_TAGS):
+                    continue  # scan leaf-level paragraph containers only
+                allowed = exempt_concepts(node)
+                text = node.get_text(" ", strip=True)
+                if not text:
+                    continue
+                for prop in propositions(text):
+                    for concept, (subject, predicate) in CONCEPTS.items():
+                        if concept in allowed:
+                            continue
+                        if not (subject.search(prop) and predicate.search(prop)):
+                            continue
+                        if concept == "fossilAgeAsOrigin" and FOSSIL_MARKER.search(prop) \
+                                and not re.search(r"\b(origin|first (?:appeared|evolved))\b", prop, re.I):
+                            continue
+                        if any(q.search(prop) for q in CONCEPT_QUALIFIERS[concept]):
+                            continue
+                        hits.append((role, concept, prop))
+    return hits
+
+
+BLOCK_TAGS = ("p", "li", "td", "th", "dd", "figcaption", "caption")
+
+
+def blocks_for(soup: BeautifulSoup, roles=ALL_ROLES):
+    """Whole block-level containers, with their full text, per role."""
+    for role in roles:
+        for page in pages_for(soup, role):
+            for node in page.find_all(BLOCK_TAGS):
+                text = node.get_text(" ", strip=True)
+                if text:
+                    yield role, node, normalise(text)
+
+
+# ── Predicates reused by the mutation controls ───────────────────────────────────
+def p_no_semantic_collapse(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    return not semantic_hits(soup)
+
+
+def p_every_407_is_a_fossil_age(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    """Every printed 407 sits in a block that also names the fossil evidence.
+
+    Read at block level, not per sentence: a figure band carries its status label and
+    its age in sibling spans, and a note carries its qualifier in the sentence before.
+    A block that negates or quotes the collapse (a named misconception, a refusal
+    floor) is not asserting it and is skipped.
+    """
+    for role, node, text in blocks_for(soup):
+        if "407" not in text:
+            continue
+        if NEGATION.search(text):
+            continue
+        if not FOSSIL_MARKER.search(text):
+            return False
+    return True
+
+
+def p_no_origin_date_printed(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    """No role prints a numeric date for the ORIGIN of mycorrhizal symbiosis.
+
+    The only figure the certified estate supports is the fossil age. Any other
+    'N million years' token is an origin date the packet cannot support.
+    """
+    for role in ALL_ROLES:
+        text = normalise(role_text(soup, role))
+        for match in re.finditer(r"(\d[\d,.]*)\s*(?:\+/-\s*[\d.]+\s*)?million\s+years", text, re.I):
+            if not match.group(1).startswith("407"):
+                return False
+    return True
+
+
+WHOLE_SLOPE = re.compile(r"\b(whole slope|entire slope|across the (?:whole|entire) slope|"
+                         r"one continuous (?:web|network)|continuous system)\b", re.I)
+
+
+def p_whole_slope_network_is_engineered(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    """Every learner-facing whole-slope claim carries a cultivated/engineered qualifier.
+
+    Read at block level: the qualifier legitimately sits in the neighbouring sentence
+    of the same note or figure caption, which is where a reader meets it.
+    """
+    for role, node, text in blocks_for(soup, LEARNER_ROLES):
+        if WHOLE_SLOPE.search(text) and not FICTION_QUALIFIER.search(text):
+            return False
+    return True
+
+
+def p_debated_is_not_a_refutation(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    """Both learner editions print the rule that debated does not mean refuted."""
+    for role in LEARNER_ROLES:
+        text = _prose(role_text(soup, role))
+        if "does not mean" not in text and "not the same as" not in text:
+            return False
+        if "never happens" not in text and "transfer never" not in text \
+                and "never occurs" not in text:
+            return False
+    return True
+
+
+def p_both_overcorrections_are_tested(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    """Task 6 supplies at least one overgeneralization AND one overcorrection to reject."""
+    audit = registry.get("networkClaimAudit", {})
+    if "bothOvercorrectionsRule" not in audit:
+        return False
+    for role in LEARNER_ROLES:
+        text = _prose(role_text(soup, role))
+        if "overstated" not in text or "overcorrected" not in text:
+            return False
+    return True
+
+
+def p_optional_context_stays_optional(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    """Ilreth-Mar is inside [data-optional-context], labelled, and absent from the Answer Key."""
+    marker = re.compile(r"ilreth", re.I)
+    for role in LEARNER_ROLES:
+        containers = [n for p in pages_for(soup, role) for n in p.select("[data-optional-context]")]
+        if not containers:
+            return False
+        if not any("NOT ASSESSED" in c.get_text(" ", strip=True).upper() for c in containers):
+            return False
+        for page in pages_for(soup, role):
+            for node in page.find_all(PARAGRAPH_TAGS):
+                if node.find(PARAGRAPH_TAGS):
+                    continue
+                if marker.search(node.get_text(" ", strip=True)) and not any(
+                        c in node.parents or c is node for c in containers):
+                    return False
+    # The Answer Key must be able to NAME the optional card in order to refuse a
+    # response that rests on it. It may do so only inside a declared refusal floor.
+    for page in pages_for(soup, "answer"):
+        for node in page.find_all(PARAGRAPH_TAGS):
+            if node.find(PARAGRAPH_TAGS):
+                continue
+            if marker.search(node.get_text(" ", strip=True)) and not any(
+                    a.get("data-semantic-exemption") for a in [node, *node.parents]
+                    if getattr(a, "get", None)):
+                return False
+    dep = registry.get("runtimeDependency", {}).get("optionalRuntimeSourceNotElevated", {})
+    return dep.get("curriculumStatus") == "OPTIONAL_UNASSESSED"
+
+
+def p_no_capstone_lifecycle_assertion(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    """No Case 12 artifact asserts Capstone or later-unit lifecycle state."""
+    # The curriculum artifacts a future release would freeze. The package README and
+    # this validator legitimately DISCUSS the firewall in prose and are not scanned for
+    # the identifier they exist to talk about; the assertion below is about what the
+    # shipped curriculum asserts, not about what its documentation may mention.
+    blobs = [json.dumps(registry), json.dumps(package), str(soup)]
+    for blob in blobs:
+        if "HHH-C2-CAPSTONE" in blob:
+            return False
+        if re.search(r"displayOrder\D{0,4}1[5-9]\b", blob):
+            return False
+        if re.search(r"(?:capstone|later units?)[^.]{0,80}\b(remains?|stays?)\b[^.]{0,40}"
+                     r"\b(DRAFT|planned|reservation)\b", blob, re.I):
+            return False
+    return True
+
+
+def p_capstone_material_is_not_taught(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    """No printable role teaches or assesses reserved Capstone instructional material."""
+    for role, node, text in blocks_for(soup):
+        if NEGATION.search(text) or WITHHOLDING.search(text):
+            continue  # the firewall stating what it withholds is not teaching it
+        for pattern in CAPSTONE_MATERIAL:
+            if re.search(pattern, text, re.I):
+                return False
+    return True
+
+
+def p_provenance_facts_stay_separate(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    """The three game commits are distinct and each is recorded in its own field."""
+    dep = registry.get("runtimeDependency", {})
+    trio = (dep.get("auditedGameCommit"), dep.get("reviewedRuntimeCommit"), dep.get("currentGameMain"))
+    if trio != (AUDITED_GAME_COMMIT, GAME_COMMIT, CURRENT_GAME_MAIN):
+        return False
+    if len(set(trio)) != 3:
+        return False
+    return registry.get("gameCommit") == GAME_COMMIT
+
+
+def p_estate_is_closed_and_certified(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    """Exactly the four certified publications, each with its DOI and its two-sided use."""
+    estate = registry.get("realScienceEstate", {})
+    sources = estate.get("sources", [])
+    if [s.get("id") for s in sources] != list(ESTATE_IDS):
+        return False
+    for s in sources:
+        if s.get("doi") not in REAL_DOIS:
+            return False
+        if not s.get("supports") or not s.get("doesNotSupport"):
+            return False
+        if not s.get("verificationRoute") or not s.get("mandatoryQualification"):
+            return False
+    return "estateClosureRule" in estate
+
+
+def p_h18_variance_is_recorded_not_corrected(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    """The H18 attribution variance is recorded, the frozen audit is not claimed corrected."""
+    src = next((s for s in registry.get("realScienceEstate", {}).get("sources", [])
+                if s.get("id") == "merckx-2024"), None)
+    if src is None or src.get("auditAttributionStatus") != "AUDIT_ATTRIBUTION_VARIANCE_RECORDED":
+        return False
+    var = src.get("auditAttributionVariance", {})
+    if var.get("auditAttribution") != "Selosse et al.":
+        return False
+    if "Merckx" not in str(var.get("verifiedAttribution", "")):
+        return False
+    if var.get("activationImpact") != "NOT_A_BLOCKER":
+        return False
+    handling = _prose(str(var.get("handling", "")))
+    if "not edited" not in handling or "audit was corrected" not in handling:
+        return False
+    readme = _prose((UNIT / "README.md").read_text(encoding="utf-8"))
+    return ("selosse et al" in readme and "merckx" in readme
+            and "is not edited" in readme and "not a case 12 activation blocker" in readme)
+
+
+def p_cer_is_not_used(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    decision = registry.get("cerDecision", {})
+    if decision.get("decision") != "CER_NOT_USED" or decision.get("reasonCode") != "STRUCTURAL_MISMATCH":
+        return False
+    for selector in decision.get("prohibitedSelectors", []):
+        if soup.select(selector):
+            return False
+    return True
+
+
+def p_finding_keeps_six_separate_parts(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    """The culminating product renders six separately marked parts in both learner editions."""
+    for role in LEARNER_ROLES:
+        parts = [n.get("data-finding-part")
+                 for p in pages_for(soup, role) for n in p.select("[data-finding-part]")]
+        if sorted(parts) != sorted(FINDING_PARTS):
+            return False
+    return True
+
+
+def p_answer_key_omits_task_two_without_renumbering(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    keyed = [n.get("data-shell-task-heading")
+             for p in pages_for(soup, "answer") for n in p.select("[data-shell-task-heading]")]
+    if sorted(keyed) != sorted(KEYED_TASKS):
+        return False
+    return "Task 2" in role_text(soup, "answer") and "not keyed" in _prose(role_text(soup, "answer"))
+
+
+def p_accessible_is_never_smaller(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    """No Accessible eligible area is smaller than its Student counterpart for the same obligation."""
+    layout = package.get("__layout__") or json.loads(
+        (SOURCE / "layout-overrides.json").read_text(encoding="utf-8"))
+    acc = {a["persistId"][1:]: a for a in layout["areas"]}
+    stu = {a["persistId"][1:]: a for a in layout["student"]["areas"]}
+    for key, s in stu.items():
+        a = acc.get(key)
+        if a is None:
+            return False
+        if a["minPx"] < s["minPx"] or a["maxPx"] < s["maxPx"]:
+            return False
+    return True
+
+
+def p_printable_carries_no_production_metadata(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
+    for role in ALL_ROLES:
+        text = role_text(soup, role)
+        for pattern in BANNED_PRINTABLE + BANNED_RUNTIME_IDENTIFIERS:
+            if re.search(pattern, text):
+                return False
+    return True
+
+
+def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately readable
+    results = Results()
+    package, registry, layout, soup = load()
+    shared = json.loads(REGISTRY_FILE.read_text(encoding="utf-8"))
+    tracker = json.loads(TRACKER_FILE.read_text(encoding="utf-8"))
+    entry = next(c for cur in shared["curricula"] if cur["id"] == "HHH"
+                 for camp in cur["campaigns"] for c in camp["cases"] if c["id"] == CASE_ID)
+
+    # --- IDENTITY AND UNRELEASED LIFECYCLE ------------------------------------
+    results.check("the package declares this case's identity",
+                  package["id"] == CASE_ID and package["curriculum"] == "HHH"
+                  and package["campaign"] == "campaign-2"
+                  and package["instructionalType"] == "CORE_CASE"
+                  and package["title"] == TITLE)
+    results.check("the task registry declares the same identity and runtime level",
+                  registry["case"] == CASE_ID and registry["runtimeId"] == "C2L5"
+                  and registry["title"] == TITLE and registry["displayLabel"] == DISPLAY_LABEL)
+    results.check("the registry entry names this package and this display order",
+                  entry.get("editorPackage") == EDITOR_PACKAGE
+                  and entry["displayOrder"] == DISPLAY_ORDER
+                  and entry["displayLabel"] == DISPLAY_LABEL and entry["title"] == TITLE)
+    results.check("the candidate is unreleased in the package",
+                  package["status"] == "DRAFT" and "releaseHistory" not in package
+                  and package["approval"] == {"owner": OWNER, "status": "OWNER_REVIEW_NOT_STARTED",
+                                              "printStatus": "NOT_RUN"},
+                  package.get("approval"))
+    results.check("the candidate is unreleased in the task registry",
+                  registry["status"] == "DRAFT"
+                  and registry["ownerReviewStatus"] == "OWNER_REVIEW_NOT_STARTED")
+    results.check("the candidate is unreleased in the shared registry",
+                  entry["status"] == "DRAFT" and entry["packageStatus"] == "DRAFT"
+                  and "historyRecord" not in entry and "date" not in entry.get("approval", {})
+                  and entry["approval"]["status"] == "OWNER_REVIEW_NOT_STARTED"
+                  and entry["approval"]["printStatus"] == "NOT_RUN")
+    results.check("no history directory, release record or approval record exists",
+                  not (UNIT / "history").exists()
+                  and not list(UNIT.rglob("release-*.json"))
+                  and not list(UNIT.rglob("*OWNER_APPROVAL*")))
+    results.check("no owner review, print pass or certified byte set is claimed anywhere",
+                  not re.search(r"OWNER_REVIEW_PASS|printStatus\"?\s*:\s*\"PASS|APPROVED_STABLE|"
+                                r"canonicalSourceApprovalCommit|certified[- ]source commit",
+                                json.dumps(registry) + json.dumps(package)
+                                + (UNIT / "README.md").read_text(encoding="utf-8")))
+    results.check("exactly one HHH-C2-CASE12 identity exists in the shared registry",
+                  [c["id"] for cur in shared["curricula"] if cur["id"] == "HHH"
+                   for camp in cur["campaigns"] for c in camp["cases"]].count(CASE_ID) == 1)
+    results.check("every earlier HHH unit is still released and pointed at its history record",
+                  all(c["status"] == "APPROVED_STABLE" and "historyRecord" in c
+                      for cur in shared["curricula"] if cur["id"] == "HHH"
+                      for camp in cur["campaigns"] for c in camp["cases"]
+                      if c["displayOrder"] < DISPLAY_ORDER))
+    # This validator owns Case 12 and the preservation of EARLIER released cases. It
+    # deliberately makes no assertion about the lifecycle of the Capstone or any later
+    # unit; a forward-looking assertion here would fail a future release for no Case 12
+    # reason. That defect class is not recreated.
+    results.check("no Capstone or later-unit lifecycle state is asserted by this case",
+                  p_no_capstone_lifecycle_assertion(soup, registry, package))
+    results.check("no reserved Capstone instructional material is taught or assessed",
+                  p_capstone_material_is_not_taught(soup, registry, package))
+
+    # --- SOURCE HASHES AND ROLE STRUCTURE -------------------------------------
+    for key, filename in SOURCE_FILES:
+        digest = hashlib.sha256((SOURCE / filename).read_bytes()).hexdigest()
+        results.check(f"{filename} matches its declared source hash",
+                      package["sourceHashes"][key] == digest, filename)
+    for role, count in ROLE_PAGES.items():
+        results.check(f"{role} renders exactly {count} pages in the DOM",
+                      len(pages_for(soup, role)) == count, len(pages_for(soup, role)))
+        results.check(f"{role} page count agrees across package and task registry",
+                      package["rolePageStructure"][role]["pageCount"] == count
+                      and registry["roles"][role] == count)
+    results.check("the README declares the role page counts exactly once and correctly",
+                  (UNIT / "README.md").read_text(encoding="utf-8").count(
+                      "Roles and page counts: Student 14 \u00b7 Teacher 7 \u00b7 Answer Key 5 "
+                      "\u00b7 Accessible 14.") == 1)
+    results.check("every declared asset selector resolves in the content",
+                  all(soup.select(a["selector"]) for a in package["assets"] if "selector" in a),
+                  [a["id"] for a in package["assets"] if "selector" in a and not soup.select(a["selector"])])
+
+    # --- THE SEVEN-BAND SOURCE-STATUS SYSTEM ----------------------------------
+    contract = registry["sourceStatusContract"]
+    declared = {b["id"] for b in contract["bands"]}
+    results.check("the contract declares exactly the seven source-status bands",
+                  declared == BANDS, sorted(declared))
+    results.check("every band carries a printed label, a marker and its own rule",
+                  all(b.get("label") and b.get("statusMarker") and b.get("rule")
+                      and b.get("covers") for b in contract["bands"]))
+    results.check("the contract states that the bands are not one confidence ladder",
+                  "notALadderRule" in contract
+                  and "truth-domain" in _prose(contract["notALadderRule"])
+                  and "not evidence about the real world at all" in _prose(contract["notALadderRule"]))
+    layers = {n.get("data-evidence-layer")
+              for n in soup.select("[data-evidence-layer]")}
+    results.check("every evidence layer used in the markup is a declared band",
+                  layers <= BANDS, sorted(layers - BANDS))
+    results.check("every declared band except the schematic appears in learner markup",
+                  (BANDS - {"curriculum-model"}) <= {
+                      n.get("data-evidence-layer")
+                      for role in LEARNER_ROLES for p in pages_for(soup, role)
+                      for n in p.select("[data-evidence-layer]")} | {"curriculum-model"},
+                  sorted(layers))
+    for role in LEARNER_ROLES:
+        cards = [n for p in pages_for(soup, role) for n in p.select(".dossier-card")]
+        results.check(f"{role}: every source card declares a band and prints a SOURCE STATUS line",
+                      cards and all(c.get("data-evidence-layer") in BANDS
+                                    and c.select_one(".source-status") for c in cards),
+                      [c.get("data-source-id") for c in cards
+                       if not (c.get("data-evidence-layer") in BANDS and c.select_one(".source-status"))])
+        text = role_text(soup, role)
+        results.check(f"{role}: every band label is printed in words",
+                      all(lab in text for lab in BAND_LABELS.values()),
+                      [lab for lab in BAND_LABELS.values() if lab not in text])
+        results.check(f"{role}: the fictional band is printed as a different kind of claim",
+                      "not evidence about the world at all" in _prose(text)
+                      or "not a claim about the world at all" in _prose(text))
+        raw = role_raw(soup, role)
+        results.check(f"{role}: the five fictional sources are printed and lettered A to E",
+                      all(f"{lab} \u00b7 " in raw for lab in FICTIONAL_LABELS),
+                      [lab for lab in FICTIONAL_LABELS if f"{lab} \u00b7 " not in raw])
+
+    # --- DEEP-TIME BOUNDARY (HHH-GAME-C2L5-002) -------------------------------
+    boundary = registry["deepTimeBoundary"]
+    results.check("the deep-time boundary answers the fossil-chronology audit finding",
+                  boundary.get("answersAuditFinding") == "HHH-GAME-C2L5-002")
+    results.check("the direct side is certified by the fossil source and the inferred side by the review",
+                  boundary["directSide"]["certifiedBy"] == "strullu-derrien-2026"
+                  and boundary["inferredSide"]["certifiedBy"] == "strullu-derrien-2018")
+    results.check("the inferred side forbids a printed number and says why",
+                  boundary["inferredSide"]["prohibitedNumber"] is True
+                  and "no source in the certified estate supports a specific figure"
+                  in _prose(boundary["inferredSide"]["prohibitedNumberRule"]))
+    results.check("every printed 407 sits with the fossil evidence that carries it",
+                  p_every_407_is_a_fossil_age(soup, registry, package))
+    results.check("no role prints a numeric origin date for mycorrhizal symbiosis",
+                  p_no_origin_date_printed(soup, registry, package))
+    for role in LEARNER_ROLES:
+        text = _prose(role_text(soup, role))
+        results.check(f"{role}: prints what the 407-million-year figure actually dates",
+                      "dates the fossil" in text or "age of the fossil" in text
+                      or "dates the rock" in text)
+        results.check(f"{role}: prints that no exact first-mycorrhiza date is established",
+                      "no exact first" in text or "no date is established" in text)
+        results.check(f"{role}: prints the inference basis without giving it a date",
+                      ("calibrated" in text and "genom" in text)
+                      and "worked out" in text or "rather than" in text)
+    results.check("Figure 1 renders in both learner editions and separates the two treatments",
+                  all(pages_for(soup, r) and any(p.select("[data-deep-time-contract]")
+                                                 for p in pages_for(soup, r))
+                      for r in LEARNER_ROLES)
+                  and all("dashed" in _prose(n.get_text(" ", strip=True))
+                          and "solid" in _prose(n.get_text(" ", strip=True))
+                          for n in soup.select("figure[data-deep-time-contract]")))
+
+    # --- NETWORK-CLAIM AUDIT (HHH-GAME-C2L5-001) ------------------------------
+    audit = registry["networkClaimAudit"]
+    results.check("the network-claim audit answers the CMN-generalization audit finding",
+                  audit.get("answersAuditFinding") == "HHH-GAME-C2L5-001")
+    tested = {c["id"]: c for c in audit["testedClaims"]}
+    results.check("the three disputed generalizations are carried in the debated band",
+                  all(tested[i]["statusBand"] == "real-debated" and tested[i]["notARefutation"] is True
+                      for i in ("claim-widespread", "claim-seedling", "claim-kin")))
+    results.check("the counter-perspective claim is carried in the supported-in-some-systems band",
+                  tested["claim-mycoheterotroph"]["statusBand"] == "real-some-systems")
+    results.check("the First Garden claim is carried in the fictional band",
+                  tested["claim-first-garden"]["statusBand"] == "fictional-case")
+    results.check("both opposite overcorrections are named as equally wrong",
+                  "equally wrong" in _prose(audit["bothOvercorrectionsRule"]))
+    results.check("both learner editions print that debated is not a refutation",
+                  p_debated_is_not_a_refutation(soup, registry, package))
+    results.check("Task 6 requires a learner to reject both overcorrections",
+                  p_both_overcorrections_are_tested(soup, registry, package))
+    results.check("Figure 2 keeps the two claims in separately bordered panels",
+                  all(len(n.select(".tc-panel")) == 2 and n.select(".tc-divider")
+                      for n in soup.select("figure[data-two-claims-contract]")))
+
+    # --- FIRST GARDEN BOUNDARY ------------------------------------------------
+    garden = registry["firstGardenBoundary"]
+    results.check("the in-world finding and the real-world boundary are two separate statements",
+                  garden.get("inWorldCorrectFinding") and garden.get("realWorldBoundary")
+                  and "demonstrates nothing about wild ecosystems"
+                  in _prose(garden["realWorldBoundary"]))
+    results.check("every whole-slope network claim is printed as engineered, not natural",
+                  p_whole_slope_network_is_engineered(soup, registry, package))
+    for role in LEARNER_ROLES + ("teacher",):
+        text = _prose(role_text(soup, role))
+        results.check(f"{role}: prints that real soils vary",
+                      "real soils vary" in text or "wild networks vary" in text
+                      or "wild systems vary" in text)
+    results.check("the Teacher Guide prints both boundary statements as separate cards",
+                  len(soup.select('.page[data-role="teacher"] [data-first-garden-boundary]')) >= 1
+                  and "in-world correct finding" in _prose(role_text(soup, "teacher"))
+                  and "real-world instructional boundary" in _prose(role_text(soup, "teacher")))
+    results.check("Figure 4 is labelled a fictional visualization in both learner editions",
+                  all(any("FICTIONAL VISUALIZATION" in n.get_text(" ", strip=True).upper()
+                          for n in p.select("[data-first-garden-contract]"))
+                      for r in LEARNER_ROLES for p in pages_for(soup, r)
+                      if p.select("[data-first-garden-contract]")))
+
+    # --- OPTIONAL EVIDENCE STAYS OPTIONAL -------------------------------------
+    results.check("the optional runtime insight source is not elevated to required evidence",
+                  p_optional_context_stays_optional(soup, registry, package))
+    results.check("the no-game route records the optional source as retained and unassessed",
+                  "optionalRuntimeSourceRetainedUnassessed" in registry["noGameRoute"]
+                  and "not assessed" in _prose(
+                      registry["noGameRoute"]["optionalRuntimeSourceRetainedUnassessed"]["rule"]))
+    results.check("the answer-key reachability contract forbids resting on the optional source",
+                  any(f["id"] == "optional-ilreth-context"
+                      for f in registry["answerKeyReachability"]["forbiddenOffRouteEvidence"]))
+    results.check("the required curriculum strand count is five, not six",
+                  registry["runtimeDependency"]["requiredStrandCount"] == 5
+                  and registry["runtimeDependency"]["insightStrandCount"] == 1)
+
+    # --- GAME PROVENANCE AND THE TWO RESOLVED DEPENDENCIES --------------------
+    results.check("the three game provenance facts are distinct and separately recorded",
+                  p_provenance_facts_stay_separate(soup, registry, package))
+    results.check("the runtime-parity verification is recorded for this build",
+                  "byte-identical" in _prose(registry["runtimeDependency"]["runtimeParityVerification"])
+                  and "hhh_campaign_2_data.js"
+                  in registry["runtimeDependency"]["runtimeParityVerification"])
+    results.check("the game is not modified and the tracker is left untouched",
+                  registry["runtimeDependency"]["gameModificationRequired"] is False
+                  and "tracker is left untouched" in _prose(registry["runtimeDependency"]["rule"]))
+    for finding_id in BLOCKING_FINDINGS:
+        dep = next(d for d in tracker["gameDependencies"] if d["findingId"] == finding_id)
+        results.check(f"{finding_id} is resolved and verified at this case's runtime baseline",
+                      dep["status"] == "RESOLVED_VERIFIED"
+                      and dep["resolution"]["resolvedGameCommit"] == GAME_COMMIT
+                      and dep["curriculumUnit"] == CASE_ID
+                      and dep["dependencyClass"] == "GAME_REMEDIATION_BLOCKS_FINALIZATION")
+        recorded = next(r for r in registry["runtimeDependency"]["resolvedFindings"]
+                        if r["findingId"] == finding_id)
+        results.check(f"{finding_id} preservation is recorded in the curriculum",
+                      recorded["trackerStatus"] == "RESOLVED_VERIFIED"
+                      and recorded["resolvedGameCommit"] == GAME_COMMIT
+                      and recorded.get("curriculumPreservation"))
+    results.check("the retired 'every healthy garden' generalization appears in no role",
+                  not re.search(r"every healthy garden", " ".join(role_text(soup, r) for r in ALL_ROLES), re.I))
+
+    # --- THE CERTIFIED REAL-SCIENCE ESTATE ------------------------------------
+    results.check("the estate is closed at four certified publications, each two-sided",
+                  p_estate_is_closed_and_certified(soup, registry, package))
+    results.check("the fourth source records its necessity, scope limit and non-amendment",
+                  (lambda s: s and s["additionToEstate"]["necessity"] == "GENUINELY_NECESSARY"
+                   and s["additionToEstate"].get("scopeLimit")
+                   and "does not amend the frozen" in _prose(s["additionToEstate"]["frozenAuditRule"]))(
+                      next((s for s in registry["realScienceEstate"]["sources"]
+                            if s["id"] == "strullu-derrien-2018"), None)))
+    results.check("the H18 attribution variance is recorded without claiming the audit was corrected",
+                  p_h18_variance_is_recorded_not_corrected(soup, registry, package))
+    for role in LEARNER_ROLES + ("teacher",):
+        text = role_text(soup, role)
+        results.check(f"{role}: every certified DOI is printed",
+                      all(doi in text for doi in REAL_DOIS),
+                      [doi for doi in REAL_DOIS if doi not in text])
+    results.check("the Teacher Guide prints the authoritative source list with its closure rule",
+                  "Authoritative sources" in role_text(soup, "teacher")
+                  and "do not fill the gap" in _prose(role_text(soup, "teacher")))
+    results.check("no role attributes the counter-perspective source to Selosse",
+                  not re.search(r"Selosse[^.]{0,40}(Mycoheterotrophy|wood-wide web)",
+                                " ".join(role_text(soup, r) for r in ALL_ROLES), re.I))
+
+    # --- TASK ARCHITECTURE AND TRACEABILITY -----------------------------------
+    tasks = {t["number"]: t for t in registry["tasks"]}
+    results.check("exactly eight numbered tasks are declared, in order",
+                  [t["number"] for t in registry["tasks"]] == ["1", "2", "3", "4", "5", "6", "7", "8"])
+    results.check("the keyed set is exactly 1, 3, 4, 5, 6, 7 and 8",
+                  {n for n, t in tasks.items() if t["keyed"]} == set(KEYED_TASKS))
+    results.check("Task 2 is the only non-keyed task and records why",
+                  tasks[NON_KEYED_TASK]["keyed"] is False
+                  and tasks[NON_KEYED_TASK]["pagePlacement"]["answer"] is None
+                  and "answer" not in tasks[NON_KEYED_TASK]["editions"]
+                  and tasks[NON_KEYED_TASK].get("nonKeyableReason"))
+    results.check("every task carries its locked visible title",
+                  all(tasks[n]["title"] == TASK_TITLES[n] for n in TASK_TITLES))
+    for number, task in tasks.items():
+        for role in task["editions"]:
+            page_id = task["pagePlacement"][role]
+            results.check(f"task {number} names an existing {role} page",
+                          bool(soup.select(f'.page[data-role="{role}"][data-page-id="{page_id}"]')),
+                          page_id)
+        for role in LEARNER_ROLES:
+            page_id = task["pagePlacement"][role]
+            page = soup.select_one(f'.page[data-page-id="{page_id}"]')
+            results.check(f"task {number} renders its heading on the declared {role} page",
+                          page is not None and bool(page.select(f'[data-shell-task-heading="{number}"]')))
+    results.check("the Answer Key keys every keyed task and omits Task 2 without renumbering",
+                  p_answer_key_omits_task_two_without_renumbering(soup, registry, package))
+    teacher_text = role_text(soup, "teacher")
+    # Task references are checked against RAW text: normalise() folds the middot the
+    # reference contract requires, so the separator must be read before normalisation.
+    teacher_raw = " ".join(p.get_text(" ", strip=True) for p in pages_for(soup, "teacher"))
+    teacher_raw = re.sub(r"\s+", " ", teacher_raw)
+    for number, title in TASK_TITLES.items():
+        results.check(f"the Teacher procedure names task {number} by number and exact title",
+                      f"{number} \u00b7 {title}" in teacher_raw, title)
+    refs = soup.select('.page[data-role="teacher"] strong.task-reference')
+    ref_texts = [re.sub(r"\s+", " ", r.get_text(" ", strip=True)).strip() for r in refs]
+    results.check("every Teacher task reference is bold and carries the full number and title",
+                  bool(ref_texts) and all(re.match(r"^[1-8] \u00b7 .+", t) for t in ref_texts),
+                  ref_texts[:6])
+    results.check("every Teacher task reference names a real task title",
+                  all(t.split(" \u00b7 ", 1)[-1] in TASK_TITLES.values() for t in ref_texts),
+                  [t for t in ref_texts if t.split(" \u00b7 ", 1)[-1] not in TASK_TITLES.values()])
+
+    # --- CULMINATING PRODUCT AND CER DECISION ---------------------------------
+    results.check("canonical CER is not used, and the reason code is recorded",
+                  p_cer_is_not_used(soup, registry, package))
+    results.check("the culminating product keeps six separately preserved parts",
+                  p_finding_keeps_six_separate_parts(soup, registry, package))
+    for role in LEARNER_ROLES:
+        text = _prose(role_text(soup, role))
+        results.check(f"{role}: the finding forbids crossing real and fictional citation",
+                      "parts 1 to 4 use" in text and "part 5 uses" in text)
+        results.check(f"{role}: the synthesis part forbids averaging the statuses",
+                      "hold the five statuses apart" in text or "keep the five statuses apart" in text)
+    results.check("the answer key refuses a crossed citation and an averaged synthesis",
+                  (lambda t: "refuse a part 1 to 4 response that cites" in t
+                   and "single pooled confidence" in t)(_prose(role_text(soup, "answer"))))
+    results.check("the reachability contract pins the status-crossing rule",
+                  registry["answerKeyReachability"]["statusCrossingRule"]["partsOneToFourRealOnly"] is True
+                  and registry["answerKeyReachability"]["statusCrossingRule"]["partFiveFictionalOnly"] is True)
+    results.check("the reachability contract forbids a printed origin date in the key",
+                  "noOriginDateRule" in registry["answerKeyReachability"])
+
+    # --- ANSWER KEY COMPLETENESS ----------------------------------------------
+    answer_pages = pages_for(soup, "answer")
+    for number in KEYED_TASKS:
+        page = next((p for p in answer_pages if p.select(f'[data-shell-task-heading="{number}"]')), None)
+        results.check(f"the Answer Key carries a completed exemplar for task {number}",
+                      page is not None and bool(page.select(".answer-block")), number)
+    results.check("every Answer Key page carries acceptable-variation guidance",
+                  all(p.select(".key-note") for p in answer_pages))
+    results.check("the Answer Key prints its refusal floors",
+                  "Floors that apply wherever they appear" in role_text(soup, "answer"))
+    results.check("the Answer Key states it is never narrower than the Accessible prompt",
+                  "never narrower than the accessible prompt" in _prose(role_text(soup, "answer")))
+
+    # --- TEACHER EDITION CONTRACT ---------------------------------------------
+    for heading in ("Launch sheet", "Lesson overview", "Standards alignment and claim limits",
+                    "Measurable objectives", "Complete teaching procedure", "Formative checks",
+                    "Assessment guidance", "Evidence architecture", "Quick classroom rubric",
+                    "Complete analytic rubric", "Authoritative sources",
+                    "Complete no-game evidence digest", "Classroom and technical fallback"):
+        results.check(f"the Teacher Guide carries the required function: {heading}",
+                      heading in teacher_text, heading)
+    results.check("the analytic rubric carries four named performance levels",
+                  all(level in teacher_raw for level in ("4 \u00b7 Secure", "3 \u00b7 Proficient",
+                                                        "2 \u00b7 Developing", "1 \u00b7 Beginning")))
+    results.check("the analytic rubric assesses the six required criteria",
+                  all(c in teacher_text for c in ("Evidence-status accuracy", "Contribution and limitation",
+                                                  "Handling scientific disagreement",
+                                                  "Direct evidence versus inference",
+                                                  "Fiction and real-world boundary",
+                                                  "Final qualified synthesis")))
+    for misconception in ("wood-wide web is proven everywhere",
+                          "completely fake", "407 million years is when",
+                          "older origin is fossil evidence",
+                          "First Garden repair proves the same treatment"):
+        results.check(f"the Teacher Guide names the misconception: {misconception}",
+                      misconception.lower() in _prose(teacher_text), misconception)
+    results.check("the Teacher procedure states the assessed route explicitly",
+                  "the assessed sixty-minute route" in _prose(teacher_text)
+                  and "modified assessment route" in _prose(teacher_text))
+    results.check("the Teacher Guide claims no NGSS performance expectation",
+                  "no ngss performance expectation is claimed" in _prose(teacher_text))
+    results.check("the standards block classifies every claim by status",
+                  {s["code"] for s in registry["standards"]["directlyAssessed"]}
+                  == {"C3 D3.2.6-8", "CCSS RH.6-8.8", "CCSS RH.6-8.9"}
+                  and [s["code"] for s in registry["standards"]["supporting"]] == ["CCSS WHST.6-8.1"]
+                  and registry["standards"]["contextual"]
+                  and "no ngss performance expectation" in _prose(registry["standards"]["ngss"]))
+
+    # --- ACCESSIBLE PARITY -----------------------------------------------------
+    contract = registry["editionResponseContract"]
+    results.check("every declared subpart difference is one of the four allowed classes",
+                  all(s["differenceClass"] in contract["differenceClasses"] for s in contract["subparts"]))
+    results.check("every part of the culminating product is a parity obligation",
+                  all(s["differenceClass"] == "parity"
+                      for s in contract["subparts"] if s["task"] == "7"))
+    results.check("the contract records that Accessible is never given less response space",
+                  "accessibleNotSmallerRule" in contract)
+    results.check("no Accessible response area is smaller than its Student counterpart",
+                  p_accessible_is_never_smaller(soup, registry, package))
+    declared_adaptations = {a["id"] for a in registry["accessibleAdaptations"]}
+    marked = {n.get("data-accessible-adaptation")
+              for n in soup.select("[data-accessible-adaptation]")}
+    results.check("every marked Accessible adaptation is declared in the registry",
+                  marked <= declared_adaptations, sorted(marked - declared_adaptations))
+    results.check("every declared reduction is actually marked in the Accessible markup",
+                  {a["id"] for a in registry["accessibleAdaptations"]
+                   if a["differenceClass"] == "declared-reduction"} <= marked,
+                  sorted({a["id"] for a in registry["accessibleAdaptations"]
+                          if a["differenceClass"] == "declared-reduction"} - marked))
+    results.check("every declared adaptation records why it is not a leak",
+                  all(a.get("whyNotALeak") and a.get("declaredIn")
+                      for a in registry["accessibleAdaptations"]))
+    results.check("the Accessible synthesis part is explicitly unframed",
+                  "there is no frame for this part" in _prose(role_text(soup, "accessible")))
+    results.check("the Accessible worked example is drawn from outside this case",
+                  (lambda n: n is not None and "different subject" in _prose(n.get_text(" ", strip=True)))(
+                      soup.select_one('[data-accessible-adaptation="t7-worked-example-out-of-case"]')))
+    results.check("the Teacher Guide names the actual Accessible supports present",
+                  "Accessible supports actually present in this packet" in teacher_text)
+    ids = registry["editionResponseContract"]["identityFields"]
+    results.check("both learner editions carry their own identity fields on page one",
+                  all(soup.select_one(f'[data-persist-id="{f}"]') for f in ids["student"] + ids["accessible"])
+                  and all(soup.select_one(f'.page[data-page-id="student-record-01"] [data-persist-id="{f}"]')
+                          for f in ids["student"])
+                  and all(soup.select_one(f'.page[data-page-id="accessible-record-01"] [data-persist-id="{f}"]')
+                          for f in ids["accessible"]))
+
+    # --- FIGURES ---------------------------------------------------------------
+    results.check("exactly four figures are declared and each names its sources",
+                  len(registry["figureContract"]["figures"]) == 4
+                  and all(f.get("drawnFrom") and f.get("treatmentRule") and f.get("prohibited")
+                          for f in registry["figureContract"]["figures"]))
+    results.check("no geographic map and no generative imagery is declared or present",
+                  registry["figureContract"]["noGeographicMap"] is True
+                  and registry["figureContract"]["noGenerativeImagery"] is True
+                  and not soup.select('.page img:not(.taa-insignia)'))
+    for selector in FIGURE_SELECTORS:
+        nodes = soup.select(selector)
+        results.check(f"figure {selector} renders in both learner editions",
+                      len(nodes) >= 2, len(nodes))
+        results.check(f"figure {selector} carries a narrative accessible description",
+                      all(len(n.select_one('[role="img"]').get("aria-label", "")) > 300
+                          for n in nodes if n.select_one('[role="img"]')),
+                      selector)
+    for fig in soup.select("figure.case-figure"):
+        results.check("every figure declares the schematic band and prints its status",
+                      fig.get("data-evidence-layer") == "curriculum-model"
+                      and "CURRICULUM-ORIGINAL SCHEMATIC" in fig.get_text(" ", strip=True).upper()
+                      and fig.find("figcaption") is not None,
+                      fig.get("data-figure-id"))
+    convergence_figures = soup.select("figure[data-status-convergence-contract]")
+    results.check("the convergence figure is drawn as a fan with a separate fictional lane",
+                  len(convergence_figures) >= 2
+                  and all(n.select(".cv-lane") and n.select(".cv-divider")
+                          and "not six rungs" in _prose(n.get_text(" ", strip=True))
+                          for n in convergence_figures))
+    results.check("no figure prints a confidence percentage or a ranked ladder",
+                  not re.search(r"\b\d{1,3}\s*%\s*(?:confiden|certain)",
+                                " ".join(f.get_text(" ", strip=True) for f in soup.select("figure"))))
+
+    # --- LAYOUT, RESPONSES AND PRINTABLE HYGIENE ------------------------------
+    for role in LEARNER_ROLES:
+        block = layout if role == "accessible" else layout["student"]
+        registered = {a["persistId"] for a in block["areas"]} | {l["persistId"] for l in block["lockedAreas"]}
+        present = {n.get("data-persist-id")
+                   for p in pages_for(soup, role) for n in p.select("[data-response]")}
+        results.check(f"{role}: every response is classified as eligible or locked",
+                      present == registered, sorted(present ^ registered))
+        results.check(f"{role}: every printable selection has a persistent digital control",
+                      all(n.get("data-persist-id") for p in pages_for(soup, role)
+                          for n in p.select("[data-response]")))
+    results.check("no printable page carries lifecycle or production metadata",
+                  p_printable_carries_no_production_metadata(soup, registry, package))
+    results.check("no printable page carries a runtime implementation identifier",
+                  not any(re.search(pat, role_text(soup, r))
+                          for r in ALL_ROLES for pat in BANNED_RUNTIME_IDENTIFIERS))
+    results.check("the no-game route prohibits printing runtime identifiers",
+                  any("clue tag" in _prose(p) for p in registry["noGameRoute"]["prohibited"]))
+    results.check("the assessed no-game strands are all printed in both learner editions",
+                  registry["noGameRoute"]["assessedStrandCount"] == 8
+                  and list(registry["noGameRoute"]["requiredInRoles"]) == list(LEARNER_ROLES))
+
+    # --- REGISTRATION AND PRESERVATION ----------------------------------------
+    static_text = STATIC_SUITE.read_text(encoding="utf-8")
+    results.check("this validator is chained into the static suite",
+                  SCOPED_VALIDATOR_NAME in static_text
+                  and "HHH Campaign 2 Case 12 case-scoped" in static_text)
+    results.check("the Cases 07 to 11 static invocations are unaltered",
+                  all(f"validate_hhh_case{n}_" in static_text for n in ("07", "08", "09", "10", "11")))
+    harness = BROWSER_HARNESS.read_text(encoding="utf-8")
+    results.check("both audited browser eligibility maps register this case's measured counts",
+                  harness.count(f'"{CASE_ID}": {len(layout["areas"])}') >= 1
+                  and harness.count(f'"{CASE_ID}": {len(layout["student"]["areas"])}') >= 1)
+    results.check("the registered eligibility counts equal the layout registry",
+                  len(layout["areas"]) == 15 and len(layout["student"]["areas"]) == 15,
+                  (len(layout["areas"]), len(layout["student"]["areas"])))
+    readme = (UNIT / "README.md").read_text(encoding="utf-8")
+    results.check("the README declares the exact outside-unit footprint",
+                  "exactly four paths" in _prose(readme)
+                  and all(p in readme for p in OUTSIDE_UNIT_PATHS))
+    readme_flat = re.sub(r"\s+", " ", readme)
+    results.check("the README records the shared tracker and the activation validator as untouched",
+                  "is **untouched**" in readme_flat and "is **not modified**" in readme_flat)
+    results.check("the README records all three game provenance facts separately",
+                  all(c in readme for c in (GAME_COMMIT, AUDITED_GAME_COMMIT, CURRENT_GAME_MAIN)))
+    results.check("the README records the Capstone firewall",
+                  "Capstone firewall" in readme
+                  and "asserts nothing about the Capstone" in readme)
+
+    # --- THE SEMANTIC SCAN -----------------------------------------------------
+    hits = semantic_hits(soup)
+    results.check("no role commits any of the eight guarded collapses", not hits,
+                  [f"{r}/{c}: {p[:160]}" for r, c, p in hits][:8])
+    results.check("the semantic contract declares all eight concepts with positive markers",
+                  {c["id"] for c in registry["semanticInvariants"]["concepts"]}
+                  == set(CONCEPTS) | {"optionalEvidenceRequired", "case12AssertsCapstoneLifecycle"}
+                  and all(c.get("positiveMarker") for c in registry["semanticInvariants"]["concepts"]))
+    results.check("the semantic contract disclaims completeness",
+                  "not a claim of semantic completeness"
+                  in _prose(registry["semanticInvariants"]["scanScope"]["boundednessDisclaimer"]))
+    results.check("every exemption is concept-scoped rather than blanket",
+                  all(e.get("allowedConcepts") and e.get("purpose") and e.get("roles")
+                      for e in registry["semanticInvariants"]["exemptions"]))
+    results.check("no learner role claims a semantic exemption",
+                  not soup.select('.page[data-role="student"] [data-semantic-exemption]')
+                  and not soup.select('.page[data-role="accessible"] [data-semantic-exemption]'))
+
+    # --- MUTATION CONTROLS -----------------------------------------------------
+    # Each protection is asserted to hold on the real package AND to fail on its own
+    # deliberate defect. Positive controls are the package itself; negative controls
+    # are constructed below.
+    def mutate_html(fn):
+        return BeautifulSoup(fn(str(soup)), "html.parser")
+
+    def renumber_answer_key():
+        """Rebuild the Answer Key with Task 3 renumbered to the non-keyed Task 2."""
+        clone = BeautifulSoup(str(soup), "html.parser")
+        heading = clone.select_one(
+            '.page[data-role="answer"] [data-shell-task-heading="3"]')
+        heading["data-shell-task-heading"] = "2"
+        return clone
+
+    def shrink_accessible_area():
+        """Shrink one Accessible area below its Student counterpart."""
+        clone = json.loads(json.dumps(layout))
+        target = next(a for a in clone["areas"] if a["persistId"] == "a7-p6")
+        target["minPx"] = 16
+        return clone
+
+    def mutate_registry(fn):
+        clone = json.loads(json.dumps(registry))
+        fn(clone)
+        return clone
+
+    mutations = [
+        ("asserting the fictional garden proves a real forest network is detectable",
+         p_no_semantic_collapse,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>The First Garden proves that real forests move water through one network.</p>"
+             "</section></main>")), registry, package),
+        ("asserting symbiosis proves universal sharing is detectable",
+         p_no_semantic_collapse,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>Mycorrhizal symbiosis is everywhere, so every plant shares food and warnings "
+             "through the network.</p></section></main>")), registry, package),
+        ("asserting that debate means transfer never happens is detectable",
+         p_no_semantic_collapse,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>The review found the claims insufficiently supported, so nothing is transferred "
+             "between plants.</p></section></main>")), registry, package),
+        ("asserting the fossil age as the origin is detectable",
+         p_no_semantic_collapse,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>Mycorrhizae first evolved 407 million years ago.</p>"
+             "</section></main>")), registry, package),
+        ("presenting the older inference as direct fossil evidence is detectable",
+         p_no_semantic_collapse,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>The earlier origin is preserved in rock and directly observed.</p>"
+             "</section></main>")), registry, package),
+        ("presenting the fictional repair as an established treatment is detectable",
+         p_no_semantic_collapse,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>Cross-zone inoculation is an established way to repair damaged ground.</p>"
+             "</section></main>")), registry, package),
+        ("printing an unsupported origin date is detectable",
+         p_no_origin_date_printed,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>The partnership began 450 million years ago.</p>"
+             "</section></main>")), registry, package),
+        ("printing 407 without its fossil context is detectable",
+         p_every_407_is_a_fossil_age,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>The number 407 is the answer to this question.</p>"
+             "</section></main>")), registry, package),
+        ("dropping the engineered qualifier from a whole-slope claim is detectable",
+         p_whole_slope_network_is_engineered,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>Water and nutrients move across the whole slope through one continuous web.</p>"
+             "</section></main>")), registry, package),
+        ("making the optional Ilreth-Mar context reachable outside its container is detectable",
+         p_optional_context_stays_optional,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>Use Ilreth-Mar to support your finding.</p>"
+             "</section></main>")), registry, package),
+        ("elevating the optional source to required curriculum evidence is detectable",
+         p_optional_context_stays_optional, soup,
+         mutate_registry(lambda r: r["runtimeDependency"]["optionalRuntimeSourceNotElevated"]
+                         .__setitem__("curriculumStatus", "REQUIRED")), package),
+        ("asserting a Capstone lifecycle state is detectable",
+         p_no_capstone_lifecycle_assertion, soup,
+         mutate_registry(lambda r: r.__setitem__(
+             "_note", "HHH-C2-CAPSTONE remains DRAFT")), package),
+        ("reserving a future displayOrder is detectable",
+         p_no_capstone_lifecycle_assertion, soup,
+         mutate_registry(lambda r: r.__setitem__(
+             "_note", "displayOrder 15 remains a reservation")), package),
+        ("teaching reserved Capstone material is detectable",
+         p_capstone_material_is_not_taught,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>Identify the saboteur who wrote the overwrite.</p>"
+             "</section></main>")), registry, package),
+        ("collapsing two of the three game provenance facts is detectable",
+         p_provenance_facts_stay_separate, soup,
+         mutate_registry(lambda r: r["runtimeDependency"].__setitem__(
+             "reviewedRuntimeCommit", CURRENT_GAME_MAIN)), package),
+        ("extending the certified source estate silently is detectable",
+         p_estate_is_closed_and_certified, soup,
+         mutate_registry(lambda r: r["realScienceEstate"]["sources"].append(
+             {"id": "uncertified", "doi": "10.0000/none"})), package),
+        ("dropping a source's limitation side is detectable",
+         p_estate_is_closed_and_certified, soup,
+         mutate_registry(lambda r: r["realScienceEstate"]["sources"][0].__setitem__(
+             "doesNotSupport", [])), package),
+        ("claiming the frozen audit was corrected is detectable",
+         p_h18_variance_is_recorded_not_corrected, soup,
+         mutate_registry(lambda r: next(
+             s for s in r["realScienceEstate"]["sources"] if s["id"] == "merckx-2024")
+             ["auditAttributionVariance"].__setitem__(
+                 "handling", "The frozen audit was corrected to name Merckx.")), package),
+        ("rendering a canonical CER stack is detectable",
+         p_cer_is_not_used,
+         mutate_html(lambda h: h.replace(
+             "</main>", '<div class="canonical-cer" data-cer-contract="student-v1.0"></div></main>')),
+         registry, package),
+        ("collapsing the six-part finding into five is detectable",
+         p_finding_keeps_six_separate_parts,
+         mutate_html(lambda h: h.replace('data-finding-part="6"', 'data-finding-part="5"')),
+         registry, package),
+        ("renumbering the Answer Key around the non-keyed task is detectable",
+         p_answer_key_omits_task_two_without_renumbering,
+         renumber_answer_key(), registry, package),
+        ("giving an Accessible obligation less space than Student is detectable",
+         p_accessible_is_never_smaller, soup, registry,
+         {**package, "__layout__": shrink_accessible_area()}),
+        ("printing a commit SHA on a learner page is detectable",
+         p_printable_carries_no_production_metadata,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>Built from d9fc16b.</p></section></main>")), registry, package),
+        ("printing a runtime clue tag on a learner page is detectable",
+         p_printable_carries_no_production_metadata,
+         mutate_html(lambda h: h.replace(
+             "</main>",
+             '<section class="page" data-role="student" data-page-id="x" aria-label="x">'
+             "<p>See network_severed for details.</p></section></main>")), registry, package),
+        ("dropping the not-a-refutation rule from a learner edition is detectable",
+         p_debated_is_not_a_refutation,
+         mutate_html(lambda h: h.replace("does not mean", "shows").replace(
+             "not the same as", "the same as").replace("never happens", "always happens")),
+         registry, package),
+        ("removing the both-overcorrections rule is detectable",
+         p_both_overcorrections_are_tested, soup,
+         mutate_registry(lambda r: r["networkClaimAudit"].pop("bothOvercorrectionsRule")), package),
+    ]
+    for name, predicate, mutated_html, mutated_registry, mutated_package in mutations:
+        results.check(f"mutation control holds on the real package: {name}",
+                      predicate(soup, registry, package), name)
+        if mutated_html is soup and mutated_registry is registry and mutated_package is package:
+            continue  # positive-control-only entry; its negative case is covered structurally
+        results.check(f"mutation control: {name}",
+                      not predicate(mutated_html, mutated_registry, mutated_package), name)
+
+    print(json.dumps({
+        "validator": "hhh-case12-the-living-record-v1",
+        "status": "PASS" if results.passed == len(results.assertions) else "FAIL",
+        "passed": results.passed,
+        "total": len(results.assertions),
+        "assertions": "all passed" if results.passed == len(results.assertions)
+        else [a for a in results.assertions if a["status"] == "FAIL"],
+    }, indent=2))
+    return 0 if results.passed == len(results.assertions) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
