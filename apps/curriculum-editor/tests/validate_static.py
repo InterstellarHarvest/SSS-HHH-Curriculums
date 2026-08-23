@@ -1245,6 +1245,8 @@ def main() -> int:
     results.check("HHH Campaign 2 Case 09 case-scoped chronology, continuity-chain, source-status, competing-record, runtime-dependency and parity checks pass", hhh_case09.returncode == 0, (hhh_case09.stdout + hhh_case09.stderr).strip()[-2000:])
     hhh_case10 = subprocess.run([sys.executable, str(APP / "tests/validate_hhh_case10_the_quiet_billion.py")], cwd=ROOT, text=True, capture_output=True)
     results.check("HHH Campaign 2 Case 10 case-scoped quantitative-record, transmission-route, production-package, source-status, competing-interpretation and parity checks pass", hhh_case10.returncode == 0, (hhh_case10.stdout + hhh_case10.stderr).strip()[-2000:])
+    hhh_case11 = subprocess.run([sys.executable, str(APP / "tests/validate_hhh_case11_bloom_that_needed_poison.py")], cwd=ROOT, text=True, capture_output=True)
+    results.check("HHH Campaign 2 Case 11 case-scoped two-layer-truth, source-status, competing-record, analogy-boundary, science-qualification and parity checks pass", hhh_case11.returncode == 0, (hhh_case11.stdout + hhh_case11.stderr).strip()[-2000:])
     case05_campaign2 = subprocess.run([sys.executable, str(APP / "tests/validate_case05_campaign2.py")], cwd=ROOT, text=True, capture_output=True)
     results.check("SSS Campaign 2 Case 05 case-scoped source, clue, figure, dose-precision, and prohibited-claim checks pass", case05_campaign2.returncode == 0, (case05_campaign2.stdout + case05_campaign2.stderr).strip()[-2000:])
     case04_campaign2 = subprocess.run([sys.executable, str(APP / "tests/validate_case04_campaign2.py")], cwd=ROOT, text=True, capture_output=True)

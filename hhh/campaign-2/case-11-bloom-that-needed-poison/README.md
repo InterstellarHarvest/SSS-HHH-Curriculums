@@ -337,7 +337,7 @@ from the candidate measurement.
 | Validator | Result |
 | --- | --- |
 | `apps/curriculum-editor/tests/validate_hhh_case11_bloom_that_needed_poison.py` | **PASS 673/673**, including 29 mutation controls (58 assertions: each protection is asserted to hold on the real package and to fail on its own deliberate defect). The candidate measured 558/558; the increase is entirely release-state coverage |
-| `apps/curriculum-editor/tests/validate_static.py --skip-mutation-tests` | **PASS 815/815** — unchanged from the owner-approved printable baseline |
+| `apps/curriculum-editor/tests/validate_static.py --skip-mutation-tests` | **PASS 816/816**, measured after this case's scoped validator was chained into the static suite. The measurement before chaining was 815/815, identically at the owner-approved printable baseline and at the release-conversion candidate; the single added assertion is the Case 11 umbrella check |
 | `shared/validation/validate_hhh_activation.py` | **PASS**, 15 units, 13 editor-ready, 21 tracked game dependencies, 9 required blocking findings |
 | `shared/validation/validate_canonical_case_structure.py` | **PASS**, 26 cases, no failures, 121 commit references checked |
 | `shared/validation/validate_layout_overrides.py` | **PASS**, 26 cases |
@@ -351,10 +351,17 @@ from the candidate measurement.
 Regression against released units, re-run after release conversion: Case 07 **PASS 671/671**,
 Case 08 **PASS 919/919**, Case 09 **PASS 1066/1066**, Case 10 **PASS 1602/1602**, HHH Campaign 1
 Case 04 **PASS** (99 assertions, zero failures), Case 05 **PASS 383/383**, Case 06 **PASS 820/820**
-and the C1 Synthesis **PASS 206/206**. The Case 09 and Case 10 release records state 1067/1067 and
-1603/1603; this validation machine registers one assertion fewer than the Linux machine those
-baselines were authored on — a known platform difference already recorded by the Case 10 release,
-not a regression. The delta against the immediately preceding measurement on this machine is zero.
+and the C1 Synthesis **PASS 206/206**.
+
+The Case 09 and Case 10 release records state 1067/1067 and 1603/1603 because each was measured
+before an authorized correction removed exactly one obsolete **forward-coupled future-lifecycle
+assertion** from that case's own scoped validator. Case 09 lost its assertion at `456ee72`; Case 10
+lost the assertion named *"Case 11 and later units remain planned reservations"* at `a25df261` — the
+curriculum main this release is built from, and a correction made precisely because that assertion
+would have failed the static suite the moment Case 11 activated. **Both differences are intentional
+validator-code deltas.** They are **not** platform, environment or machine differences, and no such
+explanation is claimed anywhere in this release. The historical Case 09 and Case 10 release records
+remain truthful records of what passed at release time; both are frozen and are not edited here.
 
 **Printable parity.** `content.html`, `presentation.css` and `layout-overrides.json` are
 byte-identical to the owner-approved baseline `1f335a6`, compared against that commit's own blobs.
@@ -366,10 +373,11 @@ modes are byte-identical images. The only rendered difference anywhere is the ed
 non-printing authoring status chip, which is editor chrome, sits outside every `.page` element and
 is never printed.
 
-**SSS mutation suites were not run**, and their omission is recorded rather than assumed. This
-release changes no validation logic outside this case's own scoped validator, no shared curriculum
-architecture, no shared rendering code and no release-integrity behaviour, so they are out of scope
-under the repository's proportional validation policy.
+**SSS mutation suites were not run**, and their omission is recorded rather than assumed. Outside
+this case's own scoped validator the only shared-validation change is the single line registering
+that validator with `validate_static.py`; this release changes no shared curriculum architecture, no
+shared rendering code, no release-integrity behaviour and no SSS-facing validation logic, so the SSS
+mutation suites are out of scope under the repository's proportional validation policy.
 
 **Browser-harness note — an environment condition, not a Case 11 result.** This machine's
 `ms-playwright` cache does not contain the bundled Chromium revision the installed Playwright build
@@ -382,14 +390,12 @@ release regression. Repairing the local Playwright install is a separate PMO dec
 named here is the engineering measurement tool on the validation machine; it is not a description of
 the owner's review or print environment.
 
-**Scoped-validator chaining — recorded, not silently accepted.** Released Cases 07 to 10 each chain
-their scoped validator into `validate_static.py`. Case 11 does not: the candidate did not add that
-line and release conversion did not add it either, because no repository contract requires it and
-`validate_static.py` is outside this conversion's authorized file scope. Until that one-line
-chaining is added under PMO authorization, a Case 11 regression would not be caught by the static
-suite. The scoped validator was run directly for this release, and Case 11 *is* reached indirectly
-by `validate_static.py` through the canonical case-structure and release-integrity validators it
-invokes.
+**Scoped-validator chaining.** Case 11 is chained into `validate_static.py` under the same
+subprocess pattern, in the same location, as released Cases 07 to 10, with one `results.check`
+naming this case's own scoped protections. The Case 07 to 10 invocations are unaltered, no shared
+validation was refactored, the HHH release-history schema loop was not widened and no other shared
+validator was modified. Case 11 is additionally reached by `validate_static.py` through the
+canonical case-structure and release-integrity validators it already invokes.
 
 ### Two registration edits outside the unit
 
