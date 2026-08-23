@@ -141,6 +141,45 @@ REVIEW_LINE_COMMITS = (ORIGINAL_CANDIDATE_COMMIT, OWNER_PRINTABLE_BASELINE)
 INDEPENDENT_DISPOSITIONS = ("CASE11_IMPLEMENTATION_INDEPENDENT_REVIEW_BLOCKED",
                             "CASE11_IMPLEMENTATION_INDEPENDENT_REVIEW_PASS")
 GAME_README_DISPOSITION = "CASE11_GAME_README_CORRECTION_INDEPENDENT_REVIEW_PASS"
+# --- RELEASE-RECORD TRUTHFULNESS ------------------------------------------------
+# An independent release review found the record simultaneously stating that this
+# validator IS chained into the static suite and, in a migration note, that it is NOT;
+# and claiming an outside-unit footprint of two paths while describing the browser
+# harness as unmodified, when four paths are actually touched. The scoped validator
+# passed throughout. These constants and the checks that use them exist so that exact
+# class of self-contradiction cannot pass again.
+STATIC_VALIDATOR = ROOT / "apps/curriculum-editor/tests/validate_static.py"
+SCOPED_VALIDATOR_NAME = "validate_hhh_case11_bloom_that_needed_poison.py"
+CHAINING_COMMIT = "edfae2eaf0b64ece5606b06c0631beaddc028e00"
+STATIC_COUNT_AFTER_CHAINING = "816/816"
+# The complete, measured set of paths this release line touches OUTSIDE the unit
+# directory. Every one is Case 11-specific. The release record must name exactly these
+# - no fewer, so the footprint cannot be understated, and no more, so it cannot be
+# padded with a path this case never touched.
+OUTSIDE_UNIT_PATHS = (
+    "shared/implementation/case-registry.v2.json",
+    "apps/curriculum-editor/tests/validate_hhh_case11_bloom_that_needed_poison.py",
+    "apps/curriculum-editor/tests/browser-harness.html",
+    "apps/curriculum-editor/tests/validate_static.py",
+)
+# Stable leading markers, so these two notes are located by what they claim rather than
+# by an index that a later edit could silently shift.
+FOOTPRINT_NOTE_MARKER = "PRESERVATION IS PROVEN BY DIFF SCOPE"
+CHAINING_NOTE_MARKER = "THE CASE 11 SCOPED VALIDATOR IS CHAINED INTO validate_static.py"
+# Closed negative class: the exact false claims the independent review caught. Each is a
+# fixed phrase, not an open synonym family, and each is paired below with a positive
+# structural marker the record must also carry.
+UNCHAINED_CLAIM = re.compile(r"\bnot chained\b|\bis(?:\s+currently)?\s+unchained\b", re.I)
+TWO_PATH_CLAIM = re.compile(r"exactly two paths|only two paths|two paths outside", re.I)
+# Three shapes of the same false claim. The first is the prose-list form the review
+# actually caught ("... the browser harness, the style guide and the Bible are
+# unmodified"); the second is its mirror image; the third names the file, whose own dot
+# would otherwise break a period-bounded window.
+HARNESS_UNMODIFIED_CLAIM = re.compile(
+    r"browser[- ]harness[^.]{0,120}\b(?:unmodified|untouched|unchanged)\b"
+    r"|\b(?:unmodified|untouched|unchanged)[^.]{0,120}browser[- ]harness"
+    r"|browser-harness\.html[^.]{0,80}\b(?:unmodified|untouched|unchanged)\b", re.I)
+PATH_TOKEN = re.compile(r"[A-Za-z0-9_./-]+\.(?:json|py|html|css|js)\b")
 DISPLAY_ORDER = 13
 DISPLAY_LABEL = "11 - The Bloom That Needed Poison"
 TITLE = "The Bloom That Needed Poison"
@@ -701,6 +740,69 @@ def p_game_provenance_not_conflated(html_text: str, reg: dict, pkg: dict) -> boo
             and len({AUDITED_GAME_COMMIT, GAME_COMMIT, README_CLOSURE_GAME_COMMIT}) == 3)
 
 
+def _note_by_marker(record: dict, marker: str):
+    """The one migration note that opens with this marker, or None if not exactly one."""
+    hits = [n for n in record.get("migrationNotes", []) if n.startswith(marker)]
+    return hits[0] if len(hits) == 1 else None
+
+
+def _outside_unit_paths(text: str) -> set:
+    """Repository file paths named in a record surface that lie outside this unit."""
+    return {token for token in PATH_TOKEN.findall(text)
+            if "/" in token and not token.startswith(UNIT_PATH)}
+
+
+def p_chaining_recorded_truthfully(html_text: str, reg: dict, pkg: dict) -> bool:
+    """The static suite really invokes this validator, and every record surface says so."""
+    raw = _release_record_text(pkg)
+    if raw is None or not STATIC_VALIDATOR.is_file():
+        return False
+    static_source = STATIC_VALIDATOR.read_text(encoding="utf-8")
+    # The claim is only true if the chaining is actually there: the scoped validator has
+    # to be invoked AND its result has to be asserted, not merely run and discarded.
+    if SCOPED_VALIDATOR_NAME not in static_source:
+        return False
+    if not re.search(r"hhh_case11\s*=\s*subprocess\.run", static_source):
+        return False
+    if not re.search(r"results\.check\([^)]*hhh_case11\.returncode == 0", static_source):
+        return False
+    record = json.loads(raw)
+    chaining_entry = record["acceptedValidation"].get("caseScopedValidatorChaining", "")
+    chaining_note = _note_by_marker(record, CHAINING_NOTE_MARKER)
+    if not chaining_entry or chaining_note is None:
+        return False
+    # No surface may assert the unchained state as current. The historical sentence is
+    # written as "left Case 11 unchained", which this closed phrase set does not match.
+    if any(UNCHAINED_CLAIM.search(text) for text in (chaining_entry, chaining_note)):
+        return False
+    # Positive structural markers, so deleting the false claim is not enough on its own.
+    return ("chained" in _prose(chaining_entry)
+            and CHAINING_COMMIT in chaining_note
+            and STATIC_COUNT_AFTER_CHAINING in chaining_note
+            and "before edfae2e" in _prose(chaining_note))
+
+
+def p_preservation_footprint_truthful(html_text: str, reg: dict, pkg: dict) -> bool:
+    """Both footprint surfaces name the real four outside-unit paths, and only those."""
+    raw = _release_record_text(pkg)
+    if raw is None:
+        return False
+    record = json.loads(raw)
+    preservation = record["acceptedValidation"].get("preservation", "")
+    footprint_note = _note_by_marker(record, FOOTPRINT_NOTE_MARKER)
+    if not preservation or footprint_note is None:
+        return False
+    for surface in (preservation, footprint_note):
+        if TWO_PATH_CLAIM.search(surface) or HARNESS_UNMODIFIED_CLAIM.search(surface):
+            return False
+        if "four paths" not in _prose(surface):
+            return False
+        # Exactly the measured footprint: nothing omitted, nothing invented.
+        if _outside_unit_paths(surface) != set(OUTSIDE_UNIT_PATHS):
+            return False
+    return True
+
+
 def p_no_future_lifecycle_coupling(html_text: str, reg: dict, pkg: dict) -> bool:
     """Neither release record asserts a Case 12 or Capstone lifecycle state."""
     release_raw, approval_raw = _release_record_text(pkg), _approval_record_text(pkg)
@@ -1189,6 +1291,81 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
     for role in ALL_ROLES:
         leaked = [token for token in release_metadata_tokens if token.lower() in texts[role].lower()]
         results.check(f"{role}: no release metadata reaches a printable page", not leaked, leaked)
+
+    # --- RELEASE-RECORD TRUTHFULNESS -----------------------------------------
+    # A release record that contradicts the tree it describes is a defect even when every
+    # instructional protection passes. These check the two claims an independent release
+    # review caught this record getting wrong.
+    chaining_entry = release["acceptedValidation"].get("caseScopedValidatorChaining", "")
+    chaining_note = _note_by_marker(release, CHAINING_NOTE_MARKER)
+    footprint_note = _note_by_marker(release, FOOTPRINT_NOTE_MARKER)
+    preservation_entry = release["acceptedValidation"].get("preservation", "")
+    static_source = STATIC_VALIDATOR.read_text(encoding="utf-8") if STATIC_VALIDATOR.is_file() else ""
+    results.check("validate_static.py really invokes the Case 11 scoped validator",
+                  SCOPED_VALIDATOR_NAME in static_source
+                  and bool(re.search(r"hhh_case11\s*=\s*subprocess\.run", static_source)),
+                  SCOPED_VALIDATOR_NAME)
+    results.check("validate_static.py asserts the Case 11 scoped validator's result rather than discarding it",
+                  bool(re.search(r"results\.check\([^)]*hhh_case11\.returncode == 0", static_source)))
+    results.check("the Case 07 to 10 static invocations are still present and unaltered alongside it",
+                  all(f"validate_hhh_case{n}_" in static_source for n in ("07", "08", "09", "10")))
+    results.check("exactly one migration note carries the chaining marker",
+                  chaining_note is not None,
+                  [n[:60] for n in release["migrationNotes"] if n.startswith(CHAINING_NOTE_MARKER)])
+    results.check("exactly one migration note carries the preservation-footprint marker",
+                  footprint_note is not None,
+                  [n[:60] for n in release["migrationNotes"] if n.startswith(FOOTPRINT_NOTE_MARKER)])
+    results.check("no release-record surface claims the scoped validator is currently unchained",
+                  not [key for key, text in (("caseScopedValidatorChaining", chaining_entry),
+                                             ("chaining migration note", chaining_note or ""),
+                                             ("whole record", release_text))
+                       if UNCHAINED_CLAIM.search(text)],
+                  [key for key, text in (("caseScopedValidatorChaining", chaining_entry),
+                                         ("chaining migration note", chaining_note or ""),
+                                         ("whole record", release_text))
+                   if UNCHAINED_CLAIM.search(text)])
+    results.check("the chaining migration note records the chained state, its commit and its measured count",
+                  chaining_note is not None and CHAINING_COMMIT in chaining_note
+                  and STATIC_COUNT_AFTER_CHAINING in chaining_note,
+                  (chaining_note or "")[:120])
+    results.check("the chaining migration note labels the earlier unchained state as historical",
+                  chaining_note is not None and "before edfae2e" in _prose(chaining_note))
+    results.check("the chaining entry and the chaining migration note do not contradict each other",
+                  chaining_note is not None
+                  and "chained" in _prose(chaining_entry)
+                  and not UNCHAINED_CLAIM.search(chaining_entry)
+                  and not UNCHAINED_CLAIM.search(chaining_note))
+    results.check("the release record's chaining claim matches the tree",
+                  p_chaining_recorded_truthfully(html, registry, package))
+    # The footprint is four paths. Understating it is the defect; padding it with a path
+    # this case never touched would be the mirror-image defect, so both are checked.
+    for label, surface in (("preservation entry", preservation_entry),
+                           ("footprint migration note", footprint_note or "")):
+        results.check(f"the {label} claims no two-path outside-unit footprint",
+                      not TWO_PATH_CLAIM.search(surface),
+                      TWO_PATH_CLAIM.search(surface).group(0) if TWO_PATH_CLAIM.search(surface) else "")
+        results.check(f"the {label} does not describe browser-harness.html as unmodified",
+                      not HARNESS_UNMODIFIED_CLAIM.search(surface),
+                      HARNESS_UNMODIFIED_CLAIM.search(surface).group(0)
+                      if HARNESS_UNMODIFIED_CLAIM.search(surface) else "")
+        results.check(f"the {label} states the four-path outside-unit footprint",
+                      "four paths" in _prose(surface))
+        results.check(f"the {label} names exactly the four real outside-unit paths",
+                      _outside_unit_paths(surface) == set(OUTSIDE_UNIT_PATHS),
+                      json.dumps({"named": sorted(_outside_unit_paths(surface)),
+                                  "expected": sorted(OUTSIDE_UNIT_PATHS)}))
+    results.check("every outside-unit path the release record names really exists in the tree",
+                  all((ROOT / path).is_file() for path in OUTSIDE_UNIT_PATHS),
+                  [path for path in OUTSIDE_UNIT_PATHS if not (ROOT / path).is_file()])
+    results.check("the four outside-unit paths are each Case 11-specific or this case's own registration",
+                  set(OUTSIDE_UNIT_PATHS) == {
+                      "shared/implementation/case-registry.v2.json",
+                      f"apps/curriculum-editor/tests/{SCOPED_VALIDATOR_NAME}",
+                      "apps/curriculum-editor/tests/browser-harness.html",
+                      "apps/curriculum-editor/tests/validate_static.py"},
+                  sorted(OUTSIDE_UNIT_PATHS))
+    results.check("the release record's preservation footprint matches the tree",
+                  p_preservation_footprint_truthful(html, registry, package))
 
     # --- NO FUTURE LIFECYCLE COUPLING ----------------------------------------
     # Case 10's release line had to be corrected because it froze a forward assertion about
@@ -2134,6 +2311,19 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
         fn(clone)
         return clone
 
+    def _mutate_note(marker, fn):
+        """Return the release record's raw JSON with one migration note rewritten."""
+        clone = json.loads(RELEASE_RECORD.read_text(encoding="utf-8"))
+        clone["migrationNotes"] = [fn(n) if n.startswith(marker) else n
+                                   for n in clone["migrationNotes"]]
+        return json.dumps(clone, indent=2)
+
+    def _mutate_validation(key, fn):
+        """Return the release record's raw JSON with one acceptedValidation entry rewritten."""
+        clone = json.loads(RELEASE_RECORD.read_text(encoding="utf-8"))
+        clone["acceptedValidation"][key] = fn(clone["acceptedValidation"][key])
+        return json.dumps(clone, indent=2)
+
     def strip_status_line(text: str) -> str:
         doc = BeautifulSoup(text, "html.parser")
         card = doc.select_one('section.page[data-role="student"] '
@@ -2306,6 +2496,52 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
          mutate_registry(lambda r: r["runtimeDependency"].__setitem__(
              "currentGameCommit", README_CLOSURE_GAME_COMMIT)),
          package),
+        # --- RELEASE-RECORD TRUTHFULNESS MUTATION COVERAGE -------------------
+        ("a migration note reverting to the NOT CHAINED claim is detectable",
+         p_chaining_recorded_truthfully, html, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__releaseRecordText__",
+             _mutate_note(CHAINING_NOTE_MARKER,
+                          lambda note: note.replace("IS CHAINED INTO", "IS NOT CHAINED INTO", 1))))),
+        ("a chaining note that drops its commit and measured count is detectable",
+         p_chaining_recorded_truthfully, html, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__releaseRecordText__",
+             _mutate_note(CHAINING_NOTE_MARKER,
+                          lambda note: note.replace(CHAINING_COMMIT, "an earlier commit", 1)
+                          .replace(STATIC_COUNT_AFTER_CHAINING, "a higher total", 1))))),
+        ("a preservation entry understating the footprint as two paths is detectable",
+         p_preservation_footprint_truthful, html, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__releaseRecordText__",
+             _mutate_validation("preservation",
+                                lambda text: "Outside the unit this release touches exactly two "
+                                             "paths: shared/implementation/case-registry.v2.json "
+                                             "and apps/curriculum-editor/tests/"
+                                             + SCOPED_VALIDATOR_NAME + ".")))),
+        ("a claim that browser-harness.html is unmodified is detectable",
+         p_preservation_footprint_truthful, html, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__releaseRecordText__",
+             _mutate_validation(
+                 "preservation",
+                 lambda text: text + " The browser harness browser-harness.html is unmodified.")))),
+        ("dropping one real outside-unit path from the footprint is detectable",
+         p_preservation_footprint_truthful, html, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__releaseRecordText__",
+             _mutate_validation("preservation",
+                                lambda text: text.replace(
+                                    "apps/curriculum-editor/tests/browser-harness.html",
+                                    "the browser harness"))))),
+        ("padding the footprint with a path this case never touched is detectable",
+         p_preservation_footprint_truthful, html, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__releaseRecordText__",
+             _mutate_validation(
+                 "preservation",
+                 lambda text: text + " It also changes "
+                                     "shared/implementation/case-release-history.schema.v1.json.")))),
         ("coupling this release to a future Case 12 lifecycle is detectable",
          p_no_future_lifecycle_coupling, html, registry,
          mutate_package(lambda p: p.__setitem__(
