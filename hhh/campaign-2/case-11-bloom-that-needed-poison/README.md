@@ -336,7 +336,7 @@ from the candidate measurement.
 
 | Validator | Result |
 | --- | --- |
-| `apps/curriculum-editor/tests/validate_hhh_case11_bloom_that_needed_poison.py` | **PASS 673/673**, including 29 mutation controls (58 assertions: each protection is asserted to hold on the real package and to fail on its own deliberate defect). The candidate measured 558/558; the increase is entirely release-state coverage |
+| `apps/curriculum-editor/tests/validate_hhh_case11_bloom_that_needed_poison.py` | **PASS 706/706**, including 35 mutation controls (70 assertions: each protection is asserted to hold on the real package and to fail on its own deliberate defect). The candidate measured 558/558 and the release-conversion candidate 673/673; every increase is release-state or release-truthfulness coverage |
 | `apps/curriculum-editor/tests/validate_static.py --skip-mutation-tests` | **PASS 816/816**, measured after this case's scoped validator was chained into the static suite. The measurement before chaining was 815/815, identically at the owner-approved printable baseline and at the release-conversion candidate; the single added assertion is the Case 11 umbrella check |
 | `shared/validation/validate_hhh_activation.py` | **PASS**, 15 units, 13 editor-ready, 21 tracked game dependencies, 9 required blocking findings |
 | `shared/validation/validate_canonical_case_structure.py` | **PASS**, 26 cases, no failures, 121 commit references checked |
@@ -410,14 +410,23 @@ to it.
 
 ## Preservation
 
-This release adds files under `hhh/campaign-2/case-11-bloom-that-needed-poison/` and touches
-nothing else in the curriculum tree. Outside the package the only changes are the narrowly
-necessary registration and then release conversion of the existing Case 11 entry in the shared case
-registry, the registration of the case in the browser-harness eligibility maps, and the Case 11
-scoped validator.
+This release adds files under `hhh/campaign-2/case-11-bloom-that-needed-poison/`. Outside that
+unit directory the complete release line touches **exactly four paths**, and every one of them is
+Case 11-specific:
 
-It changes no released HHH case, no SSS source, no shared contract, no shared schema, no shared
-rendering code and nothing in the HHH game repository. Cases 07 to 10 are byte-preserved. Case 12
+1. `shared/implementation/case-registry.v2.json` — the narrowly necessary registration and then
+   release conversion of the existing Case 11 entry; no other registry entry moved.
+2. `apps/curriculum-editor/tests/validate_hhh_case11_bloom_that_needed_poison.py` — this case's own
+   scoped validator.
+3. `apps/curriculum-editor/tests/browser-harness.html` — registration of the case in the two
+   existing audited per-case eligibility maps only; no prior-case entry was changed.
+4. `apps/curriculum-editor/tests/validate_static.py` — the Case 11 scoped-validator chaining, added
+   by the bounded release-gate remediation following the Cases 07 to 10 pattern, with those
+   invocations unaltered.
+
+Nothing else outside the unit is touched. It changes no released HHH case, no SSS source, no shared
+contract, no shared schema, no shared rendering code, no shared validator other than the two named
+above, and nothing in the HHH game repository. Cases 07 to 10 are byte-preserved. Case 12
 and the Program Capstone remain planned registry reservations with no `editorPackage`, no history
 record and no approval; this release asserts nothing about their lifecycle. The shared
 game-remediation dependency tracker
