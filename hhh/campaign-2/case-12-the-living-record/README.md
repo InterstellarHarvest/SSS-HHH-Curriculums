@@ -8,7 +8,7 @@ A to E were written for the game. The real-world material in the packet is Sourc
 published peer-reviewed studies about the real world
 **Instructional type:** `CORE_CASE`
 **Version:** 0.1
-**Status:** `DRAFT` — unreleased candidate
+**Status:** `APPROVED_STABLE` — released v0.1, owner-approved 2026-08-24
 **Blueprint:** `hhh/blueprint/HHH_CURRICULUM_BLUEPRINT_v1.0.md`, Core Case 12
 **Audit baseline:** `hhh/audit/HHH_MASTER_GAME_AUDIT_v0.1.md`
 **Game commit:** `d9fc16baf272cb543c29cbd0c06ec85efad60be8`
@@ -20,24 +20,59 @@ visibly separate parts. Produced against curriculum main
 
 Roles and page counts: Student 12 · Teacher 7 · Answer Key 5 · Accessible 12.
 
-## Candidate state
+## Release state
 
 | Gate | State |
 | --- | --- |
-| Package status | `DRAFT` |
-| Owner review | `OWNER_REVIEW_NOT_STARTED` |
-| Print status | `NOT_RUN` |
-| Release record | none — no `history/` directory exists |
-| Approval record | none |
+| Package status | `APPROVED_STABLE` |
+| Owner review | `OWNER_REVIEW_PASS` |
+| Print status | `PASS` |
+| Approval date | 2026-08-24 |
+| Owner | Nate / Owner |
+| Release record | [`history/release-v0.1.json`](history/release-v0.1.json) |
+| Approval record | [`history/CASE12_OWNER_APPROVAL_v0.1.md`](history/CASE12_OWNER_APPROVAL_v0.1.md) |
 
-This candidate is **unreleased**. No release record, no owner-approval record and no certified-source
-commit exists or is claimed. Nothing in this package asserts that owner review has occurred, that a
-print gate has been run, or that any byte set has been approved. The registry entry gains an
-`editorPackage` pointer and nothing else: it remains `DRAFT` / `OWNER_REVIEW_NOT_STARTED` /
-`NOT_RUN`, with no `historyRecord` and no approval date.
+The owner gave **one statement**, and that one statement covered both gates:
+
+> All approved including printing.
+
+Recorded exactly as given, in the approval record, the release record and here. Its approved
+interpretation is only that the owner's on-screen/content/visual review passed and that the owner's
+print review passed. It is deliberately **not** split into two invented per-gate quotations, and no
+per-gate approval token is attributed to the owner of this case. **No print method is asserted** — the
+owner supplied no browser, printer, printer model, print scale, paper type, paper size, colour or
+grayscale physical-print mode, print setting or PDF workflow, and none is inferred anywhere in this
+release.
+
+### The owner-approved printable baseline is not the certified-source commit
+
+**Owner-approved printable baseline:** `5d3d8fe87f220d2d5c63e257e57bff5048d1c5b0`
+
+That is the exact commit the owner reviewed and approved, including printing. Release conversion moves
+**no printable byte**: `content.html`, `presentation.css` and `layout-overrides.json` are
+byte-identical to it. Only `task-registry.js` is restamped, in exactly two of its 1,125 leaves —
+`status` `DRAFT` → `APPROVED_STABLE` and `ownerReviewStatus` `OWNER_REVIEW_NOT_STARTED` →
+`OWNER_REVIEW_PASS` — and neither leaf renders on any printable page.
+
+Because the released `task-registry.js` bytes are **created by release conversion**, the complete
+released four-source byte set cannot exist at the printable baseline. The commit whose tree first
+carries all four released hashes is the release-conversion commit, and that is what the release
+record's `canonicalSourceApprovalCommit`, `originalReleaseApprovalCommit` and
+`formerArtifactRecoveryCommit` name. The two commit identities are separate facts throughout this
+release and are never equated.
+
+| Source | Owner-approved at `5d3d8fe` | Released |
+| --- | --- | --- |
+| `content.html` | `41a438ec…` | unchanged |
+| `presentation.css` | `6630647e…` | unchanged |
+| `layout-overrides.json` | `4bec64bb…` | unchanged |
+| `task-registry.js` | `761cf89b…` | `59681b74…` — lifecycle stamp only |
 
 Production is **HTML-only**. The canonical sources are the four files under `source/` plus this
-README. No generated role HTML, complete-editor HTML, PDF or screenshot is committed for this case.
+README and the two records under `history/`. No generated role HTML, complete-editor HTML, PDF or
+screenshot is committed for this case. **No canonical PDF exists, is required or is approved**, and no
+owner-approved bundle exists or is claimed; the engineering print harness that renders PDFs on the
+validation machine is a parity measurement, not a release artifact.
 
 ## Game-baseline note
 
@@ -285,7 +320,7 @@ The measured fill after recomposition, against the corrected **936 px** content 
 For scale, the released HHH Campaign 2 cases measured on the same machine and the same corrected
 geometry ship tightest reserves of 11.7 px (Case 09), 0.0 px (Case 10) and 0.2 px (Case 11). Case 12's
 tightest page carries roughly four and a half lines of body text of clearance, so no page in this
-candidate is packed near the boundary that earlier pagination work correctly refused.
+release is packed near the boundary that earlier pagination work correctly refused.
 
 ### Why Teacher and Answer Key did not move
 
@@ -496,27 +531,68 @@ Capstone. The case points onward narratively and investigates nothing that lies 
 reservation. The scoped validator owns Case 12 and the preservation of earlier released cases only; it
 contains no forward-looking assertion, and it says so where a future author will read it.
 
+## Review and remediation provenance
+
+Seven linear commits, zero merges. Case 12 carried a longer pre-approval line than any earlier
+Campaign 2 case, through **four** separate defect classes and **five** independent gates. It is
+recorded in full here, and in the approval record, so the release cannot be misread as a clean
+one-pass story — **the original candidate did not pass its independent review, and neither did the
+first remediation.**
+
+| # | Stage | Commit | Outcome |
+| --- | --- | --- | --- |
+| 1 | Original implementation candidate | `2457a8f` | Authored against curriculum main `1db5509` and runtime baseline `d9fc16b`. |
+| 2 | Independent implementation review | — | **`CASE12_INDEPENDENT_REVIEW_REMEDIATION_REQUIRED`** — did **not** pass; returned under PMO rulings A to D as findings R0 to R8. |
+| 3 | Bounded remediation | `aecf17b` | Closed R0 to R8. Correction only; the case architecture was unchanged. |
+| 4 | Independent remediation verification | — | **Not a clean pass** — one remaining major defect: Teacher p7's strand-navigation table gave stale learner page references in both columns. |
+| 5 | Teacher page-reference micro-remediation | `cdfb74b` | Corrected all eight references and added a guard that derives each strand's page from the authored learner structure, per edition independently. |
+| 6 | Independent Teacher-reference verification | — | **PASS** against `cdfb74b`. |
+| 7 | Owner visual defect report | — | **`CASE12-OWNER-VISUAL-01`** — the printable page sat against the left edge of the editor preview workspace while every released HHH case centres it. |
+| 8 | Centring correction | `8d0ac09` | Removed the case's `.workspace { display: block; }` override so it inherits the shared centred column. Printable geometry untouched. |
+| 9 | Shared page-chrome correction | `a2bb933` | Owner-authorised follow-up. Same root cause: the case's `presentation.css` was written fresh rather than adopting the shared HHH chrome block. Cool `#f3f5f7` workspace instead of the shared parchment `#dedad3`, and `padding` declared on `.page-frame` over the shell's own absolute margin inset, so **every printable margin was applied twice** and the band measured **624 × 840 px** instead of **720 × 936 px**. |
+| 10 | Correct-geometry recomposition | `fb562e6` | Recomposed the hand-authored page containers against the band that is actually there. Student 14 → 12, Accessible 15 → 12 as content-neutral repagination; Teacher 7 and Answer Key 5 re-derived independently and returned the pages already authored. |
+| 11 | Independent recomposition verification | — | **PASS** against `fb562e6`. |
+| 12 | Final owner-readiness micro-remediation | `5d3d8fe` | Student Task 6 reason cells sized from their own prompt, 84.9 × 48.0 → 137.8 × 61.4 px, Accessible raised in step to 141.1 × 65.3 px; README recomposition paragraph corrected where it had overclaimed on Teacher's behalf. |
+| 13 | Final independent verification | — | **PASS** against `5d3d8fe`. |
+| 14 | Owner review, on screen and in print | — | **PASS** — `All approved including printing.` |
+
+**Only one independent disposition token and one defect identifier were ever recorded** for this
+case: `CASE12_INDEPENDENT_REVIEW_REMEDIATION_REQUIRED` and `CASE12-OWNER-VISUAL-01`. The remaining
+independent gates were recorded as dispositions rather than token strings, and **no token phrase is
+invented for any of them.** No post-owner independent review was commissioned and none is claimed.
+
+**Three of the four defect classes were invisible to every validator in the repository at the time.**
+The stale cross-role page references, the left-aligned preview workspace and the doubled printable
+margins each passed every structural, static and browser check that existed when they shipped. Each
+now has its own guard in `apps/curriculum-editor/tests/validate_hhh_case12_the_living_record.py`, and
+this release records the gaps rather than quietly closing them.
+
 ## Preservation
 
-This candidate adds files under `hhh/campaign-2/case-12-the-living-record/`. Outside that unit
-directory it touches **exactly four paths**, and every one of them is Case 12-specific:
+Across its complete release line this case adds files under
+`hhh/campaign-2/case-12-the-living-record/`. Outside that unit directory it touches **exactly four
+paths**, and every one of them is Case 12-specific. **Release conversion itself adds no new
+outside-unit path**:
 
-1. `shared/implementation/case-registry.v2.json` — one line adding the `editorPackage` pointer to the
-   pre-existing Case 12 planned entry. No other registry entry moved, and Case 12's own lifecycle
-   fields are unchanged.
+1. `shared/implementation/case-registry.v2.json` — the `HHH-C2-CASE12` entry only. The original
+   candidate added its `editorPackage` pointer; release conversion converted the same entry to the
+   released lifecycle. Its identity, `displayOrder` 14, `displayLabel`, title, instructional type,
+   version, editor shell and central workflow are all preserved, and no other registry entry moved.
 2. `apps/curriculum-editor/tests/validate_hhh_case12_the_living_record.py` — this case's own scoped
    validator, newly added.
 3. `apps/curriculum-editor/tests/browser-harness.html` — registration of the case in the two existing
    audited per-case eligibility maps, one Accessible and one Student. No prior-case entry was changed.
-4. `apps/curriculum-editor/tests/validate_static.py` — the Case 12 scoped-validator chaining, following
-   the Cases 07 to 11 pattern exactly, with those invocations unaltered.
+4. `apps/curriculum-editor/tests/validate_static.py` — the Case 12 scoped-validator chaining, added by
+   the **original candidate** following the Cases 07 to 11 pattern exactly, with those invocations
+   unaltered. Because the chaining was already there, **this release needed no chaining commit and
+   makes no change to `validate_static.py` at all.**
 
-Nothing else outside the unit is touched. This candidate changes no released HHH case, no SSS source,
+Nothing else outside the unit is touched. This release changes no released HHH case, no SSS source,
 no HHH Campaign 1 unit or Synthesis, no shared contract, no shared schema, no shared rendering code, no
 shared validator other than those named above, no Blueprint, no Phase 1 audit, no static inventory, no
 game-remediation tracker, and nothing in the HHH game repository. Cases 07 to 11 are byte-preserved.
 The Program Capstone remains a planned registry reservation with no `editorPackage`, no history record
-and no approval; **this candidate asserts nothing about its lifecycle.**
+and no approval; **this release asserts nothing about its lifecycle.**
 
 `shared/validation/validate_hhh_activation.py` is **not modified**: Case 12's `EXPECTED_UNITS` row and
 its two `EXPECTED_DEPENDENCIES` entries already existed at the authorized parent, and adding the

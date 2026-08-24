@@ -8,12 +8,14 @@
   "subtitle": "Campaign 2 · Case 12 · First Garden, Earth, 2387 — a fictional case",
   "location": "First Garden, Earth",
   "version": "0.1",
-  "status": "DRAFT",
+  "status": "APPROVED_STABLE",
   "approval": {
+    "date": "2026-08-24",
     "owner": "Nate / Owner",
-    "status": "OWNER_REVIEW_NOT_STARTED",
-    "printStatus": "NOT_RUN"
+    "status": "APPROVED",
+    "printStatus": "PASS"
   },
+  "releaseHistory": "hhh/campaign-2/case-12-the-living-record/history/release-v0.1.json",
   "institutionalIdentity": {
     "id": "TAA",
     "name": "Temporal Agricultural Archive",
@@ -206,7 +208,7 @@
   "sourceHashes": {
     "content": "41a438ecdc3d0eb911e1a455562436d037a8e5dfcba9c3c63df3392d1c996e4e",
     "presentation": "6630647e7f9c8a611f3c496b9ed17cc626502db8d59db933a6171489587543c4",
-    "taskRegistry": "761cf89b083095b8a58bee5d7a8e925745255ef91ac8183ff3595e1d348ec459",
+    "taskRegistry": "59681b7462075cdaec62d83f1dc653a95599d824bce4a0e0c9046f9bd88a1a55",
     "layoutOverrides": "4bec64bbc2627072356849fa01320381b7f48d46df783490f5f8b52bda175ff7"
   }
 }
