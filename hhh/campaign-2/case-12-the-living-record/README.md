@@ -18,7 +18,7 @@ scientific-claim audit**. Its culminating product is a **Qualified Evidence-Stat
 visibly separate parts. Produced against curriculum main
 `1db5509724687964023a0f2038e164424f591fe9` and the approved Blueprint.
 
-Roles and page counts: Student 14 · Teacher 7 · Answer Key 5 · Accessible 15.
+Roles and page counts: Student 12 · Teacher 7 · Answer Key 5 · Accessible 12.
 
 ## Candidate state
 
@@ -251,74 +251,105 @@ assessed.
 
 ### Role page counts
 
-Student 14 · Teacher 7 · Answer Key 5 · Accessible 15. Teacher holds its seven contract functions on
+Student 12 · Teacher 7 · Answer Key 5 · Accessible 12. Teacher holds its seven contract functions on
 seven pages, and the Answer Key holds five.
 
-**These counts are a measured result, not a target and not "what the locked design produces".** Every
-page in every role was rendered in the editor at print geometry and its content height read directly
-from the browser. The usable content band is **840 px**; a page fits when its rendered content height
-is at or below that. The measured fill after this remediation is:
+**These counts are a measured result, not a target.** Every page in every role was rendered in the
+editor at print geometry and its content height read directly from the browser.
 
-| Role | Pages | Fullest page | Tightest margin |
-| --- | --- | --- | --- |
-| Student | 14 | `student-record-10` 807 px | 33 px |
-| Teacher | 7 | `teacher-guide-05` 835 px | 5 px |
-| Answer Key | 5 | `answer-key-03` 822 px | 18 px |
-| Accessible | 15 | `accessible-record-14` 810 px | 30 px |
+**The geometry these counts were composed against was corrected first.** The case had been declaring
+padding on `.page-frame` using the same margin variables the shared editor shell already applies as an
+absolute inset, so every printable margin was applied twice: the content band measured **624 × 840 px**
+inside a 1 in effective inset instead of the canonical **720 × 936 px** inside 0.5 in. The duplication
+was removed at `a2bb933`, but the page containers had been hand-composed against the wrong band and
+were left carrying 141–588 px of unused height each. This pass recomposed them against the corrected
+720 × 936 band. Nothing was rewritten, shortened, resized or reordered to achieve it: the ordered block
+sequence of every role is byte-identical, and only the page containers those blocks sit in changed.
 
-### What changed, and why the Accessible count moved from 14 to 15
+The measured fill after recomposition, against the corrected **936 px** content band:
 
-The Accessible edition previously held 14 pages only because **Task 2 shared a page with Figure 2,
-after the real-science brief** — the reasoning-sequence defect this remediation had to correct. Moving
-Task 2 back to its canonical position, after the fictional dossier and before the first real-science
-source card, costs one page, because no adjacent pair of blocks in the corrected order can be merged
-with a safe margin. Every merge that would recover the page was built and measured:
+| Role | Pages | Was | Fullest page | Tightest reserve | Largest reserve |
+| --- | --- | --- | --- | --- | --- |
+| Student | 12 | 14 | `student-record-07` 869 px | **67 px** | 476 px (`student-record-01`) |
+| Teacher | 7 | 7 | `teacher-guide-05` 802 px | **134 px** | 358 px (`teacher-guide-06`) |
+| Answer Key | 5 | 5 | `answer-key-03` 775 px | **161 px** | 446 px (`answer-key-02`) |
+| Accessible | 12 | 15 | `accessible-record-08` 812 px | **125 px** | 480 px (`accessible-record-12`) |
 
-| Candidate merge | Measured content height | Margin | Outcome |
-| --- | --- | --- | --- |
-| Task 4 page + Figure 3 (the independently proposed repack) | **840 px** | **0 px** | **Reverted.** It technically fits and has no safety margin at all. |
-| Real-science part-2 heading + Sources G and H + Figure 2 | 835 px | 5 px | Not taken |
-| Task 1 + case-file heading + Sources A and B | 831 px | 9 px | Not taken |
-| Sources D, E, optional card + Task 2 | 878 px | overflow | Impossible |
+For scale, the released HHH Campaign 2 cases measured on the same machine and the same corrected
+geometry ship tightest reserves of 11.7 px (Case 09), 0.0 px (Case 10) and 0.2 px (Case 11). Case 12's
+tightest page carries roughly four and a half lines of body text of clearance, so no page in this
+candidate is packed near the boundary that earlier pagination work correctly refused.
 
-A margin under one line of body text is not a safe margin in this repository: content-derived widths
-render measurably narrower on the authoring Mac than on the Linux machines the harness baselines were
-authored on, so a paragraph that fits in *n* lines here can take *n* + 1 lines elsewhere and overflow
-the page. **The Figure 3 repack was therefore implemented, measured at exactly 840/840 and reverted**,
-and the Accessible edition holds 15 pages. Nothing was compressed to avoid the extra page: no type
-size was reduced, no response field was shrunk, no assessed content was removed and no scaffolding was
-deleted.
+### Why Teacher and Answer Key did not move
 
-### Response-space remediation
+Both were re-derived independently, not carried over. Under the corrected band a search over every
+legal page boundary returns the seven Teacher pages and the five Answer Key pages **already authored**,
+at exactly the boundaries already authored, as the minimum for each role. Teacher cannot reach six: no
+two adjacent contract functions fit on one page together. The Answer Key cannot reach four: every
+four-page arrangement leaves a page with 51 px or less. Seven and five are therefore measured results
+here in the same sense the learner counts are, and the seven-function Teacher architecture is intact.
 
-Student work pages carried large unused regions while several genuinely multi-line writing areas were
-smaller than the response they ask for. Those areas were enlarged; compact fields — classifications,
-verdict selections, status labels and one-line entries — were deliberately left compact.
+### How the learner editions were recomposed
 
-| Area | Prompt | Before | After | Accessible counterpart |
-| --- | --- | --- | --- | --- |
-| `t3-what-dated`, `t3-why` | what the 407 Ma figure dates; why the origin reading is wrong | 60 px | **72 px** | 79 px |
-| `t5-in-kind` | why the fictional field is different *in kind* | 75 px | **96 px** | 101 px |
-| `t6-r1`–`t6-r4` | a reason **and** the source letter it rests on | 38 px | **48 px** | 52 px (raised from 42 px so Accessible stays the roomier edition) |
-| `t8-reason` | why that status field, from the definition | 50 px | **69 px** | 79 px |
+Blocks were never split, reordered or edited. A task is never divided across a page, a figure never
+leaves the source card it is drawn from, and no section heading is left at the foot of a page without
+the material it introduces — except where the authored design already did so deliberately, at *the
+real-science brief · part 1*, whose heading and directions close the Task 2 page exactly as before.
 
-No Accessible area is smaller than its Student counterpart at any of these obligations, and every
-`minPx` floor in `layout-overrides.json` was re-derived from the measured rendered height rather than
-estimated.
+| Role | Old → new |
+| --- | --- |
+| Student | 14 → 12. Sources D and E, the optional card and Task 2 now share a page; Source F and Figure 1 share a page; the part-2 heading, Sources G and H share a page; Figure 2 opens the Task 3 page. |
+| Accessible | 15 → 12. Source B and Figure 4 join the part-2 heading and Sources C and D; Source E, the optional card and Task 2 share a page; the real-science heading, Source F and Figure 1 share a page; the part-2 heading, Sources G and H and Figure 2 share a page; Figure 3 joins the Task 4 page. |
 
-### Remaining reserve, and why it is legitimate
+The Accessible edition is no longer the longer of the two learner editions by three pages. Under the
+wrong band it needed 15 because Accessible blocks are individually taller and almost nothing paired;
+at 936 px the same blocks pair, and the edition holds the same supports, the same response areas and
+the same task order on 12 pages. Every declared support, the independent culmination, the Task 2 before
+real-science evidence rule and the optional-card placement are unchanged.
 
-Student pages 5, 12 and 14 and Accessible pages 4, 5, 6, 11 and 15 still carry 300–470 px of unused
-height. That reserve is structural, not slack that could be reclaimed: **a task is never split across
-a page**, and this case's tasks, source cards and figures are individually large — an eight-source
-contribution-and-limitation matrix, a ten-claim status convergence, a six-part culminating finding,
-four figures and nine source cards per learner edition. Adjacent pairs come to just over one page
-together and therefore take two. Filling those pages would mean either splitting a task or moving a
-figure away from the source card it is drawn from, and both are refused.
+### Response areas were deliberately not enlarged
 
-**The learner counts remain materially above the design brief's targets of approximately 8 and 10.**
-Reaching those targets would require removing assessed content or shrinking response areas. Both are
-refused here; which locked obligation to reduce is a PMO decision rather than an implementation one.
+The corrected band frees roughly 1,200 px across the Student edition and 1,400 px across the Accessible
+edition. Under `BALANCED_PAGE_FILL_AND_VERTICAL_RHYTHM v1.0.2` that surplus is spent, in order, on task
+separation, then on genuinely undersized multi-line work areas, then on internal padding, and what
+remains is preserved as intentional reserve.
+
+Only the first of those applied. **Every response area in this case is already sized from the response
+its prompt asks for, not from the space left on the page** — that is the stated rule at the head of the
+response section in `presentation.css`, and the previous remediation re-derived every `minPx` floor
+from a measured rendered height against that rule. Correcting the page geometry changed how much paper
+is left over; it did not change what any prompt asks a learner to write. Enlarging these fields now
+because more paper exists would be the fill tactic the amendment prohibits, so no response area,
+`minPx` floor or `maxPx` ceiling was changed by this pass.
+
+The separation clause did apply, and found a real defect. The Answer Key pairs Tasks 1 and 3 on page 1
+and Tasks 5 and 6 on page 3, and in both places the second task heading sat **2.1 px** below the
+previous task's closing note — two numbered tasks running straight into one another. The case already
+declared the separation value for this, `.task-block`, but never used the class, so the rule was dead.
+Each second task is now wrapped in `div.task-block`, exactly as Case 11 wraps the identical Answer Key
+pair. The separation has to sit on a wrapper rather than on the heading: the shared protected printable
+components own `.task-heading` spacing with `!important`, and the shell replaces the authored heading
+placeholder with its own generated element, so no case rule can reach the heading. Measured effect,
++9.4 px on each of the two pages: `answer-key-01` 739.8 → 749.2 px, `answer-key-03` 765.7 → 775.1 px.
+
+### Remaining reserve, and why it is structural
+
+`student-record-01` and `accessible-record-01` carry 476 px and 454 px. These are the orientation
+pages: student identification, the mission title block, the guiding question and the seven-band
+source-status notice, with no response area on them. Released HHH Accessible first pages carry 397 px
+(Case 11), 444 px (Case 10) and 511 px (Case 09) of the same reserve.
+
+The remaining large reserves — Student pages 10 and 12, Accessible pages 9 and 12 — are each a single
+numbered task on its own page. **A task is never split across a page**, and this case's tasks are
+individually large: an eight-source contribution-and-limitation matrix, a ten-claim status convergence,
+a six-part culminating finding. No two consecutive tasks fit on one 936 px page together, so each takes
+one. Filling those pages would mean splitting a task or enlarging a response beyond what its prompt
+asks. Both are refused.
+
+**The learner counts now sit close to the design brief's targets of approximately 8 and 10, reached
+without removing assessed content, shrinking a response area, reducing a type size or deleting a
+scaffold.** Closing the remaining gap would require reducing a locked obligation, which is a PMO
+decision rather than an implementation one.
 
 ## Figures
 

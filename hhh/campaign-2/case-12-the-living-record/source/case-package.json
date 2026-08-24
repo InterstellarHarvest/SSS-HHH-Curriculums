@@ -157,7 +157,7 @@
   "rolePageStructure": {
     "student": {
       "documentRole": "Student Mission",
-      "pageCount": 14
+      "pageCount": 12
     },
     "teacher": {
       "documentRole": "Teacher Guide",
@@ -169,7 +169,7 @@
     },
     "accessible": {
       "documentRole": "Accessible Mission",
-      "pageCount": 15
+      "pageCount": 12
     }
   },
   "outputs": {
@@ -204,9 +204,9 @@
     "pdfNotice": "Browser PDF export does not guarantee PDF accessibility. Any PDF distributed requires separate accessibility verification."
   },
   "sourceHashes": {
-    "content": "4518d126510620e17df0a2975781dc312624024158f5461a5ecb752c73568330",
-    "presentation": "78f2825fb579501b354ae19ff4449fc1145df02dbc54ade0330b0afa18a30a64",
-    "taskRegistry": "52e89d410e6bf07c5648279094ecd04e5f9900e9674b128106567d6b899e14e3",
-    "layoutOverrides": "c5bd253262c299ea565063a7819e737a284c9a7b853be0e20c90aa99255d6b0e"
+    "content": "41a438ecdc3d0eb911e1a455562436d037a8e5dfcba9c3c63df3392d1c996e4e",
+    "presentation": "b5c1030926f4344d7bdb5c5827b69de0aa7ba557d555a9c6a90601b4e3eb3c88",
+    "taskRegistry": "761cf89b083095b8a58bee5d7a8e925745255ef91ac8183ff3595e1d348ec459",
+    "layoutOverrides": "4bec64bbc2627072356849fa01320381b7f48d46df783490f5f8b52bda175ff7"
   }
 }

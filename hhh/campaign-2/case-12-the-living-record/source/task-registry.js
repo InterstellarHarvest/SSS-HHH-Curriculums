@@ -14,10 +14,10 @@ window.HHH_CASE12_TASK_REGISTRY = {
   "staticContentInventory": "hhh/audit/data/HHH_STATIC_CONTENT_INVENTORY_v0.1.json",
   "blueprint": "hhh/blueprint/HHH_CURRICULUM_BLUEPRINT_v1.0.md",
   "roles": {
-    "student": 14,
+    "student": 12,
     "teacher": 7,
     "answer": 5,
-    "accessible": 15
+    "accessible": 12
   },
   "learningGoal": "Evaluate a biological claim by separating what science has documented, what direct fossil evidence shows, what is inferred rather than observed, what is supported only in particular biological systems, what remains debated because the generalization is not established, and what belongs only to the fictional First Garden.",
   "guidingQuestion": "How should a careful record distinguish what science directly shows, what evidence supports only in some systems, what scientists still debate, what is inferred, and what belongs only to the First Garden?",
@@ -697,10 +697,10 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "responseType": "three short constructed responses",
       "answerScope": "Any honest and specific requirement, any honest check, and any honest provisional reading. There is no correct answer and none is keyed.",
       "pagePlacement": {
-        "student": "student-record-05",
+        "student": "student-record-04",
         "teacher": "teacher-guide-03",
         "answer": null,
-        "accessible": "accessible-record-05"
+        "accessible": "accessible-record-04"
       },
       "editions": [
         "student",
@@ -725,10 +725,10 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "responseType": "six statement classifications and two short constructed responses",
       "answerScope": "Correct direct-evidence and inference classifications, a correct account of what the 407-million-year figure dates, and a reason the two cannot be merged.",
       "pagePlacement": {
-        "student": "student-record-09",
+        "student": "student-record-07",
         "teacher": "teacher-guide-03",
         "answer": "answer-key-01",
-        "accessible": "accessible-record-09"
+        "accessible": "accessible-record-07"
       },
       "editions": [
         "student",
@@ -753,10 +753,10 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "responseType": "sixteen short phrase cells",
       "answerScope": "One genuine contribution and one genuine limitation per source, specific rather than generic. 'Facts' and 'not everything' are not answers.",
       "pagePlacement": {
-        "student": "student-record-10",
+        "student": "student-record-08",
         "teacher": "teacher-guide-03",
         "answer": "answer-key-02",
-        "accessible": "accessible-record-10"
+        "accessible": "accessible-record-08"
       },
       "editions": [
         "student",
@@ -781,10 +781,10 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "responseType": "ten claim placements and one short constructed response",
       "answerScope": "Correct status field for each claim, and a closing statement that identifies the fictional field as a different truth domain rather than a lower confidence level.",
       "pagePlacement": {
-        "student": "student-record-11",
+        "student": "student-record-09",
         "teacher": "teacher-guide-03",
         "answer": "answer-key-03",
-        "accessible": "accessible-record-12"
+        "accessible": "accessible-record-09"
       },
       "editions": [
         "student",
@@ -811,10 +811,10 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "responseType": "four verdicts with reasons and one corrected restatement",
       "answerScope": "A correct verdict and a source-grounded reason for each formulation, and a restatement that neither overgeneralizes nor denies that transfer occurs in any system.",
       "pagePlacement": {
-        "student": "student-record-12",
+        "student": "student-record-10",
         "teacher": "teacher-guide-03",
         "answer": "answer-key-03",
-        "accessible": "accessible-record-13"
+        "accessible": "accessible-record-10"
       },
       "editions": [
         "student",
@@ -840,10 +840,10 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "responseType": "five status statements with sources and one synthesis",
       "answerScope": "One correct claim per status band with a source named for each, and a synthesis that keeps the five statuses distinct and states what would change each one.",
       "pagePlacement": {
-        "student": "student-record-13",
+        "student": "student-record-11",
         "teacher": "teacher-guide-03",
         "answer": "answer-key-04",
-        "accessible": "accessible-record-14"
+        "accessible": "accessible-record-11"
       },
       "editions": [
         "student",
@@ -868,10 +868,10 @@ window.HHH_CASE12_TASK_REGISTRY = {
       "responseType": "one status assignment and two short constructed responses",
       "answerScope": "A defensible status with a reason drawn from the definition, and specific evidence that would change it. Naming a status without saying what evidence it rests on does not satisfy the task.",
       "pagePlacement": {
-        "student": "student-record-14",
+        "student": "student-record-12",
         "teacher": "teacher-guide-03",
         "answer": "answer-key-05",
-        "accessible": "accessible-record-15"
+        "accessible": "accessible-record-12"
       },
       "editions": [
         "student",

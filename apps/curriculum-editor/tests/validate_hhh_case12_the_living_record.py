@@ -126,7 +126,7 @@ SCOPED_VALIDATOR_NAME = "validate_hhh_case12_the_living_record.py"
 OWNER = "Nate / Owner"
 LEARNER_ROLES = ("student", "accessible")
 ALL_ROLES = ("student", "teacher", "answer", "accessible")
-ROLE_PAGES = {"student": 14, "teacher": 7, "answer": 5, "accessible": 15}
+ROLE_PAGES = {"student": 12, "teacher": 7, "answer": 5, "accessible": 12}
 ROLE_LABELS = {"student": "Student", "teacher": "Teacher", "answer": "Answer Key",
                "accessible": "Accessible"}
 
@@ -749,9 +749,32 @@ def p_deep_time_method_distinction_is_taught(soup: BeautifulSoup, registry: dict
 # can actually displace the page horizontally; the positive marker is the shared rule that
 # must still be there to inherit from. Both are required, so the assertion cannot pass by
 # the shared rule quietly disappearing.
-WORKSPACE_RULE = re.compile(r"(^|[},])\s*([^{}]*?\.workspace[^{}]*?)\{([^{}]*)\}", re.S)
-PAGE_RULE = re.compile(r"(^|[},])\s*([^{}]*?\.page(?![\w-])[^{}]*?)\{([^{}]*)\}", re.S)
-PAGE_FRAME_RULE = re.compile(r"(^|[},])\s*([^{}]*?\.page-frame[^{}]*?)\{([^{}]*)\}", re.S)
+# The rule boundary is matched as ZERO WIDTH. Consuming the previous rule's closing brace
+# would make two adjacent rules that both match the same target regex mutually exclusive:
+# the first match eats the `}` the second one needs to anchor on, and the second rule is
+# never seen. A case that declared `.page-frame` twice in a row could therefore hide a
+# margin-doubling declaration in the second copy, which is precisely the defect these
+# patterns exist to refuse.
+CSS_COMMENT = re.compile(r"/\*.*?\*/", re.S)
+
+
+def css_rules(text: str) -> str:
+    """CSS with comments removed, ready for rule scanning.
+
+    Comments are stripped FIRST because the selector these patterns capture is everything
+    between the previous rule and the next brace, which includes any comment written above
+    the rule. A commented rule would then never compare equal to its own selector, and a
+    comment that merely contained an ``@`` would make the at-rule filter skip the real rule
+    underneath it -- silently disabling the guard on exactly the declaration it protects.
+    """
+    return CSS_COMMENT.sub("", text)
+
+
+RULE_BOUNDARY = r"(?:^|(?<=[},]))\s*"
+RULE_BODY = re.compile(RULE_BOUNDARY + r"([^{}]*?)\{([^{}]*)\}", re.S)
+WORKSPACE_RULE = re.compile(RULE_BOUNDARY + r"([^{}]*?\.workspace[^{}]*?)\{([^{}]*)\}", re.S)
+PAGE_RULE = re.compile(RULE_BOUNDARY + r"([^{}]*?\.page(?![\w-])[^{}]*?)\{([^{}]*)\}", re.S)
+PAGE_FRAME_RULE = re.compile(RULE_BOUNDARY + r"([^{}]*?\.page-frame[^{}]*?)\{([^{}]*)\}", re.S)
 # The shared shell positions .page-frame absolutely at the margin insets. A case that adds
 # padding there applies every margin a second time: Case 12 shipped that too, and the
 # printable block measured 624x840 instead of the canonical 720x936.
@@ -773,20 +796,20 @@ def _declared_properties(body: str) -> set:
 
 def p_case_does_not_override_shared_page_centring(soup: BeautifulSoup, registry: dict,
                                                   package: dict) -> bool:
-    case_css = (SOURCE / "presentation.css").read_text(encoding="utf-8")
+    case_css = css_rules((SOURCE / "presentation.css").read_text(encoding="utf-8"))
     # Negative class — the case declares no `.workspace` rule that displaces the page,
     # and pins no horizontal offset onto `.page` itself.
     for pattern, banned in ((WORKSPACE_RULE, DISPLACING_PROPERTIES),
                            (PAGE_RULE, DISPLACING_PROPERTIES),
                            (PAGE_FRAME_RULE, FRAME_DOUBLING_PROPERTIES)):
-        for _, selector, body in pattern.findall(case_css):
+        for selector, body in pattern.findall(case_css):
             if "@" in selector:
                 continue
             if _declared_properties(body) & set(banned):
                 return False
     # Positive structural marker — the shared centred-column layout still exists to inherit.
-    shared_css = SHARED_COMPONENT_STYLES.read_text(encoding="utf-8")
-    shared_rules = [body for _, selector, body in WORKSPACE_RULE.findall(shared_css)
+    shared_css = css_rules(SHARED_COMPONENT_STYLES.read_text(encoding="utf-8"))
+    shared_rules = [body for selector, body in WORKSPACE_RULE.findall(shared_css)
                     if "@" not in selector and selector.strip() == ".workspace"]
     if not shared_rules:
         return False
@@ -796,13 +819,69 @@ def p_case_does_not_override_shared_page_centring(soup: BeautifulSoup, registry:
         return False
     # The shared shell must still absolutely position the page frame, or there would be
     # nothing supplying the margin insets the case no longer declares.
-    shell_css = (ROOT / "shared/implementation/editor-shell/v1.0/editor-shell.css").read_text(encoding="utf-8")
-    frame_insets = [body for _, selector, body in PAGE_FRAME_RULE.findall(shell_css)
+    shell_css = css_rules(
+        (ROOT / "shared/implementation/editor-shell/v1.0/editor-shell.css").read_text(encoding="utf-8"))
+    frame_insets = [body for selector, body in PAGE_FRAME_RULE.findall(shell_css)
                     if "@" not in selector]
-    shared_frame = [body for _, selector, body in PAGE_FRAME_RULE.findall(shared_css)
+    shared_frame = [body for selector, body in PAGE_FRAME_RULE.findall(shared_css)
                     if "@" not in selector]
-    return (any("position:absolute" in b.replace(" ", "") for b in shared_frame)
-            and any("--margin-left" in b for b in frame_insets))
+    if not (any("position:absolute" in b.replace(" ", "") for b in shared_frame)
+            and any("--margin-left" in b for b in frame_insets)):
+        return False
+    # Screen centring is only half of the inherited behaviour. The shared shell also
+    # switches the workspace out of the centred flex column and into block flow for print,
+    # and a case that inherits the screen rule while the print rule quietly disappeared
+    # would still render wrongly on paper. Both halves are required.
+    print_blocks = re.findall(r"@media\s+print\s*\{((?:[^{}]|\{[^{}]*\})*)\}", shell_css, re.S)
+    return any(any(selector.strip() == ".workspace" and "display:block" in body.replace(" ", "")
+                   for selector, body in WORKSPACE_RULE.findall(block))
+               for block in print_blocks)
+
+
+def p_printable_band_is_margined_once(soup: BeautifulSoup, registry: dict,
+                                      package: dict) -> bool:
+    """The printable page frame is the canonical 720 x 960 px, derived from the tokens.
+
+    Not a recorded measurement and not a page-count constant: the frame is COMPUTED from the
+    page-size and margin tokens the case declares, so it moves if either token moves and it
+    cannot agree with a stale note. The failure it exists to catch is the one Case 12
+    shipped -- every margin applied a second time, which gave a 624 x 864 frame and a
+    624 x 840 content band instead of 720 x 960 and 720 x 936 -- so the case is also
+    required to add no inset of its own on top of the shared one. The content band is the
+    frame less the shared publication footer, which this sheet does not size, so the frame
+    is the largest part of that geometry the case itself is answerable for.
+    """
+    case_css = css_rules((SOURCE / "presentation.css").read_text(encoding="utf-8"))
+    tokens = {}
+    for selector, body in RULE_BODY.findall(case_css):
+        if selector.strip() != ":root":
+            continue
+        for declaration in body.split(";"):
+            if ":" not in declaration:
+                continue
+            name, value = declaration.split(":", 1)
+            tokens[name.strip()] = value.strip()
+    try:
+        page_w, page_h = (_inches(tokens["--page-w"]), _inches(tokens["--page-h"]))
+        insets = [_inches(tokens[f"--margin-{side}"])
+                  for side in ("top", "right", "bottom", "left")]
+    except (KeyError, ValueError):
+        return False
+    if page_w != 8.5 or page_h != 11 or set(insets) != {0.5}:
+        return False
+    # The shared shell applies each margin exactly once, as an absolute inset. The case
+    # adding any inset or padding of its own on the same box would apply them twice; the
+    # frame guard above already refuses that, and this is the arithmetic it protects.
+    frame_w = round((page_w - insets[1] - insets[3]) * 96)
+    frame_h = round((page_h - insets[0] - insets[2]) * 96)
+    return (frame_w, frame_h) == (720, 960)
+
+
+def _inches(value: str) -> float:
+    value = value.strip()
+    if not value.endswith("in"):
+        raise ValueError(value)
+    return float(value[:-2])
 
 
 def p_no_capstone_lifecycle_assertion(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
@@ -932,7 +1011,16 @@ def learner_page_of_strand(soup: BeautifulSoup, role: str, source_id: str) -> in
 
 
 def teacher_strand_references(soup: BeautifulSoup) -> dict[str, tuple[int, int]]:
-    """``{strand letter: (student page, accessible page)}`` exactly as the Teacher prints it."""
+    """``{strand letter: (student page, accessible page)}`` exactly as the Teacher prints it.
+
+    The parser FAILS CLOSED. A navigation table is only readable when every one of its
+    body rows is a recognised strand row carrying both learner references, and no strand
+    letter appears twice. Skipping an unparsable row would let a ninth, unrecognised
+    navigation row ride along unchecked, and overwriting a repeated letter would let a
+    duplicated strand row hide a wrong reference behind a correct one regardless of which
+    order the two appeared in. Either shape returns ``{}``, which the navigation assertion
+    rejects because it no longer covers A to H.
+    """
     table = soup.select_one(DIGEST_TABLE)
     if table is None:
         return {}
@@ -941,11 +1029,13 @@ def teacher_strand_references(soup: BeautifulSoup) -> dict[str, tuple[int, int]]
         header = row.find("th", attrs={"scope": "row"})
         cells = row.find_all("td")
         if header is None or not cells:
-            continue
+            return {}
         letter = STRAND_ROW_LETTER.match(normalise(header.get_text(" ", strip=True)))
         printed = PRINTED_ON.search(normalise(cells[-1].get_text(" ", strip=True)))
         if letter is None or printed is None:
-            continue
+            return {}
+        if letter.group(1) in references:
+            return {}
         references[letter.group(1)] = (int(printed.group(1)), int(printed.group(2)))
     return references
 
@@ -1063,8 +1153,25 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
         results.check(f"{role} page count agrees across package and task registry",
                       package["rolePageStructure"][role]["pageCount"] == count
                       and registry["roles"][role] == count)
-    results.check("the case leaves page centring to the shared editor-shell layout",
+    results.check("the case leaves page centring and print flow to the shared editor-shell layout",
                   p_case_does_not_override_shared_page_centring(soup, registry, package))
+    results.check("the printable page frame is 720 x 960 px, every margin applied once",
+                  p_printable_band_is_margined_once(soup, registry, package))
+    # The two guards above are the only defence against the structural defects this case
+    # shipped, and both read CSS through the rule scanner. These check the SCANNER itself
+    # against the two shapes that used to slip past it, so the guards cannot be quietly
+    # disarmed by how a future rule happens to be written rather than by what it declares.
+    adjacent = css_rules(".page-frame { position: absolute; }"
+                         ".page-frame { padding: var(--margin-left); }")
+    results.check("a second .page-frame rule declared straight after the first is scanned",
+                  len(PAGE_FRAME_RULE.findall(adjacent)) == 2,
+                  PAGE_FRAME_RULE.findall(adjacent))
+    commented = css_rules("/* deliberately not an @media rule */\n"
+                          ".workspace { display: block; }")
+    found = [(selector.strip(), body.strip())
+             for selector, body in WORKSPACE_RULE.findall(commented)]
+    results.check("a rule introduced by a comment containing an at-sign is still scanned",
+                  found == [(".workspace", "display: block;")], found)
     readme_counts = " \u00b7 ".join(f"{ROLE_LABELS[r]} {ROLE_PAGES[r]}" for r in ALL_ROLES)
     results.check("the README declares the role page counts exactly once and correctly",
                   (UNIT / "README.md").read_text(encoding="utf-8").count(
@@ -1602,17 +1709,48 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
         cell.string = f"Student {pages[0]} \u00b7 Accessible {pages[1]}"
         return clone
 
-    def move_strand_card(source_id: str, role: str, target_page_id: str):
+    def move_strand_card(source_id: str, role: str):
         """Relocate an authored strand card to another page of the same learner edition.
 
         This is the real failure the navigation guard exists for: the learner edition
         repaginates and the Teacher table is left pointing at where the strand used to be.
+        The destination is DERIVED as the page after the one the strand really sits on, so
+        the control cannot decay into a no-op when the edition is repaginated again.
         """
         clone = BeautifulSoup(str(soup), "html.parser")
         card = clone.select_one(f'[data-source-id="{source_id}"]')
-        target = clone.select_one(
-            f'.page[data-role="{role}"][data-page-id="{target_page_id}"] .content')
-        target.append(card.extract())
+        pages = pages_for(clone, role)
+        home = next(i for i, page in enumerate(pages)
+                    if page.select_one(f'[data-source-id="{source_id}"]'))
+        destination = pages[home + 1] if home + 1 < len(pages) else pages[home - 1]
+        destination.select_one(".content").append(card.extract())
+        return clone
+
+    def duplicate_strand_row(letter: str):
+        """Print one strand row twice, the copy last and carrying a wrong reference.
+
+        A duplicated row keeps the printed letter set at exactly A to H, so a parser that
+        overwrites a repeated key would read the table as complete and correct.
+        """
+        clone = BeautifulSoup(str(soup), "html.parser")
+        body = clone.select_one(f"{DIGEST_TABLE} tbody")
+        row = next(r for r in body.select("tr")
+                   if STRAND_ROW_LETTER.match(normalise(
+                       r.find("th", attrs={"scope": "row"}).get_text(" ", strip=True))
+                   ).group(1) == letter)
+        copy_row = BeautifulSoup(str(row), "html.parser").select_one("tr")
+        copy_row.find_all("td")[-1].string = "Student 1 \u00b7 Accessible 1"
+        body.append(copy_row)
+        return clone
+
+    def extra_navigation_row():
+        """Add a ninth navigation row for a strand this case does not carry."""
+        clone = BeautifulSoup(str(soup), "html.parser")
+        body = clone.select_one(f"{DIGEST_TABLE} tbody")
+        template = BeautifulSoup(str(body.select_one("tr")), "html.parser").select_one("tr")
+        template.find("th", attrs={"scope": "row"}).string = "I \u00b7 Invented strand"
+        template.find_all("td")[-1].string = "Student 1 \u00b7 Accessible 1"
+        body.append(template)
         return clone
 
     def mutate_registry(fn):
@@ -1846,8 +1984,15 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
         ("moving an authored strand to another learner page without updating the "
          "Teacher digest is detectable",
          p_teacher_strand_navigation_is_accurate,
-         move_strand_card("deep-time-record", "student", "student-record-07"),
+         move_strand_card("deep-time-record", "student"),
          registry, package),
+        ("printing a strand row twice, out of order, with a wrong reference on the copy "
+         "is detectable",
+         p_teacher_strand_navigation_is_accurate,
+         duplicate_strand_row("F"), registry, package),
+        ("adding an unrecognised ninth navigation row is detectable",
+         p_teacher_strand_navigation_is_accurate,
+         extra_navigation_row(), registry, package),
         ("removing the both-overcorrections rule is detectable",
          p_both_overcorrections_are_tested, soup,
          mutate_registry(lambda r: r["networkClaimAudit"].pop("bothOvercorrectionsRule")), package),

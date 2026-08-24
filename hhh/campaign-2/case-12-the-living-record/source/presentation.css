@@ -88,7 +88,11 @@ html, body { min-height: 100%; margin: 0; background: #dedad3; color: var(--ink)
 .response-label { display: block; margin: .04in 0 .02in; }
 .response-label .part { font-weight: 700; color: var(--institution); }
 .memo-frame { display: block; font-size: 8.2pt; font-style: italic; color: var(--muted); margin: .015in 0 .02in; }
-.task-block { margin-top: .12in; }
+/* Separation between two numbered tasks that share a page. It sits on a wrapper, not on
+   the heading, because the shared protected printable components own `.task-heading`
+   spacing with `!important` and no case rule can reach it. The Answer Key pairs Tasks 1
+   and 3, and Tasks 5 and 6; each second task is wrapped, as Case 11 wraps the same pair. */
+.task-block { margin-top: .12in; break-inside: avoid; page-break-inside: avoid; }
 
 /* ── Task 1 glossary and applied statements ──────────────────────────────── */
 .glossary { display: grid; grid-template-columns: 1fr 1fr; gap: .022in .09in; margin: .04in 0 .05in; padding: .05in .07in;
