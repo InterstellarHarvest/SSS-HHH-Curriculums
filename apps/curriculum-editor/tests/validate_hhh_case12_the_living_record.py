@@ -235,10 +235,36 @@ OWNER_STATEMENT = "All approved including printing."
 # listed here only so the validator can prove they appear nowhere in the release records.
 FABRICATED_OWNER_TOKENS = ("CASE12_OWNER_SCREEN_REVIEW_PASS", "CASE12_OWNER_PRINT_PASS",
                            "CASE12_OWNER_REVIEW_APPROVED", "CASE12_PRINT_REVIEW_APPROVED")
-# The ONLY recorded independent disposition token and the ONLY recorded defect identifier
-# for this case. Every other gate in the line was recorded as a disposition rather than as
-# a token string, and no token phrase may be invented for one of them.
+# THE EXACT DISPOSITION STRINGS FOUR INDEPENDENT REVIEWS RETURNED. They are historical
+# facts, recorded verbatim, and none of them is a reconstructed, inferred or newly composed
+# label. An earlier draft of this release claimed that only the first of them had ever been
+# recorded and that the other three carried no token string; THAT CLAIM WAS FALSE, and the
+# assertions below exist so the record cannot regress to it.
 INDEPENDENT_DISPOSITION = "CASE12_INDEPENDENT_REVIEW_REMEDIATION_REQUIRED"
+TEACHER_REFERENCE_DISPOSITION = "CASE12_TEACHER_REFERENCE_INDEPENDENT_VERIFICATION_PASS"
+RECOMPOSITION_DISPOSITION = "CASE12_CORRECT_GEOMETRY_RECOMPOSITION_INDEPENDENT_REVIEW_PASS"
+FINAL_READINESS_DISPOSITION = "CASE12_FINAL_OWNER_READINESS_INDEPENDENT_VERIFICATION_PASS"
+# The three whose absence the corrected record is protected against, each paired with the
+# commit its review was returned against.
+RECORDED_PASS_DISPOSITIONS = {
+    TEACHER_REFERENCE_DISPOSITION: TEACHER_REFERENCE_COMMIT,
+    RECOMPOSITION_DISPOSITION: RECOMPOSITION_COMMIT,
+    FINAL_READINESS_DISPOSITION: OWNER_PRINTABLE_BASELINE,
+}
+# Every disposition string this case really carries. A token outside this set is an
+# invention; a token inside it that goes missing is an erasure. Both are defects.
+RECORDED_DISPOSITIONS = {INDEPENDENT_DISPOSITION, *RECORDED_PASS_DISPOSITIONS}
+# Closed negative class: the exact shapes of the false claim the PMO caught. Only the
+# no-token claim is prohibited - the substantive descriptions of what each review verified
+# are untouched, and stage 4's genuinely tokenless disposition is deliberately NOT covered
+# by this class, because for that stage the statement is true.
+NO_TOKEN_CLAIM = re.compile(
+    r"no token phrase (?:is|was) recorded"
+    r"|no recorded token"
+    r"|no exact (?:independent )?disposition string"
+    r"|no token (?:string|phrase)s? (?:exists?|was recorded|were recorded)"
+    r"|recorded as dispositions rather than (?:as )?token strings"
+    r"|only one (?:independent )?disposition token", re.I)
 OWNER_VISUAL_DEFECT = "CASE12-OWNER-VISUAL-01"
 # Disposition-shaped tokens only. The owner-approval record's own FILENAME starts
 # CASE12_OWNER_APPROVAL_, and every record surface legitimately names it, so a bare
@@ -1464,6 +1490,8 @@ def p_review_line_recorded_truthfully(soup: BeautifulSoup, reg: dict, pkg: dict)
         return False
     if INDEPENDENT_DISPOSITION not in approval or INDEPENDENT_DISPOSITION not in release:
         return False
+    if not all(token in approval and token in release for token in RECORDED_PASS_DISPOSITIONS):
+        return False
     prose = _record_prose(approval)
     # The original candidate did not pass, and the first remediation did not fully pass.
     return ("did not pass" in prose
@@ -1472,12 +1500,32 @@ def p_review_line_recorded_truthfully(soup: BeautifulSoup, reg: dict, pkg: dict)
 
 
 def p_no_invented_disposition(soup: BeautifulSoup, reg: dict, pkg: dict) -> bool:
-    """No independent disposition token is invented beyond the one that was recorded."""
+    """No independent disposition token is invented beyond the four that were recorded."""
     scanned = (_approval_record_text(pkg), _release_record_text(pkg), _readme_text(pkg))
     if any(text is None for text in scanned):
         return False
     combined = "".join(scanned)
-    return set(DISPOSITION_TOKEN.findall(combined)) <= {INDEPENDENT_DISPOSITION}
+    return set(DISPOSITION_TOKEN.findall(combined)) <= RECORDED_DISPOSITIONS
+
+
+def p_recorded_dispositions_preserved(soup: BeautifulSoup, reg: dict, pkg: dict) -> bool:
+    """The three PASS disposition strings survive, and no surface denies that they exist.
+
+    A release record that erases a real disposition is as false as one that invents a fake
+    one, and this case's records were caught making exactly the first error: they claimed
+    the Teacher-reference, recomposition and final owner-readiness verifications carried no
+    token string. Both directions are checked - each exact string must be present in the
+    approval record and the release record, and the closed no-token claim class must appear
+    on no surface.
+    """
+    approval, release, readme = (_approval_record_text(pkg), _release_record_text(pkg),
+                                 _readme_text(pkg))
+    if approval is None or release is None:
+        return False
+    for token in RECORDED_PASS_DISPOSITIONS:
+        if token not in approval or token not in release:
+            return False
+    return not any(NO_TOKEN_CLAIM.search(text) for text in (approval, release, readme))
 
 
 def p_no_future_lifecycle_coupling(soup: BeautifulSoup, reg: dict, pkg: dict) -> bool:
@@ -1869,9 +1917,40 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
     for commit in REVIEW_LINE_COMMITS:
         results.check(f"the owner approval record records the review-line commit {commit[:7]}",
                       commit in approval_text, commit)
-    results.check("the one recorded independent disposition survives in both records exactly",
+    results.check("the original candidate's disposition survives in both records exactly",
                   INDEPENDENT_DISPOSITION in approval_text and INDEPENDENT_DISPOSITION in release_text,
                   INDEPENDENT_DISPOSITION)
+    # THREE INDEPENDENT REVIEWS RETURNED AN EXACT PASS DISPOSITION AND AN EARLIER DRAFT OF
+    # THIS RELEASE DENIED THAT THEY HAD. Each string is asserted present, on both records and
+    # beside the commit its review was returned against, so the record cannot regress to the
+    # claim that no token existed.
+    for token, commit in sorted(RECORDED_PASS_DISPOSITIONS.items()):
+        results.check(f"the recorded disposition {token} survives in the owner approval record",
+                      token in approval_text, token)
+        results.check(f"the recorded disposition {token} survives in the release record",
+                      token in release_text, token)
+        results.check(f"{token} is recorded against the commit its review was returned on",
+                      commit[:7] in approval_text and commit in approval_text, commit)
+    results.check("the README carries all four recorded disposition strings",
+                  all(token in readme_text for token in RECORDED_DISPOSITIONS),
+                  sorted(token for token in RECORDED_DISPOSITIONS if token not in readme_text))
+    results.check("no surface claims a recorded disposition token does not exist",
+                  not [label for label, text in (("owner approval record", approval_text),
+                                                 ("release record", release_text),
+                                                 ("README", readme_text))
+                       if NO_TOKEN_CLAIM.search(text)],
+                  [NO_TOKEN_CLAIM.search(text).group(0)
+                   for text in (approval_text, release_text, readme_text)
+                   if NO_TOKEN_CLAIM.search(text)])
+    results.check("the four recorded dispositions are preserved and none is denied",
+                  p_recorded_dispositions_preserved(soup, registry, package))
+    # Stage 4 genuinely has no exact token, and no token is invented for it. The records say
+    # so in those terms, which is a statement about ONE stage rather than a denial that the
+    # other four strings exist.
+    results.check("the one genuinely tokenless gate is named rather than given an invented token",
+                  "no exact token in the available record" in _record_prose(approval_text)
+                  and "no exact token in the available record" in _record_prose(release_text)
+                  and REMEDIATION_COMMIT[:7] in approval_text)
     results.check("the original candidate is recorded as not having passed its independent review",
                   ORIGINAL_CANDIDATE_COMMIT in approval_text
                   and "did not pass" in _record_prose(approval_text)
@@ -1919,7 +1998,7 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
                                "acceptedPrintStatus", "APPROVED_STABLE", "OWNER_REVIEW_PASS",
                                OWNER_PRINTABLE_BASELINE, ORIGINAL_CANDIDATE_COMMIT, certified,
                                CURRENT_GAME_MAIN, OWNER_STATEMENT, INDEPENDENT_DISPOSITION,
-                               OWNER_VISUAL_DEFECT)
+                               OWNER_VISUAL_DEFECT, *sorted(RECORDED_PASS_DISPOSITIONS))
     for role in ALL_ROLES:
         role_body = role_text(soup, role).lower()
         leaked = [token for token in release_metadata_tokens if token.lower() in role_body]
@@ -2946,6 +3025,31 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
              "__approvalRecordText__",
              OWNER_APPROVAL_RECORD.read_text(encoding="utf-8").replace(
                  PAGE_CHROME_COMMIT, "an earlier chrome correction")))),
+        ("erasing a recorded PASS disposition token from the approval record is detectable",
+         p_recorded_dispositions_preserved, soup, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__approvalRecordText__",
+             OWNER_APPROVAL_RECORD.read_text(encoding="utf-8").replace(
+                 TEACHER_REFERENCE_DISPOSITION, "no token recorded")))),
+        ("erasing a recorded PASS disposition token from the release record is detectable",
+         p_recorded_dispositions_preserved, soup, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__releaseRecordText__",
+             RELEASE_RECORD.read_text(encoding="utf-8").replace(
+                 RECOMPOSITION_DISPOSITION, "no token recorded")))),
+        ("a record regressing to the false no-token-recorded claim is detectable",
+         p_recorded_dispositions_preserved, soup, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__releaseRecordText__",
+             _mutate_validation(
+                 "dispositionTokens",
+                 lambda text: text + " No token phrase is recorded for those three reviews.")))),
+        ("dropping the final owner-readiness disposition is detectable",
+         p_review_line_recorded_truthfully, soup, registry,
+         mutate_package(lambda p: p.__setitem__(
+             "__approvalRecordText__",
+             OWNER_APPROVAL_RECORD.read_text(encoding="utf-8").replace(
+                 FINAL_READINESS_DISPOSITION, "a PASS")))),
         ("inventing an independent disposition token that never existed is detectable",
          p_no_invented_disposition, soup, registry,
          mutate_package(lambda p: p.__setitem__(

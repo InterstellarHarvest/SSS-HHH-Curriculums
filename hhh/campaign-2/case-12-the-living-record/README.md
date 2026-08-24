@@ -553,20 +553,25 @@ first remediation.**
 | 3 | Bounded remediation | `aecf17b` | Closed R0 to R8. Correction only; the case architecture was unchanged. |
 | 4 | Independent remediation verification | — | **Not a clean pass** — one remaining major defect: Teacher p7's strand-navigation table gave stale learner page references in both columns. |
 | 5 | Teacher page-reference micro-remediation | `cdfb74b` | Corrected all eight references and added a guard that derives each strand's page from the authored learner structure, per edition independently. |
-| 6 | Independent Teacher-reference verification | — | **PASS** against `cdfb74b`. |
+| 6 | Independent Teacher-reference verification | — | **PASS** — **`CASE12_TEACHER_REFERENCE_INDEPENDENT_VERIFICATION_PASS`** against `cdfb74b`. |
 | 7 | Owner visual defect report | — | **`CASE12-OWNER-VISUAL-01`** — the printable page sat against the left edge of the editor preview workspace while every released HHH case centres it. |
 | 8 | Centring correction | `8d0ac09` | Removed the case's `.workspace { display: block; }` override so it inherits the shared centred column. Printable geometry untouched. |
 | 9 | Shared page-chrome correction | `a2bb933` | Owner-authorised follow-up. Same root cause: the case's `presentation.css` was written fresh rather than adopting the shared HHH chrome block. Cool `#f3f5f7` workspace instead of the shared parchment `#dedad3`, and `padding` declared on `.page-frame` over the shell's own absolute margin inset, so **every printable margin was applied twice** and the band measured **624 × 840 px** instead of **720 × 936 px**. |
 | 10 | Correct-geometry recomposition | `fb562e6` | Recomposed the hand-authored page containers against the band that is actually there. Student 14 → 12, Accessible 15 → 12 as content-neutral repagination; Teacher 7 and Answer Key 5 re-derived independently and returned the pages already authored. |
-| 11 | Independent recomposition verification | — | **PASS** against `fb562e6`. |
+| 11 | Independent recomposition verification | — | **PASS** — **`CASE12_CORRECT_GEOMETRY_RECOMPOSITION_INDEPENDENT_REVIEW_PASS`** against `fb562e6`. |
 | 12 | Final owner-readiness micro-remediation | `5d3d8fe` | Student Task 6 reason cells sized from their own prompt, 84.9 × 48.0 → 137.8 × 61.4 px, Accessible raised in step to 141.1 × 65.3 px; README recomposition paragraph corrected where it had overclaimed on Teacher's behalf. |
-| 13 | Final independent verification | — | **PASS** against `5d3d8fe`. |
+| 13 | Final independent verification | — | **PASS** — **`CASE12_FINAL_OWNER_READINESS_INDEPENDENT_VERIFICATION_PASS`** against `5d3d8fe`. |
 | 14 | Owner review, on screen and in print | — | **PASS** — `All approved including printing.` |
 
-**Only one independent disposition token and one defect identifier were ever recorded** for this
-case: `CASE12_INDEPENDENT_REVIEW_REMEDIATION_REQUIRED` and `CASE12-OWNER-VISUAL-01`. The remaining
-independent gates were recorded as dispositions rather than token strings, and **no token phrase is
-invented for any of them.** No post-owner independent review was commissioned and none is claimed.
+**Four independent reviews returned an exact disposition string**, and all four are recorded
+verbatim in the table above and in the approval record:
+`CASE12_INDEPENDENT_REVIEW_REMEDIATION_REQUIRED` (stage 2), `CASE12_TEACHER_REFERENCE_INDEPENDENT_VERIFICATION_PASS` (stage 6),
+`CASE12_CORRECT_GEOMETRY_RECOMPOSITION_INDEPENDENT_REVIEW_PASS` (stage 11) and `CASE12_FINAL_OWNER_READINESS_INDEPENDENT_VERIFICATION_PASS` (stage 13). Stage 7 additionally carries the recorded defect
+identifier `CASE12-OWNER-VISUAL-01`. These are the exact strings the reviews returned, not
+reconstructed or inferred labels. **Stage 4 is the one independent gate with no exact token in the
+available record** — it did not return a clean pass, and its outcome is recorded as the disposition
+it was rather than as an invented token. No post-owner independent review was commissioned and none
+is claimed.
 
 **Three of the four defect classes were invisible to every validator in the repository at the time.**
 The stale cross-role page references, the left-aligned preview workspace and the doubled printable
@@ -580,7 +585,7 @@ Measured at the release state on the validation machine, not assumed.
 
 | Validator | Result |
 | --- | --- |
-| `apps/curriculum-editor/tests/validate_hhh_case12_the_living_record.py` | **PASS 540/540**, including 74 mutation controls (148 assertions: each protection asserted to hold on the real package and to fail on its own deliberate defect). The owner-approved printable baseline measured 363/363; the increase is entirely release-state coverage, and no assertion was removed |
+| `apps/curriculum-editor/tests/validate_hhh_case12_the_living_record.py` | **PASS 561/561**, including 78 mutation controls (156 assertions: each protection asserted to hold on the real package and to fail on its own deliberate defect). The owner-approved printable baseline measured 363/363 and the release-conversion candidate 540/540; the increase is entirely release-state and release-truthfulness coverage, and no assertion was removed |
 | `apps/curriculum-editor/tests/validate_static.py --skip-mutation-tests` | **PASS 833/833** — unchanged from the owner-approved printable baseline, with an identical assertion-name set. This case was already chained into the static suite by the original candidate, so release conversion gained, lost and changed no static assertion |
 | `shared/validation/validate_release_integrity.py` | **PASS 1051/1051** across 27 registered cases, all **27 fully certified**. Pre-conversion: 1021/1021 with 26 of 27 certified — Case 12 was then an uncertified `DRAFT`, and certifying it is what this release does |
 | `shared/validation/validate_canonical_case_structure.py` | **PASS**, 27 cases, zero failures, 124 commit references checked (121 before; the increase is this release's own pins), 25 artifact recoveries, 25 artifact hashes, 15 prior-approved-release entries |

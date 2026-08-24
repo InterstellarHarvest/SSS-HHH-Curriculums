@@ -132,21 +132,35 @@ the first remediation.**
 | 3 | Bounded remediation | `aecf17b95bb35473256b09587ef448af9a2a4444` | Closed R0 to R8. Correction only: the eight-task design, the six-part finding, `CER_NOT_USED`, the seven-band architecture, the four figures, the Capstone firewall and the `d9fc16b` provenance were unchanged. |
 | 4 | Independent remediation verification | — | **Did not return a clean PASS.** It confirmed R0 to R8 closed but found **one remaining major defect**: Teacher Guide p7's strand-navigation table gave stale learner page references in **both** learner columns. |
 | 5 | Teacher page-reference micro-remediation | `cdfb74b356f732be1eea225805adb68e9a9188af` | Corrected all eight strand references and added a structural guard that derives each strand's page from the authored learner structure, per edition independently, rather than restating the table. |
-| 6 | Independent Teacher-reference verification | — | **PASS** against `cdfb74b`. |
+| 6 | Independent Teacher-reference verification | — | **PASS** — **`CASE12_TEACHER_REFERENCE_INDEPENDENT_VERIFICATION_PASS`** against `cdfb74b`. |
 | 7 | Owner visual defect report | — | **`CASE12-OWNER-VISUAL-01`.** The owner reported that Case 12's printable page sat against the left edge of the Curriculum Editor preview workspace while every released HHH case centres it. |
 | 8 | Centring correction | `8d0ac09786d2a692670ccbdca98147987e5848d5` | Removed Case 12's `.workspace { display: block; }` override so the case inherits the shared centred-column layout. Printable geometry untouched. |
 | 9 | Shared page-chrome correction | `a2bb9331c6f880919271b881c1c8a1939084cf58` | Owner-authorised follow-up covering two further divergences from the same cause. Case 12's `presentation.css` had been written fresh rather than adopting the shared HHH page-chrome block: it painted a cool `#f3f5f7` workspace instead of the shared parchment `#dedad3`, and it declared `padding` on `.page-frame` using the same margin variables the shared shell already applies as an absolute inset, so **every printable margin was applied twice** and the content band measured **624 × 840 px instead of the canonical 720 × 936 px**. No validator had asserted the printable block size, which is why the doubled margin survived three reviews. |
 | 10 | Correct-geometry recomposition | `fb562e6d482394a2cc88bf5003f1e7de001fe764` | Recomposed the hand-authored page containers against the band that is actually there. Student 14 → 12 and Accessible 15 → 12 as content-neutral repagination; Teacher 7 and Answer Key 5 were re-derived independently and returned the pages already authored as the minimum for each role. Nothing was rewritten, shortened, resized or reordered to achieve it. |
-| 11 | Independent recomposition verification | — | **PASS** against `fb562e6`. |
+| 11 | Independent recomposition verification | — | **PASS** — **`CASE12_CORRECT_GEOMETRY_RECOMPOSITION_INDEPENDENT_REVIEW_PASS`** against `fb562e6`. |
 | 12 | Final owner-readiness micro-remediation | `5d3d8fe87f220d2d5c63e257e57bff5048d1c5b0` | Two bounded corrections. The four Student Task 6 reason cells rendered at 84.9 × 48.0 px for a prompt asking for a verdict, its reason and the source letter it rests on — smaller than the Accessible cells carrying the identical obligation — and were sized from that obligation to 137.8 × 61.4 px, with Accessible raised in step to 141.1 × 65.3 px. The README's recomposition paragraph had also overclaimed on Teacher's behalf and was corrected to state per role what the recomposition did. |
-| 13 | Final independent verification | — | **PASS** against `5d3d8fe`. |
+| 13 | Final independent verification | — | **PASS** — **`CASE12_FINAL_OWNER_READINESS_INDEPENDENT_VERIFICATION_PASS`** against `5d3d8fe`. |
 | 14 | Owner review, on screen and in print | — | **PASS** — `All approved including printing.` |
 
-**Disposition tokens.** Only stage 2 carries a recorded token phrase,
-`CASE12_INDEPENDENT_REVIEW_REMEDIATION_REQUIRED`, and only stage 7 carries a recorded
-defect identifier, `CASE12-OWNER-VISUAL-01`. The remaining independent gates were recorded
-as dispositions rather than as token strings, and **no token phrase is invented here for
-any of them.**
+**Disposition tokens.** Four independent reviews returned an exact disposition string, and
+all four are recorded verbatim above:
+
+| Stage | Disposition string |
+| --- | --- |
+| 2 · Independent implementation review | `CASE12_INDEPENDENT_REVIEW_REMEDIATION_REQUIRED` |
+| 6 · Independent Teacher-reference verification | `CASE12_TEACHER_REFERENCE_INDEPENDENT_VERIFICATION_PASS` |
+| 11 · Independent recomposition verification | `CASE12_CORRECT_GEOMETRY_RECOMPOSITION_INDEPENDENT_REVIEW_PASS` |
+| 13 · Final independent verification | `CASE12_FINAL_OWNER_READINESS_INDEPENDENT_VERIFICATION_PASS` |
+
+Stage 7 additionally carries a recorded defect identifier, `CASE12-OWNER-VISUAL-01`.
+
+These are the **exact strings the respective reviews returned**. They are not reconstructed,
+inferred or newly composed labels.
+
+**Stage 4 is the one independent gate with no exact token in the available record.** The
+verification of `aecf17b` did not return a clean pass and its outcome is recorded as the
+disposition it was — one remaining major defect — rather than as a token string. **No token
+phrase is invented for it, and none is invented for symmetry with the four that exist.**
 
 **The original candidate did not pass.** `2457a8f` was returned requiring remediation.
 Nothing in this release may be read as a claim that it passed its independent review.
