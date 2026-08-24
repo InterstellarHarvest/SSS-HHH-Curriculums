@@ -42,11 +42,13 @@
   --radius: 3px;
 }
 
-html, body { background: var(--neutral-field); color: var(--ink); }
+html, body { min-height: 100%; margin: 0; background: #dedad3; color: var(--ink); }
 /* .workspace is intentionally not redeclared: the shared editor shell already lays the
    pages out as a centred column on screen and switches to block flow for print. */
 .page { width: var(--page-w); height: var(--page-h); background: var(--paper); color: var(--ink); }
-.page .page-frame { padding: var(--margin-top) var(--margin-right) var(--margin-bottom) var(--margin-left); }
+/* .page-frame is intentionally not redeclared either: the shared editor shell already
+   positions it absolutely at the margin insets. Adding padding here applied every
+   margin twice and shrank the printable block to 624x840. */
 .content { font: 9.35pt/1.23 Arial, Helvetica, sans-serif; }
 
 /* The shared protected sheet sizes only .saa-insignia, so HHH sizes its own. */

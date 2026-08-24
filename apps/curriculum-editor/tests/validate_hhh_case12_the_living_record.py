@@ -751,6 +751,13 @@ def p_deep_time_method_distinction_is_taught(soup: BeautifulSoup, registry: dict
 # the shared rule quietly disappearing.
 WORKSPACE_RULE = re.compile(r"(^|[},])\s*([^{}]*?\.workspace[^{}]*?)\{([^{}]*)\}", re.S)
 PAGE_RULE = re.compile(r"(^|[},])\s*([^{}]*?\.page(?![\w-])[^{}]*?)\{([^{}]*)\}", re.S)
+PAGE_FRAME_RULE = re.compile(r"(^|[},])\s*([^{}]*?\.page-frame[^{}]*?)\{([^{}]*)\}", re.S)
+# The shared shell positions .page-frame absolutely at the margin insets. A case that adds
+# padding there applies every margin a second time: Case 12 shipped that too, and the
+# printable block measured 624x840 instead of the canonical 720x936.
+FRAME_DOUBLING_PROPERTIES = ("padding", "padding-left", "padding-right", "padding-top",
+                             "padding-bottom", "padding-inline", "padding-block",
+                             "inset", "top", "right", "bottom", "left", "position")
 # Closed class: the properties that can move a page horizontally within its container.
 DISPLACING_PROPERTIES = ("display", "justify-content", "justify-items", "place-content",
                          "place-items", "align-items", "margin", "margin-left",
@@ -769,11 +776,13 @@ def p_case_does_not_override_shared_page_centring(soup: BeautifulSoup, registry:
     case_css = (SOURCE / "presentation.css").read_text(encoding="utf-8")
     # Negative class — the case declares no `.workspace` rule that displaces the page,
     # and pins no horizontal offset onto `.page` itself.
-    for pattern in (WORKSPACE_RULE, PAGE_RULE):
+    for pattern, banned in ((WORKSPACE_RULE, DISPLACING_PROPERTIES),
+                           (PAGE_RULE, DISPLACING_PROPERTIES),
+                           (PAGE_FRAME_RULE, FRAME_DOUBLING_PROPERTIES)):
         for _, selector, body in pattern.findall(case_css):
             if "@" in selector:
                 continue
-            if _declared_properties(body) & set(DISPLACING_PROPERTIES):
+            if _declared_properties(body) & set(banned):
                 return False
     # Positive structural marker — the shared centred-column layout still exists to inherit.
     shared_css = SHARED_COMPONENT_STYLES.read_text(encoding="utf-8")
@@ -782,8 +791,18 @@ def p_case_does_not_override_shared_page_centring(soup: BeautifulSoup, registry:
     if not shared_rules:
         return False
     declared = " ".join(shared_rules).replace(" ", "")
-    return ("display:flex" in declared and "flex-direction:column" in declared
-            and "align-items:center" in declared)
+    if not ("display:flex" in declared and "flex-direction:column" in declared
+            and "align-items:center" in declared):
+        return False
+    # The shared shell must still absolutely position the page frame, or there would be
+    # nothing supplying the margin insets the case no longer declares.
+    shell_css = (ROOT / "shared/implementation/editor-shell/v1.0/editor-shell.css").read_text(encoding="utf-8")
+    frame_insets = [body for _, selector, body in PAGE_FRAME_RULE.findall(shell_css)
+                    if "@" not in selector]
+    shared_frame = [body for _, selector, body in PAGE_FRAME_RULE.findall(shared_css)
+                    if "@" not in selector]
+    return (any("position:absolute" in b.replace(" ", "") for b in shared_frame)
+            and any("--margin-left" in b for b in frame_insets))
 
 
 def p_no_capstone_lifecycle_assertion(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
