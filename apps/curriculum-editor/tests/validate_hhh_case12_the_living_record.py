@@ -76,6 +76,16 @@ against markup rather than prose — are what carry the audit obligation.
 Every semantic guard ships with NEGATIVE CONTROLS it must flag and POSITIVE CONTROLS
 it must not, and the package itself is the standing positive control.
 
+DERIVED-NAVIGATION RULE. The Teacher Guide's no-game digest tells a teacher which learner
+page carries each assessed strand, and a stale entry sends a class to the wrong page. Those
+eight page numbers are therefore treated as DERIVED FACTS about the learner editions rather
+than as Teacher prose: each strand is located by its stable ``data-source-id``, the page it
+lands on is read off the authored page sequence for that edition and cross-checked against
+that page's own ``aria-label``, and the Teacher table is required to agree. Student and
+Accessible are derived independently, so one edition repaginating alone is caught rather
+than masked by the other column. Nothing here restates the expected numbers a second time;
+a validator that compared its own copy of the table to the table would detect nothing.
+
 FORWARD-COUPLING RULE. This validator owns Case 12 and the preservation of EARLIER
 released cases. It deliberately asserts NOTHING about the lifecycle of the Program
 Capstone or of any later unit: their activation is their own release's business, and a
@@ -155,6 +165,32 @@ TASK_TITLES = {
     "8": "Transfer the Source-Status Rule",
 }
 FINDING_PARTS = ("1", "2", "3", "4", "5", "6")
+
+# --- TEACHER STRAND NAVIGATION ---------------------------------------------------
+# The Teacher Guide's no-game digest tells a teacher which learner page carries each
+# assessed strand. Those page numbers are DERIVED FACTS about the learner editions,
+# never independent prose, so they are checked against the authored learner structure
+# itself. Restating the eight expected numbers here and comparing them to the table
+# would only prove the validator agrees with its own copy; the strand is located by its
+# stable ``data-source-id`` instead, and the page it lands on is read off the authored
+# page sequence. Both learner roles are derived separately, so an edition that
+# repaginates on its own cannot hide behind the other one's column.
+STRAND_SOURCE_IDS = {
+    "A": {"student": "garden-condition", "accessible": "garden-condition-accessible"},
+    "B": {"student": "soil-network-scan", "accessible": "soil-network-scan-accessible"},
+    "C": {"student": "kess-reading", "accessible": "kess-reading-accessible"},
+    "D": {"student": "chemistry-survey", "accessible": "chemistry-survey-accessible"},
+    "E": {"student": "live-record", "accessible": "live-record-accessible"},
+    "F": {"student": "deep-time-record", "accessible": "deep-time-record-accessible"},
+    "G": {"student": "network-dispute", "accessible": "network-dispute-accessible"},
+    "H": {"student": "network-counterperspective",
+          "accessible": "network-counterperspective-accessible"},
+}
+DIGEST_TABLE = 'section.page[data-role="teacher"] table.digest-table'
+# Separator-agnostic: the middot is presentation, and normalise() folds it to a space.
+PRINTED_ON = re.compile(r"\bStudent\s+(\d+)\b.*?\bAccessible\s+(\d+)\b", re.I)
+STRAND_ROW_LETTER = re.compile(r"^([A-H])\b")
+DECLARED_PAGE = re.compile(r"\bpage\s+(\d+)\s+of\s+(\d+)\b", re.I)
 SOURCE_FILES = (("content", "content.html"), ("presentation", "presentation.css"),
                 ("taskRegistry", "task-registry.js"), ("layoutOverrides", "layout-overrides.json"))
 OUTSIDE_UNIT_PATHS = ("shared/implementation/case-registry.v2.json",
@@ -805,6 +841,64 @@ def p_answer_key_omits_task_two_without_renumbering(soup: BeautifulSoup, registr
     return "Task 2" in role_text(soup, "answer") and "not keyed" in _prose(role_text(soup, "answer"))
 
 
+def learner_page_of_strand(soup: BeautifulSoup, role: str, source_id: str) -> int | None:
+    """The 1-based printed page of the learner page that actually carries ``source_id``.
+
+    Derived from the authored page sequence for that role, then cross-checked against the
+    page's own ``aria-label`` declaration so that a reordered edition cannot keep a stale
+    position quietly. Returns ``None`` when the strand is absent, appears on more than one
+    page of the edition, or the two derivations disagree.
+    """
+    found: int | None = None
+    for index, page in enumerate(pages_for(soup, role), start=1):
+        if page.select_one(f'[data-source-id="{source_id}"]') is None:
+            continue
+        if found is not None:
+            return None
+        declared = DECLARED_PAGE.search(page.get("aria-label") or "")
+        if declared is None or int(declared.group(1)) != index:
+            return None
+        found = index
+    return found
+
+
+def teacher_strand_references(soup: BeautifulSoup) -> dict[str, tuple[int, int]]:
+    """``{strand letter: (student page, accessible page)}`` exactly as the Teacher prints it."""
+    table = soup.select_one(DIGEST_TABLE)
+    if table is None:
+        return {}
+    references: dict[str, tuple[int, int]] = {}
+    for row in table.select("tbody tr"):
+        header = row.find("th", attrs={"scope": "row"})
+        cells = row.find_all("td")
+        if header is None or not cells:
+            continue
+        letter = STRAND_ROW_LETTER.match(normalise(header.get_text(" ", strip=True)))
+        printed = PRINTED_ON.search(normalise(cells[-1].get_text(" ", strip=True)))
+        if letter is None or printed is None:
+            continue
+        references[letter.group(1)] = (int(printed.group(1)), int(printed.group(2)))
+    return references
+
+
+def p_teacher_strand_navigation_is_accurate(soup: BeautifulSoup, registry: dict,
+                                            package: dict) -> bool:
+    """Every Teacher 'Printed on' reference equals the learner page that carries the strand.
+
+    A teacher navigating from this table must land on the page the strand is really on, in
+    whichever edition their class is holding.
+    """
+    references = teacher_strand_references(soup)
+    if sorted(references) != sorted(STRAND_SOURCE_IDS):
+        return False
+    for letter, ids in STRAND_SOURCE_IDS.items():
+        actual = (learner_page_of_strand(soup, "student", ids["student"]),
+                  learner_page_of_strand(soup, "accessible", ids["accessible"]))
+        if None in actual or actual != references[letter]:
+            return False
+    return True
+
+
 def p_accessible_is_never_smaller(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
     """No Accessible eligible area is smaller than its Student counterpart for the same obligation."""
     layout = package.get("__layout__") or json.loads(
@@ -1328,6 +1422,29 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
                   registry["noGameRoute"]["assessedStrandCount"] == 8
                   and list(registry["noGameRoute"]["requiredInRoles"]) == list(LEARNER_ROLES))
 
+    # --- TEACHER STRAND NAVIGATION --------------------------------------------
+    # Derived from the learner structure, never from a second copy of the numbers.
+    strand_refs = teacher_strand_references(soup)
+    results.check("the Teacher digest navigates exactly the eight assessed strands A to H",
+                  sorted(strand_refs) == sorted(STRAND_SOURCE_IDS),
+                  sorted(set(strand_refs) ^ set(STRAND_SOURCE_IDS)))
+    for role in LEARNER_ROLES:
+        results.check(f"{role}: every assessed strand is carried by exactly one page",
+                      all(learner_page_of_strand(soup, role, ids[role]) is not None
+                          for ids in STRAND_SOURCE_IDS.values()),
+                      [letter for letter, ids in STRAND_SOURCE_IDS.items()
+                       if learner_page_of_strand(soup, role, ids[role]) is None])
+    for letter, ids in sorted(STRAND_SOURCE_IDS.items()):
+        printed = strand_refs.get(letter)
+        for column, role in enumerate(LEARNER_ROLES):
+            actual = learner_page_of_strand(soup, role, ids[role])
+            results.check(
+                f"{role}: the Teacher digest sends a teacher to the page Source {letter} "
+                f"is actually printed on",
+                printed is not None and actual is not None and printed[column] == actual,
+                {"teacherSays": None if printed is None else printed[column],
+                 "actuallyOn": actual})
+
     # --- REGISTRATION AND PRESERVATION ----------------------------------------
     static_text = STATIC_SUITE.read_text(encoding="utf-8")
     results.check("this validator is chained into the static suite",
@@ -1393,6 +1510,38 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
         clone = json.loads(json.dumps(layout))
         target = next(a for a in clone["areas"] if a["persistId"] == "a7-p6")
         target["minPx"] = 16
+        return clone
+
+    def misdirect_strand(letter: str, column: int, delta: int):
+        """Point one Teacher navigation reference at the wrong page for one learner edition.
+
+        The wrong number is derived from the row the package actually prints, so this control
+        cannot quietly degrade into a no-op if the table is ever reworded or repaginated.
+        Column 0 is Student, column 1 is Accessible.
+        """
+        clone = BeautifulSoup(str(soup), "html.parser")
+        row = next(r for r in clone.select(f"{DIGEST_TABLE} tbody tr")
+                   if STRAND_ROW_LETTER.match(normalise(
+                       r.find("th", attrs={"scope": "row"}).get_text(" ", strip=True))
+                   ).group(1) == letter)
+        cell = row.find_all("td")[-1]
+        printed = PRINTED_ON.search(normalise(cell.get_text(" ", strip=True)))
+        pages = [int(printed.group(1)), int(printed.group(2))]
+        pages[column] += delta
+        cell.string = f"Student {pages[0]} \u00b7 Accessible {pages[1]}"
+        return clone
+
+    def move_strand_card(source_id: str, role: str, target_page_id: str):
+        """Relocate an authored strand card to another page of the same learner edition.
+
+        This is the real failure the navigation guard exists for: the learner edition
+        repaginates and the Teacher table is left pointing at where the strand used to be.
+        """
+        clone = BeautifulSoup(str(soup), "html.parser")
+        card = clone.select_one(f'[data-source-id="{source_id}"]')
+        target = clone.select_one(
+            f'.page[data-role="{role}"][data-page-id="{target_page_id}"] .content')
+        target.append(card.extract())
         return clone
 
     def mutate_registry(fn):
@@ -1616,6 +1765,17 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
          p_debated_is_not_a_refutation,
          mutate_html(lambda h: h.replace("does not mean", "shows").replace(
              "not the same as", "the same as").replace("never happens", "always happens")),
+         registry, package),
+        ("sending a teacher one page short of Source F in the Student edition is detectable",
+         p_teacher_strand_navigation_is_accurate,
+         misdirect_strand("F", 0, -1), registry, package),
+        ("sending a teacher one page short of Source G in the Accessible edition is detectable",
+         p_teacher_strand_navigation_is_accurate,
+         misdirect_strand("G", 1, -1), registry, package),
+        ("moving an authored strand to another learner page without updating the "
+         "Teacher digest is detectable",
+         p_teacher_strand_navigation_is_accurate,
+         move_strand_card("deep-time-record", "student", "student-record-07"),
          registry, package),
         ("removing the both-overcorrections rule is detectable",
          p_both_overcorrections_are_tested, soup,
