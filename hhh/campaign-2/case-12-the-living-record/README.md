@@ -68,6 +68,13 @@ release and are never equated.
 | `layout-overrides.json` | `4bec64bb…` | unchanged |
 | `task-registry.js` | `761cf89b…` | `59681b74…` — lifecycle stamp only |
 
+**Certified-source commit:** `329fd821a43930515037c4cc939eefae10cc3652`
+
+That is the release-conversion commit, and it is **proven, not assumed**, to be the first commit in
+the Case 12 line whose tree carries all four released hashes: the original candidate and the next four
+commits carry 0 of 4, the recomposition `fb562e6` carries 2 of 4, the owner-approved printable
+baseline `5d3d8fe` carries 3 of 4, and `329fd82` carries 4 of 4.
+
 Production is **HTML-only**. The canonical sources are the four files under `source/` plus this
 README and the two records under `history/`. No generated role HTML, complete-editor HTML, PDF or
 screenshot is committed for this case. **No canonical PDF exists, is required or is approved**, and no
@@ -566,6 +573,52 @@ The stale cross-role page references, the left-aligned preview workspace and the
 margins each passed every structural, static and browser check that existed when they shipped. Each
 now has its own guard in `apps/curriculum-editor/tests/validate_hhh_case12_the_living_record.py`, and
 this release records the gaps rather than quietly closing them.
+
+## Release validation
+
+Measured at the release state on the validation machine, not assumed.
+
+| Validator | Result |
+| --- | --- |
+| `apps/curriculum-editor/tests/validate_hhh_case12_the_living_record.py` | **PASS 540/540**, including 74 mutation controls (148 assertions: each protection asserted to hold on the real package and to fail on its own deliberate defect). The owner-approved printable baseline measured 363/363; the increase is entirely release-state coverage, and no assertion was removed |
+| `apps/curriculum-editor/tests/validate_static.py --skip-mutation-tests` | **PASS 833/833** — unchanged from the owner-approved printable baseline, with an identical assertion-name set. This case was already chained into the static suite by the original candidate, so release conversion gained, lost and changed no static assertion |
+| `shared/validation/validate_release_integrity.py` | **PASS 1051/1051** across 27 registered cases, all **27 fully certified**. Pre-conversion: 1021/1021 with 26 of 27 certified — Case 12 was then an uncertified `DRAFT`, and certifying it is what this release does |
+| `shared/validation/validate_canonical_case_structure.py` | **PASS**, 27 cases, zero failures, 124 commit references checked (121 before; the increase is this release's own pins), 25 artifact recoveries, 25 artifact hashes, 15 prior-approved-release entries |
+| `shared/validation/validate_hhh_activation.py` | **PASS**, 15 units, 14 editor-ready, 21 tracked game dependencies, 9 required blocking findings — unchanged, because activation tracks editor readiness rather than release lifecycle |
+| `shared/validation/validate_layout_overrides.py` | **PASS**, 27 cases; Accessible 384 eligible / 701 locked, Student 296 eligible / 862 locked — unchanged, as `layout-overrides.json` is byte-identical |
+| `apps/curriculum-editor/tests/test_hhh_operational_validation.py` | **PASS 27/27** |
+| `apps/curriculum-editor/tests/test_corrective_release_lifecycle.py` | **PASS 39/39** — Case 12 is a first release, not a corrective reissue |
+| `apps/curriculum-editor/tests/test_server_lifecycle.py` | **PASS 11/11** |
+| `apps/curriculum-editor/tests/test_authoring_service.py` | **PASS 13/13** |
+| `shared/validation/run_curriculum_browser_harness.py` | **PASS 2811/2811**, 0 JavaScript errors, assertion-name set identical to the owner-approved printable baseline |
+| `apps/curriculum-editor/tests/run_pdf_tests.py` | **PASS 652/652**, assertion-name set identical to the baseline; Case 12 measures Student 12, Teacher 7, Answer Key 5, Accessible 12 at Letter with no trailing or blank page. **Engineering parity measurement only** — the PDFs are noncanonical, uncommitted, and did not stand in for the owner's print gate |
+| Release-history schema | **PASS** — `history/release-v0.1.json` validates against `shared/implementation/case-release-history.schema.v1.json` with zero errors and no undeclared field, asserted directly by this case's scoped validator because the static suite's generic schema loop is still SSS-bound |
+| `git diff --check` | clean across the whole release line |
+
+Regression against released units, re-run after release conversion: Case 07 **PASS 671/671**, Case 08
+**PASS 919/919**, Case 09 **PASS 1066/1066**, Case 10 **PASS 1602/1602**, Case 11 **PASS 706/706** —
+each identical to its measurement at the owner-approved printable baseline, and each byte-preserved.
+
+**Printable parity is measured, not asserted.** `content.html`, `presentation.css` and
+`layout-overrides.json` are byte-identical to `5d3d8fe`, compared against that commit's own blobs.
+`task-registry.js` differs in exactly two of its 1,125 leaves, proven by whole-object comparison with
+identical key sets and identical top-level key order. All four role DOM hashes and all four role page
+counts are identical at both trees, and the print harness returns the same 12 / 7 / 5 / 12 in both. The
+only difference release conversion makes anywhere in the editor is its own non-printing authoring
+status chip, which sits outside every `.page` element and is never printed.
+
+**The SSS mutation suites were not run.** They are out of scope under the proportional validation
+policy in `AGENTS.md`: this release changes no validation logic outside this case's own scoped
+validator, no shared curriculum architecture, no shared rendering code and no release-integrity
+behaviour, and those suites temporarily rewrite frozen SSS sources and cost hours. The omission is
+recorded rather than silently assumed.
+
+**Browser-runner environment.** This machine's `ms-playwright` cache does not hold the chromium
+revision the installed Playwright build expects, so the stock invocation cannot launch. The
+repository's harness was run **unmodified** from a temporary untracked scratchpad wrapper that only
+defaults the launch channel to the locally installed browser; no repository tooling was changed and
+the wrapper is not committed. This is an environment condition, not a Case 12 result, and it says
+nothing about the owner's review or print environment.
 
 ## Preservation
 

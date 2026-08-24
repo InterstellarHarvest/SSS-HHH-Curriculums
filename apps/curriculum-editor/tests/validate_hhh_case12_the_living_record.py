@@ -279,8 +279,13 @@ STATIC_COUNT_AT_RELEASE = "833/833"
 # Word-anchored on purpose: a bare substring scan would match hexadecimal inside a commit
 # pin or a source hash and report a paper size that nobody wrote. The owner supplied NO
 # print-environment detail, so none of these may appear in an owner-facing surface.
+# "chrome" is a browser name here, NOT the page chrome this case's own geometry defect was
+# about. The lookbehinds exclude that one lexeme - "page chrome", "page-chrome", "editor
+# chrome", "shell chrome" - so the guard still catches a bare browser name while the records
+# can name the real defect using the repository's own term for it.
+BROWSER_CHROME = r"(?<!page )(?<!page-)(?<!editor )(?<!shell )\bchrome\b"
 PRINT_METHOD_PATTERNS = (r"\b100\s?%", r"\bactual size\b", r"\bletter paper\b", r"\bA4\b",
-                         r"\bduplex\b", r"\bchrome\b", r"\bsafari\b", r"\bfirefox\b",
+                         r"\bduplex\b", BROWSER_CHROME, r"\bsafari\b", r"\bfirefox\b",
                          r"\blaserjet\b", r"\binkjet\b", r"\bfit to page\b",
                          r"\bprint scale of\b", r"\bat \d+\s?% scale\b")
 
@@ -1808,7 +1813,10 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
                         ("owner approval record", approval_text)):
         results.check(f"the {label} states that no owner print method is asserted",
                       "no browser, printer" in _record_prose(text), label)
-    browser_name_pattern = re.compile(r"\bchrome\b|\bsafari\b|\bfirefox\b|\bedge\b", re.I)
+    # "edge" is bare English - this case's own defect report is about a page sitting against
+    # the left EDGE of the preview workspace - so the browser is named in full.
+    browser_name_pattern = re.compile(
+        BROWSER_CHROME + r"|\bsafari\b|\bfirefox\b|\bmicrosoft edge\b", re.I)
     engineering_tooling_entries = {"browser", "browserRunnerEnvironment", "rolePageCountsAndFit",
                                    "printableParity", "pdfPrintHarness"}
     named_tooling = sorted(key for key, value in release["acceptedValidation"].items()
@@ -2930,8 +2938,8 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
          p_review_line_recorded_truthfully, soup, registry,
          mutate_package(lambda p: p.__setitem__(
              "__approvalRecordText__",
-             OWNER_APPROVAL_RECORD.read_text(encoding="utf-8").replace(
-                 "one remaining major defect", "no remaining defect")))),
+             re.sub(r"one\s+remaining\s+major\s+defect", "no remaining defect",
+                    OWNER_APPROVAL_RECORD.read_text(encoding="utf-8"))))),
         ("dropping a review-line commit from the approval record is detectable",
          p_review_line_recorded_truthfully, soup, registry,
          mutate_package(lambda p: p.__setitem__(
