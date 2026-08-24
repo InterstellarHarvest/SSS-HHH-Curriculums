@@ -263,8 +263,15 @@ absolute inset, so every printable margin was applied twice: the content band me
 inside a 1 in effective inset instead of the canonical **720 × 936 px** inside 0.5 in. The duplication
 was removed at `a2bb933`, but the page containers had been hand-composed against the wrong band and
 were left carrying 141–588 px of unused height each. This pass recomposed them against the corrected
-720 × 936 band. Nothing was rewritten, shortened, resized or reordered to achieve it: the ordered block
-sequence of every role is byte-identical, and only the page containers those blocks sit in changed.
+720 × 936 band. Nothing was rewritten, shortened, resized or reordered to achieve it. What that means
+is not identical across the four roles, so it is stated per role:
+
+| Role | What the recomposition did to it |
+| --- | --- |
+| Student | **Content-neutral repagination.** The ordered block sequence is byte-identical and only the page containers those blocks sit in changed; the page-derived `data-persist-id` prefixes on editable paragraphs were re-derived from the result. |
+| Accessible | **Content-neutral repagination**, on exactly the same terms. |
+| Answer Key | Instructional content is unchanged **except** the `div.task-block` separation wrapper recorded below, which was already approved as a defect fix rather than a recomposition. |
+| Teacher | Instructional content is unchanged **except** the page-derived strand-navigation references, which were updated to point at the recomposed learner pages. Sources D, F, G and H moved; the strand table now reads D → Student 4 · Accessible 3, F → 5 · 5, G → 6 · 6 and H → 6 · 6. These are page references, not instructional claims, but they are not page containers either, so they are recorded here as a change to Teacher content. |
 
 The measured fill after recomposition, against the corrected **936 px** content band:
 
@@ -273,7 +280,7 @@ The measured fill after recomposition, against the corrected **936 px** content 
 | Student | 12 | 14 | `student-record-07` 869 px | **67 px** | 476 px (`student-record-01`) |
 | Teacher | 7 | 7 | `teacher-guide-05` 802 px | **134 px** | 358 px (`teacher-guide-06`) |
 | Answer Key | 5 | 5 | `answer-key-03` 775 px | **161 px** | 446 px (`answer-key-02`) |
-| Accessible | 12 | 15 | `accessible-record-08` 812 px | **125 px** | 480 px (`accessible-record-12`) |
+| Accessible | 12 | 15 | `accessible-record-10` 824 px | **112 px** | 480 px (`accessible-record-12`) |
 
 For scale, the released HHH Campaign 2 cases measured on the same machine and the same corrected
 geometry ship tightest reserves of 11.7 px (Case 09), 0.0 px (Case 10) and 0.2 px (Case 11). Case 12's
@@ -307,20 +314,33 @@ at 936 px the same blocks pair, and the edition holds the same supports, the sam
 the same task order on 12 pages. Every declared support, the independent culmination, the Task 2 before
 real-science evidence rule and the optional-card placement are unchanged.
 
-### Response areas were deliberately not enlarged
+### Response areas: one enlarged, the rest deliberately not
 
 The corrected band frees roughly 1,200 px across the Student edition and 1,400 px across the Accessible
 edition. Under `BALANCED_PAGE_FILL_AND_VERTICAL_RHYTHM v1.0.2` that surplus is spent, in order, on task
 separation, then on genuinely undersized multi-line work areas, then on internal padding, and what
 remains is preserved as intentional reserve.
 
-Only the first of those applied. **Every response area in this case is already sized from the response
-its prompt asks for, not from the space left on the page** — that is the stated rule at the head of the
-response section in `presentation.css`, and the previous remediation re-derived every `minPx` floor
-from a measured rendered height against that rule. Correcting the page geometry changed how much paper
-is left over; it did not change what any prompt asks a learner to write. Enlarging these fields now
-because more paper exists would be the fill tactic the amendment prohibits, so no response area,
-`minPx` floor or `maxPx` ceiling was changed by this pass.
+The first two steps applied; internal padding was not touched, and what remained is preserved as
+reserve. **Every response area in this case is sized from the response its prompt asks for, not from
+the space left on the page** — that is the stated rule at the head of the response section in
+`presentation.css`. Correcting the page geometry changed how much paper is left over; it did not change
+what any prompt asks a learner to write. Enlarging a field because more paper exists would be the fill
+tactic the amendment prohibits, and no field was enlarged on that basis.
+
+**One field was undersized against its own prompt, and it was corrected.** Student Task 6 asks for a
+verdict *and* the reason *and* the source letter the verdict rests on, and the Answer Key exemplars for
+it run to two sentences. The four `t6-r*` reason cells rendered at **84.9 × 48.0 px** — narrower and
+shorter than the Accessible cells carrying the identical obligation, at 141.1 × 51.8 px. That is the
+amendment's second step, not the fill tactic it prohibits: the field was smaller than the response its
+own prompt asks for, independently of how much paper page 10 had left. The reason column is now sized
+from that obligation rather than from what the statement column leaves over, and the cells render at
+**137.8 × 61.4 px**. Accessible Task 6 was raised in step, to 141.1 × **65.3 px**, so the Accessible
+edition remains at least as usable as the Student edition for the same obligation in both dimensions.
+The verdict cells are untouched at 33.8 × 28.8 px, because a one-word classification is what they ask
+for. `student-record-10` still closes with 410 px of reserve and `accessible-record-10` with 112 px, so
+neither page was filled to its boundary. No other response area, `minPx` floor or `maxPx` ceiling was
+changed, and no prompt, statement, verdict option or Answer Key exemplar was touched.
 
 The separation clause did apply, and found a real defect. The Answer Key pairs Tasks 1 and 3 on page 1
 and Tasks 5 and 6 on page 3, and in both places the second task heading sat **2.1 px** below the

@@ -1058,8 +1058,28 @@ def p_teacher_strand_navigation_is_accurate(soup: BeautifulSoup, registry: dict,
     return True
 
 
+def _table_fill_heights(css: str) -> tuple[dict, dict]:
+    """Student and Accessible `min-height`, in inches, per declared `.table-response.*-cell`.
+
+    A closed class derived from what the sheet actually declares rather than from a listed
+    set of cell names, so a cell family authored later is compared the moment it exists.
+    """
+    student: dict[str, float] = {}
+    accessible: dict[str, float] = {}
+    for selector, body in RULE_BODY.findall(css):
+        selector = selector.strip()
+        if "@" in selector:
+            continue
+        match = re.fullmatch(r"(\.accessible\s+)?\.table-response\.([a-z0-9-]+)", selector)
+        height = re.search(r"min-height:\s*([\d.]+)in", body)
+        if not match or not height:
+            continue
+        (accessible if match.group(1) else student)[match.group(2)] = float(height.group(1))
+    return student, accessible
+
+
 def p_accessible_is_never_smaller(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
-    """No Accessible eligible area is smaller than its Student counterpart for the same obligation."""
+    """No Accessible response is smaller than its Student counterpart for the same obligation."""
     layout = package.get("__layout__") or json.loads(
         (SOURCE / "layout-overrides.json").read_text(encoding="utf-8"))
     acc = {a["persistId"][1:]: a for a in layout["areas"]}
@@ -1069,6 +1089,25 @@ def p_accessible_is_never_smaller(soup: BeautifulSoup, registry: dict, package: 
         if a is None:
             return False
         if a["minPx"] < s["minPx"] or a["maxPx"] < s["maxPx"]:
+            return False
+    # A locked Student table cell is not an eligible area, so its size lives in the case
+    # stylesheet rather than in the layout registry. The obligation is the same there: the
+    # Accessible cell may be taller, never shorter. The width half matters too -- the Task 6
+    # reason column is sized from what that response asks for, and the rule that sizes it is
+    # scoped to Student precisely so it cannot narrow the Accessible column, which reaches
+    # the same width through its sentence frame.
+    css = css_rules(package.get("__css__")
+                    or (SOURCE / "presentation.css").read_text(encoding="utf-8"))
+    student_cells, accessible_cells = _table_fill_heights(css)
+    if not student_cells:
+        return False
+    for name, height in student_cells.items():
+        if name in accessible_cells and accessible_cells[name] < height:
+            return False
+    for selector, body in RULE_BODY.findall(css):
+        if "@" in selector or ".claim-test" not in selector:
+            continue
+        if "width" in _declared_properties(body) and 'data-role="student"' not in selector:
             return False
     return True
 
@@ -1690,6 +1729,18 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
         target["minPx"] = 16
         return clone
 
+    def shrink_accessible_cell():
+        """Drop the locked Accessible Task 6 reason cell below its Student counterpart.
+
+        The shrunken height is derived from the height the sheet actually declares for the
+        Student cell, so this control cannot quietly degrade into a no-op if either authored
+        value is ever retuned.
+        """
+        css = (SOURCE / "presentation.css").read_text(encoding="utf-8")
+        student, _ = _table_fill_heights(css_rules(css))
+        return re.sub(r"(\.accessible \.table-response\.rs-cell \{ min-height: )[\d.]+in",
+                      lambda m: f"{m.group(1)}{student['rs-cell'] / 2:.3f}in", css, count=1)
+
     def misdirect_strand(letter: str, column: int, delta: int):
         """Point one Teacher navigation reference at the wrong page for one learner edition.
 
@@ -1958,6 +2009,9 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
         ("giving an Accessible obligation less space than Student is detectable",
          p_accessible_is_never_smaller, soup, registry,
          {**package, "__layout__": shrink_accessible_area()}),
+        ("giving a locked Accessible table cell less room than Student is detectable",
+         p_accessible_is_never_smaller, soup, registry,
+         {**package, "__css__": shrink_accessible_cell()}),
         ("printing a commit SHA on a learner page is detectable",
          p_printable_carries_no_production_metadata,
          mutate_html(lambda h: h.replace(

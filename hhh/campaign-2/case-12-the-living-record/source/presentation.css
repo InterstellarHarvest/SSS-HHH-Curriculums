@@ -172,7 +172,14 @@ html, body { min-height: 100%; margin: 0; background: #dedad3; color: var(--ink)
 .table-response.cl-cell { min-height: .34in; }
 .table-response.cv-cell { min-height: .28in; }
 .table-response.vd-cell { min-height: .30in; }
-.table-response.rs-cell { min-height: .50in; }
+.table-response.rs-cell { min-height: .64in; }
+
+/* Task 6 claim audit. The reason cell carries a judgement, its justification
+   and the source letter it rests on, so its column is sized from that
+   obligation rather than from whatever the statement column leaves over. The
+   Accessible edition already reaches this width through its sentence frame. */
+.page[data-role="student"] .claim-test th:nth-child(3),
+.page[data-role="student"] .claim-test td:nth-child(3) { width: 1.53in; }
 
 /* Accessible fills. Every Accessible constructed-response area is at least as
    tall as its Student counterpart for the same obligation; none is smaller. */
@@ -183,7 +190,7 @@ html, body { min-height: 100%; margin: 0; background: #dedad3; color: var(--ink)
 .accessible .response.medium.fill-finding     { min-height: .78in; }
 .accessible .response.roomy.fill-synthesis    { min-height: 1.55in; }
 .accessible .table-response.cl-cell { min-height: .38in; }
-.accessible .table-response.rs-cell { min-height: .54in; }
+.accessible .table-response.rs-cell { min-height: .68in; }
 
 /* ── Figure 1 · deep time ────────────────────────────────────────────────────
    The inferred band is dashed and open; the direct band is solid and closed.
