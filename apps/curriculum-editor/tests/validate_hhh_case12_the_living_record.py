@@ -113,6 +113,7 @@ REGISTRY_FILE = ROOT / "shared/implementation/case-registry.v2.json"
 TRACKER_FILE = ROOT / "hhh/production/data/HHH_GAME_REMEDIATION_DEPENDENCY_TRACKER_v1.0.json"
 STATIC_SUITE = ROOT / "apps/curriculum-editor/tests/validate_static.py"
 BROWSER_HARNESS = ROOT / "apps/curriculum-editor/tests/browser-harness.html"
+SHARED_COMPONENT_STYLES = ROOT / "shared/implementation/editor-shell/v1.0/curriculum-components.css"
 LAYOUT_SCHEMA = ROOT / "shared/implementation/layout-overrides.schema.v1.json"
 
 CASE_ID = "HHH-C2-CASE12"
@@ -736,6 +737,55 @@ def p_deep_time_method_distinction_is_taught(soup: BeautifulSoup, registry: dict
     return True
 
 
+# The shared editor shell — not the case — owns where a printable page sits inside the
+# preview workspace: curriculum-components.css lays the pages out as a centred column on
+# screen, and the editor shell switches that to block flow for print. A case that
+# redeclares `.workspace { display: ... }` silently disables the inherited centring
+# (`align-items` is inert on a block container) and the page drifts to the workspace's
+# left edge. Case 12 shipped exactly that defect (CASE12-OWNER-VISUAL-01).
+#
+# The guard is a closed negative class plus a positive structural marker, not an open
+# blacklist of ways to move a box. The negative class is the small set of properties that
+# can actually displace the page horizontally; the positive marker is the shared rule that
+# must still be there to inherit from. Both are required, so the assertion cannot pass by
+# the shared rule quietly disappearing.
+WORKSPACE_RULE = re.compile(r"(^|[},])\s*([^{}]*?\.workspace[^{}]*?)\{([^{}]*)\}", re.S)
+PAGE_RULE = re.compile(r"(^|[},])\s*([^{}]*?\.page(?![\w-])[^{}]*?)\{([^{}]*)\}", re.S)
+# Closed class: the properties that can move a page horizontally within its container.
+DISPLACING_PROPERTIES = ("display", "justify-content", "justify-items", "place-content",
+                         "place-items", "align-items", "margin", "margin-left",
+                         "margin-right", "margin-inline", "margin-inline-start",
+                         "margin-inline-end", "transform", "translate", "position",
+                         "left", "right", "inset", "inset-inline", "float")
+
+
+def _declared_properties(body: str) -> set:
+    return {d.split(":", 1)[0].strip().lower()
+            for d in body.split(";") if ":" in d}
+
+
+def p_case_does_not_override_shared_page_centring(soup: BeautifulSoup, registry: dict,
+                                                  package: dict) -> bool:
+    case_css = (SOURCE / "presentation.css").read_text(encoding="utf-8")
+    # Negative class — the case declares no `.workspace` rule that displaces the page,
+    # and pins no horizontal offset onto `.page` itself.
+    for pattern in (WORKSPACE_RULE, PAGE_RULE):
+        for _, selector, body in pattern.findall(case_css):
+            if "@" in selector:
+                continue
+            if _declared_properties(body) & set(DISPLACING_PROPERTIES):
+                return False
+    # Positive structural marker — the shared centred-column layout still exists to inherit.
+    shared_css = SHARED_COMPONENT_STYLES.read_text(encoding="utf-8")
+    shared_rules = [body for _, selector, body in WORKSPACE_RULE.findall(shared_css)
+                    if "@" not in selector and selector.strip() == ".workspace"]
+    if not shared_rules:
+        return False
+    declared = " ".join(shared_rules).replace(" ", "")
+    return ("display:flex" in declared and "flex-direction:column" in declared
+            and "align-items:center" in declared)
+
+
 def p_no_capstone_lifecycle_assertion(soup: BeautifulSoup, registry: dict, package: dict) -> bool:
     """No Case 12 artifact asserts Capstone or later-unit lifecycle state."""
     # The curriculum artifacts a future release would freeze. The package README and
@@ -994,6 +1044,8 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
         results.check(f"{role} page count agrees across package and task registry",
                       package["rolePageStructure"][role]["pageCount"] == count
                       and registry["roles"][role] == count)
+    results.check("the case leaves page centring to the shared editor-shell layout",
+                  p_case_does_not_override_shared_page_centring(soup, registry, package))
     readme_counts = " \u00b7 ".join(f"{ROLE_LABELS[r]} {ROLE_PAGES[r]}" for r in ALL_ROLES)
     results.check("the README declares the role page counts exactly once and correctly",
                   (UNIT / "README.md").read_text(encoding="utf-8").count(
