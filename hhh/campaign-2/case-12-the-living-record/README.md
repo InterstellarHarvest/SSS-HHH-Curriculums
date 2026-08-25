@@ -551,7 +551,7 @@ first remediation.**
 | 1 | Original implementation candidate | `2457a8f` | Authored against curriculum main `1db5509` and runtime baseline `d9fc16b`. |
 | 2 | Independent implementation review | — | **`CASE12_INDEPENDENT_REVIEW_REMEDIATION_REQUIRED`** — did **not** pass; returned under PMO rulings A to D as findings R0 to R8. |
 | 3 | Bounded remediation | `aecf17b` | Closed R0 to R8. Correction only; the case architecture was unchanged. |
-| 4 | Independent remediation verification | — | **Not a clean pass** — one remaining major defect: Teacher p7's strand-navigation table gave stale learner page references in both columns. |
+| 4 | Independent remediation verification | — | **`CASE12_REMEDIATION_INDEPENDENT_VERIFICATION_FAILED`** — not a clean pass; one remaining major defect: Teacher p7's strand-navigation table gave stale learner page references in both columns. |
 | 5 | Teacher page-reference micro-remediation | `cdfb74b` | Corrected all eight references and added a guard that derives each strand's page from the authored learner structure, per edition independently. |
 | 6 | Independent Teacher-reference verification | — | **PASS** — **`CASE12_TEACHER_REFERENCE_INDEPENDENT_VERIFICATION_PASS`** against `cdfb74b`. |
 | 7 | Owner visual defect report | — | **`CASE12-OWNER-VISUAL-01`** — the printable page sat against the left edge of the editor preview workspace while every released HHH case centres it. |
@@ -563,15 +563,19 @@ first remediation.**
 | 13 | Final independent verification | — | **PASS** — **`CASE12_FINAL_OWNER_READINESS_INDEPENDENT_VERIFICATION_PASS`** against `5d3d8fe`. |
 | 14 | Owner review, on screen and in print | — | **PASS** — `All approved including printing.` |
 
-**Four independent reviews returned an exact disposition string**, and all four are recorded
-verbatim in the table above and in the approval record:
-`CASE12_INDEPENDENT_REVIEW_REMEDIATION_REQUIRED` (stage 2), `CASE12_TEACHER_REFERENCE_INDEPENDENT_VERIFICATION_PASS` (stage 6),
-`CASE12_CORRECT_GEOMETRY_RECOMPOSITION_INDEPENDENT_REVIEW_PASS` (stage 11) and `CASE12_FINAL_OWNER_READINESS_INDEPENDENT_VERIFICATION_PASS` (stage 13). Stage 7 additionally carries the recorded defect
-identifier `CASE12-OWNER-VISUAL-01`. These are the exact strings the reviews returned, not
-reconstructed or inferred labels. **Stage 4 is the one independent gate with no exact token in the
-available record** — it did not return a clean pass, and its outcome is recorded as the disposition
-it was rather than as an invented token. No post-owner independent review was commissioned and none
-is claimed.
+**Five independent gates, five exact disposition strings** — all recorded verbatim in the table
+above and in the approval record: `CASE12_INDEPENDENT_REVIEW_REMEDIATION_REQUIRED` (stage 2), `CASE12_REMEDIATION_INDEPENDENT_VERIFICATION_FAILED` (stage 4), `CASE12_TEACHER_REFERENCE_INDEPENDENT_VERIFICATION_PASS` (stage 6), `CASE12_CORRECT_GEOMETRY_RECOMPOSITION_INDEPENDENT_REVIEW_PASS`
+(stage 11) and `CASE12_FINAL_OWNER_READINESS_INDEPENDENT_VERIFICATION_PASS` (stage 13). These are the exact strings the reviews returned, not
+reconstructed or inferred labels. Stage 7's `CASE12-OWNER-VISUAL-01` is an **owner-reported defect
+identifier, not an independent review disposition**, and is deliberately kept out of that set.
+
+**Two of the five are failures, and they stay failures.** Stage 4 is not rewritten as a pass: the
+bounded remediation `aecf17b` closed R0 to R8, its independent verification found the remaining
+Teacher-page-reference MAJOR and returned `CASE12_REMEDIATION_INDEPENDENT_VERIFICATION_FAILED`, and **that failure is what caused** the
+Teacher-reference micro-remediation `cdfb74b`, which then earned `CASE12_TEACHER_REFERENCE_INDEPENDENT_VERIFICATION_PASS`. Failure → remediation →
+later PASS, in that order. Earlier drafts of this release stated that Stage 4 had no exact token in
+the available record; that was false, and the token has been restored from the original
+independent-review report. No post-owner independent review was commissioned and none is claimed.
 
 **Three of the four defect classes were invisible to every validator in the repository at the time.**
 The stale cross-role page references, the left-aligned preview workspace and the doubled printable
@@ -585,7 +589,7 @@ Measured at the release state on the validation machine, not assumed.
 
 | Validator | Result |
 | --- | --- |
-| `apps/curriculum-editor/tests/validate_hhh_case12_the_living_record.py` | **PASS 561/561**, including 78 mutation controls (156 assertions: each protection asserted to hold on the real package and to fail on its own deliberate defect). The owner-approved printable baseline measured 363/363 and the release-conversion candidate 540/540; the increase is entirely release-state and release-truthfulness coverage, and no assertion was removed |
+| `apps/curriculum-editor/tests/validate_hhh_case12_the_living_record.py` | **PASS 594/594**, including 84 mutation controls (168 assertions: each protection asserted to hold on the real package and to fail on its own deliberate defect). See *Scoped-validator measurements* below for what each earlier figure was measured at, and for the assertion names that were retired |
 | `apps/curriculum-editor/tests/validate_static.py --skip-mutation-tests` | **PASS 833/833** — unchanged from the owner-approved printable baseline, with an identical assertion-name set. This case was already chained into the static suite by the original candidate, so release conversion gained, lost and changed no static assertion |
 | `shared/validation/validate_release_integrity.py` | **PASS 1051/1051** across 27 registered cases, all **27 fully certified**. Pre-conversion: 1021/1021 with 26 of 27 certified — Case 12 was then an uncertified `DRAFT`, and certifying it is what this release does |
 | `shared/validation/validate_canonical_case_structure.py` | **PASS**, 27 cases, zero failures, 124 commit references checked (121 before; the increase is this release's own pins), 25 artifact recoveries, 25 artifact hashes, 15 prior-approved-release entries |
@@ -599,6 +603,42 @@ Measured at the release state on the validation machine, not assumed.
 | `apps/curriculum-editor/tests/run_pdf_tests.py` | **PASS 652/652**, assertion-name set identical to the baseline; Case 12 measures Student 12, Teacher 7, Answer Key 5, Accessible 12 at Letter with no trailing or blank page. **Engineering parity measurement only** — the PDFs are noncanonical, uncommitted, and did not stand in for the owner's print gate |
 | Release-history schema | **PASS** — `history/release-v0.1.json` validates against `shared/implementation/case-release-history.schema.v1.json` with zero errors and no undeclared field, asserted directly by this case's scoped validator because the static suite's generic schema loop is still SSS-bound |
 | `git diff --check` | clean across the whole release line |
+
+### Scoped-validator measurements
+
+Each figure below names the commit it is reproducible at, because the release line has three
+commits and only one of them produces each number.
+
+| Measured at | Scoped validator |
+| --- | --- |
+| `2457a8f` original candidate | 294/294 |
+| `aecf17b` bounded remediation | 328/328 |
+| `cdfb74b` Teacher-reference micro-remediation | 353/353 |
+| `8d0ac09` centring correction | 354/354 |
+| `fb562e6` correct-geometry recomposition | 361/361 |
+| `5d3d8fe` owner-approved printable baseline | 363/363 |
+| `329fd82` release conversion | **not reproducible** — at this commit the release record still carries its unresolved pin placeholders and the provisional `acceptedValidation` stub, so the validator cannot complete the release-record contract (it raises `KeyError` on an `acceptedValidation` entry the stub does not yet hold). Reproduced in a throwaway worktree at `329fd82`, not assumed. `329fd82` is the certified-source commit; it is **not** a validated 540/540 candidate |
+| `b55e76e` pin resolution | **540/540** — the first commit at which the full release-state contract is measurable |
+| `1336f6f` disposition-provenance correction | 561/561 |
+| current tip | **594/594** |
+
+**Five candidate-lifecycle assertion NAMES were retired and replaced**, and saying otherwise
+would be imprecise. They were `the candidate is unreleased in the package`, `…in the task
+registry`, `…in the shared registry`, `no history directory, release record or approval record
+exists`, and `no owner review, print pass or certified byte set is claimed anywhere`. Each has a
+released-state counterpart that asserts the same gate in the other direction — `the release is
+recorded in the package` / `…in the task registry` / `…in the shared registry`, `the history
+directory holds exactly the release record and the approval record` together with `exactly one
+Case 12 release record exists in the tree`, and the whole release-record certification block.
+Later passes retired a further handful of names as their subjects grew: `the one recorded
+independent disposition survives in both records exactly` and `the four recorded dispositions are
+preserved and none is denied` became five-disposition assertions once the fifth string was
+restored.
+
+**No instructional protection was removed at any step.** The semantic, strand-navigation,
+source-status band, fossil-versus-inference, Capstone-firewall, CER, Accessible-parity, figure,
+real-science-estate, optional-evidence, Answer-Key and grading guards all survive at their
+baseline counts. The growth from 363 to 594 is release-state and release-truthfulness coverage.
 
 Regression against released units, re-run after release conversion: Case 07 **PASS 671/671**, Case 08
 **PASS 919/919**, Case 09 **PASS 1066/1066**, Case 10 **PASS 1602/1602**, Case 11 **PASS 706/706** —

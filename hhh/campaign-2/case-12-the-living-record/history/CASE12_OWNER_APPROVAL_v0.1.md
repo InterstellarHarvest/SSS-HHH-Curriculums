@@ -130,7 +130,7 @@ the first remediation.**
 | 1 | Original implementation candidate | `2457a8f21cdcdbc81c56c324ba71143ad4817d75` | Authored against curriculum main `1db5509` and runtime baseline `d9fc16b`. |
 | 2 | Independent implementation review | — | **`CASE12_INDEPENDENT_REVIEW_REMEDIATION_REQUIRED`.** Did **not** pass. Returned under PMO rulings A to D as findings R0 to R8. |
 | 3 | Bounded remediation | `aecf17b95bb35473256b09587ef448af9a2a4444` | Closed R0 to R8. Correction only: the eight-task design, the six-part finding, `CER_NOT_USED`, the seven-band architecture, the four figures, the Capstone firewall and the `d9fc16b` provenance were unchanged. |
-| 4 | Independent remediation verification | — | **Did not return a clean PASS.** It confirmed R0 to R8 closed but found **one remaining major defect**: Teacher Guide p7's strand-navigation table gave stale learner page references in **both** learner columns. |
+| 4 | Independent remediation verification | — | **`CASE12_REMEDIATION_INDEPENDENT_VERIFICATION_FAILED`.** Did **not** return a clean PASS. It confirmed R0 to R8 closed but found **one remaining major defect**: Teacher Guide p7's strand-navigation table gave stale learner page references in **both** learner columns. |
 | 5 | Teacher page-reference micro-remediation | `cdfb74b356f732be1eea225805adb68e9a9188af` | Corrected all eight strand references and added a structural guard that derives each strand's page from the authored learner structure, per edition independently, rather than restating the table. |
 | 6 | Independent Teacher-reference verification | — | **PASS** — **`CASE12_TEACHER_REFERENCE_INDEPENDENT_VERIFICATION_PASS`** against `cdfb74b`. |
 | 7 | Owner visual defect report | — | **`CASE12-OWNER-VISUAL-01`.** The owner reported that Case 12's printable page sat against the left edge of the Curriculum Editor preview workspace while every released HHH case centres it. |
@@ -142,25 +142,37 @@ the first remediation.**
 | 13 | Final independent verification | — | **PASS** — **`CASE12_FINAL_OWNER_READINESS_INDEPENDENT_VERIFICATION_PASS`** against `5d3d8fe`. |
 | 14 | Owner review, on screen and in print | — | **PASS** — `All approved including printing.` |
 
-**Disposition tokens.** Four independent reviews returned an exact disposition string, and
-all four are recorded verbatim above:
+**Disposition tokens.** **Five independent gates, five exact disposition strings.** Every
+one of them is recorded verbatim above:
 
-| Stage | Disposition string |
-| --- | --- |
-| 2 · Independent implementation review | `CASE12_INDEPENDENT_REVIEW_REMEDIATION_REQUIRED` |
-| 6 · Independent Teacher-reference verification | `CASE12_TEACHER_REFERENCE_INDEPENDENT_VERIFICATION_PASS` |
-| 11 · Independent recomposition verification | `CASE12_CORRECT_GEOMETRY_RECOMPOSITION_INDEPENDENT_REVIEW_PASS` |
-| 13 · Final independent verification | `CASE12_FINAL_OWNER_READINESS_INDEPENDENT_VERIFICATION_PASS` |
+| Stage | Disposition string | Returned against |
+| --- | --- | --- |
+| 2 · Independent implementation review | `CASE12_INDEPENDENT_REVIEW_REMEDIATION_REQUIRED` | `2457a8f` |
+| 4 · Independent remediation verification | `CASE12_REMEDIATION_INDEPENDENT_VERIFICATION_FAILED` | `aecf17b` |
+| 6 · Independent Teacher-reference verification | `CASE12_TEACHER_REFERENCE_INDEPENDENT_VERIFICATION_PASS` | `cdfb74b` |
+| 11 · Independent recomposition verification | `CASE12_CORRECT_GEOMETRY_RECOMPOSITION_INDEPENDENT_REVIEW_PASS` | `fb562e6` |
+| 13 · Final independent verification | `CASE12_FINAL_OWNER_READINESS_INDEPENDENT_VERIFICATION_PASS` | `5d3d8fe` |
 
-Stage 7 additionally carries a recorded defect identifier, `CASE12-OWNER-VISUAL-01`.
+Stage 7 additionally carries a recorded defect identifier, `CASE12-OWNER-VISUAL-01`. That is an
+**owner-reported defect identifier, not an independent review disposition**, and it is deliberately
+kept out of the disposition set above rather than added to it for symmetry.
 
 These are the **exact strings the respective reviews returned**. They are not reconstructed,
 inferred or newly composed labels.
 
-**Stage 4 is the one independent gate with no exact token in the available record.** The
-verification of `aecf17b` did not return a clean pass and its outcome is recorded as the
-disposition it was — one remaining major defect — rather than as a token string. **No token
-phrase is invented for it, and none is invented for symmetry with the four that exist.**
+**Two of the five are failures, and they stay failures.** `CASE12_INDEPENDENT_REVIEW_REMEDIATION_REQUIRED` on the original candidate and
+`CASE12_REMEDIATION_INDEPENDENT_VERIFICATION_FAILED` on the first remediation are both recorded as what they were. Stage 4 in particular is
+**not** rewritten as a pass: the bounded remediation `aecf17b` closed R0 to R8, its independent
+verification found the remaining Teacher-page-reference MAJOR and returned `CASE12_REMEDIATION_INDEPENDENT_VERIFICATION_FAILED`, and **that
+failure is what caused** the Teacher-reference micro-remediation `cdfb74b`, which then earned
+`CASE12_TEACHER_REFERENCE_INDEPENDENT_VERIFICATION_PASS`. The chronology is failure → remediation → later PASS, in that order.
+
+**A correction of this record's own history.** Earlier drafts of this release denied that Stage 4
+had returned a disposition string at all. That denial was false: `CASE12_REMEDIATION_INDEPENDENT_VERIFICATION_FAILED`
+was the review's terminal verdict, and the final independent release reviewer recovered it from
+the original independent-review report. The absence of a disposition string from a working
+context is not evidence that none was recorded — it is a positive historical claim, and no
+Case 12 surface makes it any more.
 
 **The original candidate did not pass.** `2457a8f` was returned requiring remediation.
 Nothing in this release may be read as a claim that it passed its independent review.
