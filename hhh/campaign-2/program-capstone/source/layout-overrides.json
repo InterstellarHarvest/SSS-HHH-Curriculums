@@ -172,8 +172,8 @@
       "pageId": "accessible-source-15",
       "taskId": 7,
       "label": "Accessible Task 7 one rule for an archive facing an unsettleable question",
-      "minPx": 56,
-      "maxPx": 320
+      "minPx": 84,
+      "maxPx": 400
     },
     {
       "id": "HHH-C2-CAPSTONE:accessible:t7:a7-protects",
@@ -181,7 +181,7 @@
       "pageId": "accessible-source-15",
       "taskId": 7,
       "label": "Accessible Task 7 what the rule protects",
-      "minPx": 56,
+      "minPx": 64,
       "maxPx": 320
     },
     {
@@ -190,8 +190,8 @@
       "pageId": "accessible-source-15",
       "taskId": 7,
       "label": "Accessible Task 7 what the rule costs",
-      "minPx": 56,
-      "maxPx": 320
+      "minPx": 72,
+      "maxPx": 360
     },
     {
       "id": "HHH-C2-CAPSTONE:accessible:t7:a7-failure",
@@ -199,8 +199,8 @@
       "pageId": "accessible-source-15",
       "taskId": 7,
       "label": "Accessible Task 7 how a future reader would know the rule had failed",
-      "minPx": 56,
-      "maxPx": 320
+      "minPx": 84,
+      "maxPx": 400
     }
   ],
   "lockedAreas": [
@@ -505,8 +505,8 @@
         "pageId": "student-source-12",
         "taskId": 7,
         "label": "Task 7 one rule for an archive facing an unsettleable question",
-        "minPx": 48,
-        "maxPx": 320
+        "minPx": 76,
+        "maxPx": 400
       },
       {
         "id": "HHH-C2-CAPSTONE:student:t7:t7-protects",
@@ -514,7 +514,7 @@
         "pageId": "student-source-12",
         "taskId": 7,
         "label": "Task 7 what the rule protects",
-        "minPx": 48,
+        "minPx": 60,
         "maxPx": 320
       },
       {
@@ -523,8 +523,8 @@
         "pageId": "student-source-12",
         "taskId": 7,
         "label": "Task 7 what the rule costs",
-        "minPx": 48,
-        "maxPx": 320
+        "minPx": 64,
+        "maxPx": 360
       },
       {
         "id": "HHH-C2-CAPSTONE:student:t7:t7-failure",
@@ -532,8 +532,8 @@
         "pageId": "student-source-12",
         "taskId": 7,
         "label": "Task 7 how a future reader would know the rule had failed",
-        "minPx": 48,
-        "maxPx": 320
+        "minPx": 76,
+        "maxPx": 400
       }
     ],
     "lockedAreas": [

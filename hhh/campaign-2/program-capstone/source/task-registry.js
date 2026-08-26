@@ -332,7 +332,7 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
       "title": "The Audit",
       "role": "METHOD",
       "established": "Of two competing reports, the pristine one — complete, professional, internally coherent — was the false one. Authenticity is decided by provenance, transmission and corroboration, not by how finished a document looks.",
-      "contributes": "the audit method every row below is tested with. The forger’s signature style is perfection."
+      "contributes": "The audit method every row below is tested with: a flawless finish is a reason to look closer, never a test of authenticity; provenance and independent corroboration do the evidentiary work."
     },
     {
       "id": "case08",
@@ -836,14 +836,16 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
     ],
     "exemptions": [
       "Teacher misconception rows, which must state a misconception in order to redirect it",
-      "Answer Key do-not-credit guidance, which must state the refused answer in order to refuse it",
-      "Student and Accessible prompts that quote a classmate's error in order to have it corrected"
+      "Any single element that genuinely has to quote a refused answer, marked with data-semantic-exemption on that element alone"
+    ],
+    "notExempt": [
+      "Answer Key do-not-credit and acceptable-variation notes. The .key-note class is NOT exempt: it is the Answer Key's ordinary note class, so exempting it wholesale would leave every ordinary key-note unscanned. These notes are scanned and pass on their own terms, because the closed classes require an affirmative and unnegated predicate and this guidance is negated."
     ],
     "structuralExemptSelectors": [
       "[data-semantic-exemption]",
-      ".misconception-table",
-      ".key-note"
-    ]
+      ".misconception-table"
+    ],
+    "perElementExemptionRule": "The exemption is carried by the element that needs it, never by a class or a parent container. No element of this package currently carries it."
   },
   "standards": {
     "directlyAssessed": [

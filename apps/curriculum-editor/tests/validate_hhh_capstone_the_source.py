@@ -281,14 +281,32 @@ CONCEPTS = {
 
 
 def _exempt(node) -> bool:
+    """Whether this node sits inside a declared semantic exemption.
+
+    ``.key-note`` was previously exempt as a whole class. That was too broad: it
+    is the Answer Key's ordinary note class, used for acceptable-variation and
+    scoring guidance as well as for do-not-credit examples, so exempting it wholesale
+    left every ordinary key-note unscanned. The exemption is now carried by the
+    element that needs it — ``data-semantic-exemption`` — and by the one
+    purpose-built container whose entire function is to state misconceptions in
+    order to redirect them. No element of this package currently needs the
+    per-element marker: the closed classes require an affirmative and unnegated
+    predicate, and every real do-not-credit note is negated, so all of them are
+    scanned and all of them pass.
+    """
     for ancestor in [node, *node.parents]:
         if getattr(ancestor, "get", None) and (
                 ancestor.get("data-semantic-exemption")
                 or ancestor.get("data-fictional-data")
-                or "misconception-table" in (ancestor.get("class") or [])
-                or "key-note" in (ancestor.get("class") or [])):
+                or "misconception-table" in (ancestor.get("class") or [])):
             return True
     return False
+
+
+def key_notes(soup):
+    """Every Answer Key note the semantic scan is now required to reach."""
+    return [n for n in soup.select('section.page[data-role="answer"] .key-note')
+            if not _exempt(n)]
 
 
 def semantic_hits(soup, roles=ALL_ROLES):
@@ -353,6 +371,23 @@ def p_decision_control_is_neutral_and_recordable(soup, registry, package):
         if len(classes) != 1 or len(set(marks)) != 3:
             return False
     return True
+
+
+def p_ordinary_key_notes_are_scanned(soup, registry, package):
+    """Ordinary Answer Key notes must be inside the semantic scan, not outside it.
+
+    This is the positive half of the narrowed exemption: the do-not-credit and
+    acceptable-variation guidance is real content that the preferred-outcome class
+    has to be able to read, and it passes on its own terms rather than by being
+    excused.
+    """
+    scanned = key_notes(soup)
+    if len(scanned) < 12:
+        return False
+    text = normalise(" ".join(n.get_text(" ", strip=True) for n in scanned)).lower()
+    if "do not credit" not in text or "acceptable variation" not in text:
+        return False
+    return not semantic_hits(soup, roles=("answer",))
 
 
 def p_answer_key_carries_three_full_credit_models(soup, registry, package):
@@ -913,6 +948,8 @@ def main() -> int:
         ("all three runtime archive entries appear in every role", p_three_entries_present_in_every_role),
         ("the decision control is drawn identically and is persistently recordable",
          p_decision_control_is_neutral_and_recordable),
+        ("ordinary Answer Key notes are inside the semantic scan and pass on their own terms",
+         p_ordinary_key_notes_are_scanned),
         ("the Answer Key carries three full-credit models, one per entry",
          p_answer_key_carries_three_full_credit_models),
         ("the Answer Key states that no entry is keyed and none is preferred",
@@ -1004,6 +1041,21 @@ def main() -> int:
         ("keying one archive entry as correct is detectable", p_no_semantic_collapse,
          mutated_soup(lambda c: inject(c, "teacher",
                                        "<p>THE RECORD, NOT THE VERDICT is the correct answer here.</p>"))),
+        # N-03 controls. The first proves the narrowed exemption closed the hole:
+        # a preferred-outcome assertion inside an ORDINARY key-note is now caught.
+        # The second proves the per-element mechanism still works, so a note that
+        # genuinely has to quote a refused answer can be marked without reopening
+        # the class-wide exemption.
+        ("a preferred-outcome assertion inside an ordinary key-note is detectable",
+         p_no_semantic_collapse,
+         mutated_soup(lambda c: inject(
+             c, "answer",
+             '<p class="key-note">THE CHAIN MUST HOLD is the correct answer here.</p>'))),
+        ("an ordinary key-note carrying a preferred outcome is caught by the key-note scan",
+         p_ordinary_key_notes_are_scanned,
+         mutated_soup(lambda c: inject(
+             c, "answer",
+             '<p class="key-note">THE CHAIN MUST HOLD is the correct answer here.</p>'))),
         ("caricaturing the Study is detectable", p_no_semantic_collapse,
          mutated_soup(lambda c: inject(c, "teacher", "<p>The Study are simply villains.</p>"))),
         ("treating the charter as proof of the thesis is detectable", p_no_semantic_collapse,
@@ -1126,6 +1178,20 @@ def main() -> int:
          mutated_soup(lambda c: [n.decompose() for n in c.select(
              'section.page[data-role="accessible"] .fairness-test')])),
     ]
+    # Positive control for the per-element exemption: the same offending text,
+    # inside an element that declares data-semantic-exemption, is deliberately NOT
+    # flagged. This is what a legitimate quoted or do-not-credit example would use.
+    exempted = mutated_soup(lambda c: inject(
+        c, "answer",
+        '<p class="key-note" data-semantic-exemption="quoted-refused-answer">'
+        'THE CHAIN MUST HOLD is the correct answer here.</p>'))
+    results.check("the per-element semantic exemption still excuses a genuinely quoted "
+                  "refused answer", p_no_semantic_collapse(exempted, registry, package),
+                  "data-semantic-exemption")
+    results.check("an exempted note is excluded from the ordinary key-note scan",
+                  p_ordinary_key_notes_are_scanned(exempted, registry, package),
+                  "data-semantic-exemption")
+
     for name, predicate, clone in mutations:
         results.check(f"mutation control holds on the real package: {name}",
                       predicate(soup, registry, package), name)
