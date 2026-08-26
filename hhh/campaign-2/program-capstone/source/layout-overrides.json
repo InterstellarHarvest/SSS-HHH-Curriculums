@@ -1,0 +1,719 @@
+{
+  "schemaVersion": 1,
+  "caseId": "HHH-C2-CAPSTONE",
+  "edition": "accessible",
+  "stepPx": 4,
+  "areas": [
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t2:a2-weak-link",
+      "persistId": "a2-weak-link",
+      "pageId": "accessible-source-05",
+      "taskId": 2,
+      "label": "Accessible Task 2 which link the chain cannot lose",
+      "minPx": 64,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t2:a2-not-proved",
+      "persistId": "a2-not-proved",
+      "pageId": "accessible-source-05",
+      "taskId": 2,
+      "label": "Accessible Task 2 what the provenance chain does not prove",
+      "minPx": 64,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t3:a3-method",
+      "persistId": "a3-method",
+      "pageId": "accessible-source-08",
+      "taskId": 3,
+      "label": "Accessible Task 3 what Case 07 contributes",
+      "minPx": 64,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t4:a4-premise",
+      "persistId": "a4-premise",
+      "pageId": "accessible-source-09",
+      "taskId": 4,
+      "label": "Accessible Task 4 the factual premise of the ARS thesis",
+      "minPx": 56,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t4:a4-prediction",
+      "persistId": "a4-prediction",
+      "pageId": "accessible-source-09",
+      "taskId": 4,
+      "label": "Accessible Task 4 the prediction the ARS thesis makes",
+      "minPx": 56,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t4:a4-thesis-value",
+      "persistId": "a4-thesis-value",
+      "pageId": "accessible-source-09",
+      "taskId": 4,
+      "label": "Accessible Task 4 the value the ARS thesis appeals to",
+      "minPx": 56,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t4:a4-counter-evidence",
+      "persistId": "a4-counter-evidence",
+      "pageId": "accessible-source-09",
+      "taskId": 4,
+      "label": "Accessible Task 4 the strongest evidence against the ARS thesis",
+      "minPx": 56,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t4:a4-counter-limit",
+      "persistId": "a4-counter-limit",
+      "pageId": "accessible-source-09",
+      "taskId": 4,
+      "label": "Accessible Task 4 what the ARS case cannot show",
+      "minPx": 56,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t4:a4-counter-value",
+      "persistId": "a4-counter-value",
+      "pageId": "accessible-source-09",
+      "taskId": 4,
+      "label": "Accessible Task 4 the value the countercase appeals to",
+      "minPx": 56,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t4:a4-fair-sentence",
+      "persistId": "a4-fair-sentence",
+      "pageId": "accessible-source-10",
+      "taskId": 4,
+      "label": "Accessible Task 4 the ARS thesis in one sentence its own supporters would accept",
+      "minPx": 64,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t5:a5-uncertainty",
+      "persistId": "a5-uncertainty",
+      "pageId": "accessible-source-12",
+      "taskId": 5,
+      "label": "Accessible Task 5 what would move one uncertainty into evidence",
+      "minPx": 64,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t5:a5-value-defence",
+      "persistId": "a5-value-defence",
+      "pageId": "accessible-source-12",
+      "taskId": 5,
+      "label": "Accessible Task 5 why the value lane is not merely opinion",
+      "minPx": 64,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t6:a6-obligation-a",
+      "persistId": "a6-obligation-a",
+      "pageId": "accessible-source-13",
+      "taskId": 6,
+      "label": "Accessible Task 6 obligation A Establish the source",
+      "minPx": 88,
+      "maxPx": 400
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t6:a6-obligation-b",
+      "persistId": "a6-obligation-b",
+      "pageId": "accessible-source-13",
+      "taskId": 6,
+      "label": "Accessible Task 6 obligation B Audit the Campaign 2 record",
+      "minPx": 88,
+      "maxPx": 400
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t6:a6-obligation-c",
+      "persistId": "a6-obligation-c",
+      "pageId": "accessible-source-13",
+      "taskId": 6,
+      "label": "Accessible Task 6 obligation C Represent the ARS thesis fairly",
+      "minPx": 88,
+      "maxPx": 400
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t6:a6-obligation-d",
+      "persistId": "a6-obligation-d",
+      "pageId": "accessible-source-14",
+      "taskId": 6,
+      "label": "Accessible Task 6 obligation D Represent the strongest countercase fairly",
+      "minPx": 88,
+      "maxPx": 400
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t6:a6-obligation-e",
+      "persistId": "a6-obligation-e",
+      "pageId": "accessible-source-14",
+      "taskId": 6,
+      "label": "Accessible Task 6 obligation E State what the evidence cannot settle",
+      "minPx": 88,
+      "maxPx": 400
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t6:a6-obligation-f",
+      "persistId": "a6-obligation-f",
+      "pageId": "accessible-source-15",
+      "taskId": 6,
+      "label": "Accessible Task 6 obligation F justify the final archive entry",
+      "minPx": 132,
+      "maxPx": 560
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t7:a7-rule",
+      "persistId": "a7-rule",
+      "pageId": "accessible-source-15",
+      "taskId": 7,
+      "label": "Accessible Task 7 one rule for an archive facing an unsettleable question",
+      "minPx": 56,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t7:a7-protects",
+      "persistId": "a7-protects",
+      "pageId": "accessible-source-15",
+      "taskId": 7,
+      "label": "Accessible Task 7 what the rule protects",
+      "minPx": 56,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t7:a7-costs",
+      "persistId": "a7-costs",
+      "pageId": "accessible-source-15",
+      "taskId": 7,
+      "label": "Accessible Task 7 what the rule costs",
+      "minPx": 56,
+      "maxPx": 320
+    },
+    {
+      "id": "HHH-C2-CAPSTONE:accessible:t7:a7-failure",
+      "persistId": "a7-failure",
+      "pageId": "accessible-source-15",
+      "taskId": 7,
+      "label": "Accessible Task 7 how a future reader would know the rule had failed",
+      "minPx": 56,
+      "maxPx": 320
+    }
+  ],
+  "lockedAreas": [
+    {
+      "persistId": "accessible-name",
+      "reason": "identity"
+    },
+    {
+      "persistId": "accessible-date",
+      "reason": "identity"
+    },
+    {
+      "persistId": "accessible-class",
+      "reason": "identity"
+    },
+    {
+      "persistId": "a1-term-1",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-2",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-3",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-4",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-5",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-6",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-7",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a1-term-8",
+      "reason": "single-line"
+    },
+    {
+      "persistId": "a2-est-2",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a2-est-3",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a2-est-4",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a2-est-5",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a3-lim-2",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a3-lim-3",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a3-lim-4",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a3-con-4",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a3-lim-5",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a3-con-5",
+      "reason": "table-cell"
+    },
+    {
+      "persistId": "a5-l2",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a5-l3",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a5-l4",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a5-l5",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a5-l7",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a5-l8",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a5-l9",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a5-l10",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a6-choice-end",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a6-choice-hold",
+      "reason": "classification"
+    },
+    {
+      "persistId": "a6-choice-record",
+      "reason": "classification"
+    }
+  ],
+  "overrides": {},
+  "student": {
+    "edition": "student",
+    "areas": [
+      {
+        "id": "HHH-C2-CAPSTONE:student:t2:t2-weak-link",
+        "persistId": "t2-weak-link",
+        "pageId": "student-source-05",
+        "taskId": 2,
+        "label": "Task 2 which link the chain cannot lose",
+        "minPx": 60,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t2:t2-not-proved",
+        "persistId": "t2-not-proved",
+        "pageId": "student-source-05",
+        "taskId": 2,
+        "label": "Task 2 what the provenance chain does not prove",
+        "minPx": 60,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t3:t3-method",
+        "persistId": "t3-method",
+        "pageId": "student-source-07",
+        "taskId": 3,
+        "label": "Task 3 what Case 07 contributes",
+        "minPx": 60,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t4:t4-premise",
+        "persistId": "t4-premise",
+        "pageId": "student-source-08",
+        "taskId": 4,
+        "label": "Task 4 the factual premise of the ARS thesis",
+        "minPx": 48,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t4:t4-prediction",
+        "persistId": "t4-prediction",
+        "pageId": "student-source-08",
+        "taskId": 4,
+        "label": "Task 4 the prediction the ARS thesis makes",
+        "minPx": 48,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t4:t4-thesis-value",
+        "persistId": "t4-thesis-value",
+        "pageId": "student-source-08",
+        "taskId": 4,
+        "label": "Task 4 the value the ARS thesis appeals to",
+        "minPx": 48,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t4:t4-counter-evidence",
+        "persistId": "t4-counter-evidence",
+        "pageId": "student-source-08",
+        "taskId": 4,
+        "label": "Task 4 the strongest evidence against the ARS thesis",
+        "minPx": 48,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t4:t4-counter-limit",
+        "persistId": "t4-counter-limit",
+        "pageId": "student-source-08",
+        "taskId": 4,
+        "label": "Task 4 what the ARS case cannot show",
+        "minPx": 48,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t4:t4-counter-value",
+        "persistId": "t4-counter-value",
+        "pageId": "student-source-08",
+        "taskId": 4,
+        "label": "Task 4 the value the countercase appeals to",
+        "minPx": 48,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t4:t4-fair-sentence",
+        "persistId": "t4-fair-sentence",
+        "pageId": "student-source-08",
+        "taskId": 4,
+        "label": "Task 4 the ARS thesis in one sentence its own supporters would accept",
+        "minPx": 60,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t5:t5-uncertainty",
+        "persistId": "t5-uncertainty",
+        "pageId": "student-source-09",
+        "taskId": 5,
+        "label": "Task 5 what would move one uncertainty into evidence",
+        "minPx": 60,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t5:t5-value-defence",
+        "persistId": "t5-value-defence",
+        "pageId": "student-source-09",
+        "taskId": 5,
+        "label": "Task 5 why the value lane is not merely opinion",
+        "minPx": 60,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t6:t6-obligation-a",
+        "persistId": "t6-obligation-a",
+        "pageId": "student-source-10",
+        "taskId": 6,
+        "label": "Task 6 obligation A Establish the source",
+        "minPx": 76,
+        "maxPx": 400
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t6:t6-obligation-b",
+        "persistId": "t6-obligation-b",
+        "pageId": "student-source-10",
+        "taskId": 6,
+        "label": "Task 6 obligation B Audit the Campaign 2 record",
+        "minPx": 76,
+        "maxPx": 400
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t6:t6-obligation-c",
+        "persistId": "t6-obligation-c",
+        "pageId": "student-source-11",
+        "taskId": 6,
+        "label": "Task 6 obligation C Represent the ARS thesis fairly",
+        "minPx": 76,
+        "maxPx": 400
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t6:t6-obligation-d",
+        "persistId": "t6-obligation-d",
+        "pageId": "student-source-11",
+        "taskId": 6,
+        "label": "Task 6 obligation D Represent the strongest countercase fairly",
+        "minPx": 76,
+        "maxPx": 400
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t6:t6-obligation-e",
+        "persistId": "t6-obligation-e",
+        "pageId": "student-source-11",
+        "taskId": 6,
+        "label": "Task 6 obligation E State what the evidence cannot settle",
+        "minPx": 76,
+        "maxPx": 400
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t6:t6-obligation-f",
+        "persistId": "t6-obligation-f",
+        "pageId": "student-source-11",
+        "taskId": 6,
+        "label": "Task 6 obligation F justify the final archive entry",
+        "minPx": 124,
+        "maxPx": 560
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t7:t7-rule",
+        "persistId": "t7-rule",
+        "pageId": "student-source-12",
+        "taskId": 7,
+        "label": "Task 7 one rule for an archive facing an unsettleable question",
+        "minPx": 48,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t7:t7-protects",
+        "persistId": "t7-protects",
+        "pageId": "student-source-12",
+        "taskId": 7,
+        "label": "Task 7 what the rule protects",
+        "minPx": 48,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t7:t7-costs",
+        "persistId": "t7-costs",
+        "pageId": "student-source-12",
+        "taskId": 7,
+        "label": "Task 7 what the rule costs",
+        "minPx": 48,
+        "maxPx": 320
+      },
+      {
+        "id": "HHH-C2-CAPSTONE:student:t7:t7-failure",
+        "persistId": "t7-failure",
+        "pageId": "student-source-12",
+        "taskId": 7,
+        "label": "Task 7 how a future reader would know the rule had failed",
+        "minPx": 48,
+        "maxPx": 320
+      }
+    ],
+    "lockedAreas": [
+      {
+        "persistId": "student-name",
+        "reason": "identity"
+      },
+      {
+        "persistId": "student-date",
+        "reason": "identity"
+      },
+      {
+        "persistId": "student-class",
+        "reason": "identity"
+      },
+      {
+        "persistId": "t1-term-1",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-2",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-3",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-4",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-5",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-6",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-7",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t1-term-8",
+        "reason": "single-line"
+      },
+      {
+        "persistId": "t2-src-1",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t2-est-1",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t2-src-2",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t2-est-2",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t2-src-3",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t2-est-3",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t2-src-4",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t2-est-4",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t2-src-5",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t2-est-5",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-lim-1",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-con-1",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-lim-2",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-con-2",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-lim-3",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-con-3",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-lim-4",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-con-4",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-lim-5",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t3-con-5",
+        "reason": "table-cell"
+      },
+      {
+        "persistId": "t5-l1",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-l2",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-l3",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-l4",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-l5",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-l6",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-l7",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-l8",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-l9",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t5-l10",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t6-choice-end",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t6-choice-hold",
+        "reason": "classification"
+      },
+      {
+        "persistId": "t6-choice-record",
+        "reason": "classification"
+      }
+    ],
+    "overrides": {}
+  }
+}

@@ -1,0 +1,365 @@
+/* ============================================================================
+   HHH Campaign 2 · Program Capstone — The Source
+   Case-specific presentation only. Shared visual and component styles come from
+   the editor shell; this sheet layers the TAA institutional tokens and every
+   class this unit invents.
+
+   Colour never carries meaning on its own. Every source-category distinction is
+   also carried by a printed word; every figure states its own rule in text; and
+   the three archive entries are drawn in identical weight, width and colour so
+   that nothing in the presentation implies a preferred outcome.
+   ========================================================================== */
+
+* { box-sizing: border-box; }
+
+:root {
+  --paper: #ffffff;
+  --ink: #18212b;
+  --muted: #5c6672;
+  --rule: #cfd6dd;
+  --panel: #f5eddd;
+  --panel-light: #fbf6ec;
+  --neutral-field: #f3f5f7;
+  --institution: #8a5a00;
+  --record-cyan: #0b6f82;
+  --accent-dark: #6b4600;
+  --accent-pale: #f8f1e2;
+
+  /* One token pair per source category. The category is printed in words on
+     every card; these only tint the chip and its field. */
+  --status-fictional: #5a5a5a;   --status-fictional-field: #f2f2f2;
+  --status-recap: #4a4a72;       --status-recap-field: #f0f0f6;
+  --status-schematic: #45505c;   --status-schematic-field: #f3f5f7;
+
+  --primary: var(--institution);
+  --secondary: var(--record-cyan);
+  --page-w: 8.5in;
+  --page-h: 11in;
+  --margin-top: .5in; --margin-right: .5in; --margin-bottom: .5in; --margin-left: .5in;
+  --radius: 3px;
+}
+
+html, body { min-height: 100%; margin: 0; background: #dedad3; color: var(--ink); }
+/* .workspace and .page-frame are deliberately not redeclared: the shared editor
+   shell already lays the pages out and positions the frame at the margin insets.
+   Adding padding here would apply every margin twice. */
+.page { width: var(--page-w); height: var(--page-h); background: var(--paper); color: var(--ink); }
+.content { font: 9.35pt/1.23 Arial, Helvetica, sans-serif; }
+/* The Accessible edition is a genuinely lower-density edition, not the Student
+   page reflowed. Larger type and looser leading are the reason it runs longer. */
+.page.accessible .content { font-size: 10.35pt; line-height: 1.34; }
+
+/* The shared protected sheet sizes only .saa-insignia, so HHH sizes its own. */
+.taa-insignia { width: .58in; height: .58in; }
+.continuation-header .taa-insignia { width: .34in; height: .34in; }
+
+/* ── Callouts, the source-architecture notice, the briefing ───────────────── */
+.callout { border: 1.1pt solid var(--institution); background: var(--accent-pale); border-radius: var(--radius); padding: .07in .11in; margin: .06in 0; }
+.callout .label, .status-note .label, .brief-note .label, .verdict-bank .label,
+.decision-bank .label, .fairness-test .label, .key-scoring .label {
+  display: block; font-size: 6.6pt; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--institution); font-weight: 700; margin-bottom: .03in; }
+.callout p { margin: 0; font-size: 9.8pt; }
+
+.status-note { border: .75pt solid var(--rule); border-left: 2.4pt solid var(--institution); background: var(--panel-light); border-radius: var(--radius); padding: .07in .11in; margin: .06in 0; }
+.status-note > p { margin: 0 0 .035in; }
+.report-list { list-style: none; margin: .05in 0; padding: 0; }
+.report-list li { margin: 0 0 .032in; padding-left: .02in; font-size: 8.4pt; line-height: 1.18; }
+.status-rule { margin: .04in 0 0; padding-top: .035in; border-top: .75pt solid var(--rule); font-size: 8.4pt; }
+.brief-note { border: .75pt solid var(--rule); border-left: 2.4pt solid var(--record-cyan); border-radius: var(--radius); background: var(--paper); padding: .07in .11in; margin: .06in 0; }
+.brief-note p { margin: .03in 0; }
+.page.accessible .report-list li, .page.accessible .status-rule { font-size: 9.3pt; }
+
+/* Status chips. Each chip prints its own category name, so hue is decoration. */
+.status-chip { display: inline-block; font-size: 6.5pt; font-weight: 700; letter-spacing: .05em;
+  padding: .012in .05in; border: .75pt solid currentColor; border-radius: 2px; }
+.status-fictional { color: var(--status-fictional); background: var(--status-fictional-field); }
+.status-recap     { color: var(--status-recap);     background: var(--status-recap-field); }
+.status-schematic { color: var(--status-schematic); background: var(--status-schematic-field); }
+
+/* ── Headings, directions, prompts ────────────────────────────────────────── */
+.support-heading { font-size: 9.6pt; color: var(--institution); border-bottom: .75pt solid var(--rule); padding-bottom: .02in; margin: .075in 0 .045in; }
+.page.accessible .support-heading { font-size: 10.4pt; }
+.directions { margin: .04in 0 .06in; }
+.response-label { display: block; margin: .05in 0 .02in; }
+.response-label .part { font-weight: 700; color: var(--institution); }
+.ob-from { display: inline-block; font-size: 6.8pt; letter-spacing: .04em; text-transform: uppercase;
+  font-weight: 700; color: var(--muted); border: .75pt solid var(--rule); border-radius: 2px; padding: 0 .035in; margin-left: .03in; }
+.memo-frame { display: block; font-size: 8.2pt; font-style: italic; color: var(--muted); margin: .015in 0 .02in; }
+.page.accessible .memo-frame { font-size: 9.1pt; }
+/* Separation between two numbered tasks that share a page. It sits on a wrapper,
+   not on the heading, because the shared protected printable components own
+   `.task-heading` spacing with `!important` and no case rule can reach it. */
+.task-block { margin-top: .12in; break-inside: avoid; page-break-inside: avoid; }
+
+/* ── Task 1 glossary and applied statements ──────────────────────────────── */
+.glossary { display: grid; grid-template-columns: 1fr 1fr; gap: .022in .09in; margin: .04in 0 .05in; padding: .05in .07in;
+  border: .75pt solid var(--rule); background: var(--neutral-field); border-radius: var(--radius); }
+.gl-item { font-size: 8.1pt; line-height: 1.18; }
+.gl-item dt { display: inline; font-weight: 700; }
+.gl-item dd { display: inline; margin: 0; }
+.gl-item dt::after { content: " — "; }
+.page.accessible .glossary { grid-template-columns: 1fr; }
+.page.accessible .gl-item { font-size: 9.5pt; line-height: 1.28; }
+.term-list { margin: .04in 0; padding-left: .17in; }
+.term-list li { margin-bottom: .06in; }
+.acc-term-list { margin: .04in 0; padding-left: .17in; }
+.acc-term-item { margin-bottom: .09in; }
+.acc-hint { display: block; font-size: 8.6pt; color: var(--muted); margin-top: .015in; }
+
+/* ── Source cards ────────────────────────────────────────────────────────── */
+.dossier { display: block; }
+.dossier-card { border: .75pt solid var(--rule); border-left: 2.4pt solid var(--institution); border-radius: var(--radius);
+  padding: .06in .09in; margin: .05in 0; background: var(--paper); }
+.dossier-card h3 { font-size: 9.3pt; margin: 0 0 .04in; }
+.page.accessible .dossier-card h3 { font-size: 10.2pt; }
+.dossier-card p { margin: .028in 0; }
+.source-status { display: block; font-size: 6.4pt; font-weight: 700; letter-spacing: .055em; color: var(--institution); margin-top: .012in; }
+.alt-note { font-size: 8.1pt; background: var(--neutral-field); border-left: 1.6pt solid var(--muted); padding: .028in .05in; }
+.fairness-note { font-size: 8.1pt; background: var(--accent-pale); border-left: 1.6pt solid var(--institution); padding: .032in .05in; }
+.page.accessible .alt-note, .page.accessible .fairness-note { font-size: 9.2pt; }
+.terminal-title { display: block; font-size: 6.4pt; font-weight: 700; letter-spacing: .06em; color: var(--muted); margin-top: .04in; }
+.terminal { font: 7.6pt/1.22 "Courier New", Courier, monospace; white-space: pre; background: var(--neutral-field);
+  border: .75pt solid var(--rule); border-radius: 2px; padding: .05in .07in; margin: .02in 0 .03in; overflow: hidden; }
+.page.accessible .terminal { font-size: 8.3pt; }
+
+/* ── Prior-case recap cards ──────────────────────────────────────────────────
+   Drawn deliberately unlike the source cards: a recap is not a source, and the
+   difference is carried by the printed SOURCE STATUS line as well as the frame. */
+.recap-card { border: .75pt dashed var(--status-recap); border-radius: var(--radius); background: var(--neutral-field);
+  padding: .055in .085in; margin: .05in 0; }
+.recap-card h3 { font-size: 9.2pt; margin: 0 0 .04in; }
+.page.accessible .recap-card h3 { font-size: 10.1pt; }
+.recap-card p { margin: .028in 0; }
+.rc-n { display: inline-block; font-size: 6.6pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--status-recap); border: .75pt solid currentColor; border-radius: 2px; padding: 0 .04in; margin-right: .04in; }
+.rc-place { font-size: 7.6pt; font-weight: 400; color: var(--muted); }
+.rc-lab { font-weight: 700; color: var(--institution); }
+.rc-status { font-size: 8.1pt; color: var(--muted); border-top: .75pt solid var(--rule); padding-top: .025in; }
+.page.accessible .rc-status { font-size: 9.1pt; }
+.method-card { border-style: solid; border-left-width: 2.4pt; background: var(--panel-light); }
+
+/* ── Tables ──────────────────────────────────────────────────────────────── */
+.data-table { width: 100%; border-collapse: collapse; margin: .04in 0 .045in; font-size: 8.2pt; }
+.page.accessible .data-table { font-size: 9.2pt; }
+.data-table caption { caption-side: top; text-align: left; font-size: 6.8pt; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--muted); font-weight: 700; padding-bottom: .02in; }
+.data-table th, .data-table td { border: .75pt solid var(--rule); padding: .026in .042in; vertical-align: top; text-align: left; }
+.data-table thead th { background: var(--panel); font-size: 7.6pt; }
+.page.accessible .data-table thead th { font-size: 8.6pt; }
+.data-table tbody th { font-weight: 400; }
+.src-letter { display: inline-block; font-weight: 700; color: var(--institution); min-width: .15in; }
+.src-note { display: block; font-size: 6.4pt; letter-spacing: .04em; color: var(--muted); font-weight: 700; }
+.ln-from { display: block; font-size: 6.4pt; letter-spacing: .04em; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+.page.accessible .ln-from { font-size: 7.4pt; }
+/* A supplied cell and a worked-example row are marked by the printed words
+   "worked example" as well as by the tint, so neither depends on colour. */
+.data-table td.given { background: var(--neutral-field); font-style: italic; }
+.data-table tr.modelled > th[scope="row"] { background: var(--panel-light); }
+.row-note { display: block; font-size: 6.2pt; letter-spacing: .05em; text-transform: uppercase; font-weight: 700; color: var(--institution); font-style: normal; }
+.rubric-table { font-size: 7.4pt; }
+.rubric-table th, .rubric-table td { padding: .03in .04in; }
+.digest-table, .standards-table, .misconception-table { font-size: 7.8pt; }
+.digest-table th, .digest-table td,
+.standards-table th, .standards-table td,
+.misconception-table th, .misconception-table td { padding: .022in .038in; }
+.standards-table .std-code { display: block; font-weight: 700; white-space: nowrap; }
+.chain-table th[scope="col"]:nth-child(1) { width: .85in; }
+.chain-table th[scope="col"]:nth-child(2) { width: .72in; }
+.ledger-matrix th[scope="col"]:nth-child(1) { width: 1.55in; }
+.lane-table th[scope="col"]:nth-child(2) { width: 1.35in; }
+
+/* ── Response areas ──────────────────────────────────────────────────────────
+   Every fill size is set from the response the task actually asks for, never
+   from the space left on the page. */
+.response { border: 1.1pt solid var(--ink); border-radius: var(--radius); background: var(--paper); display: block; margin: .02in 0 .05in; }
+.response.short  { min-height: .52in; }
+.response.medium { min-height: 1.02in; }
+.response.roomy  { min-height: 1.45in; }
+.response.short.fill-precise { min-height: .62in; }
+.inline-response { display: inline-block; min-width: 1.45in; border-bottom: 1.1pt solid var(--ink); }
+.table-response { display: block; min-height: .30in; border: .75pt solid var(--ink); border-radius: 2px; background: var(--paper); }
+.table-response.src-cell { min-height: .26in; }
+.table-response.est-cell { min-height: .40in; }
+.table-response.cl-cell  { min-height: .44in; }
+.table-response.ln-cell  { min-height: .28in; }
+.table-response.dc-cell  { min-height: .26in; width: .40in; }
+/* Every Accessible constructed-response area is at least as tall as its Student
+   counterpart for the same obligation; none is smaller. */
+.page.accessible .response.short  { min-height: .60in; }
+.page.accessible .response.medium { min-height: 1.14in; }
+.page.accessible .response.roomy  { min-height: 1.60in; }
+.page.accessible .response.short.fill-precise { min-height: .70in; }
+.page.accessible .table-response.est-cell { min-height: .48in; }
+.page.accessible .table-response.cl-cell  { min-height: .50in; }
+.page.accessible .table-response.ln-cell  { min-height: .32in; }
+.response:focus, .table-response:focus, .inline-response:focus, .id-field:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+/* ── Figure 1 · the provenance chain ─────────────────────────────────────── */
+.provchain { border: .75pt solid var(--rule); border-radius: var(--radius); padding: .055in .075in; background: var(--paper); }
+.pc-links { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; gap: .03in; }
+.pc-link { flex: 1; border: .75pt solid var(--rule); border-top: 2pt solid var(--institution); border-radius: 2px;
+  padding: .035in .045in; background: var(--neutral-field); display: flex; flex-direction: column; gap: .018in; }
+.pc-stage { font-size: 7pt; font-weight: 700; letter-spacing: .07em; color: var(--institution); }
+.pc-src { font-size: 6.4pt; font-weight: 700; letter-spacing: .05em; color: var(--muted); }
+.pc-adds { font-size: 7.3pt; line-height: 1.16; }
+.pc-arrow { align-self: center; font-size: 9pt; color: var(--institution); font-weight: 700; }
+.pc-rule { margin: .045in 0 0; padding-top: .035in; border-top: .75pt solid var(--rule); font-size: 8.2pt; }
+.page.accessible .pc-adds { font-size: 8.1pt; }
+.page.accessible .pc-rule { font-size: 9pt; }
+
+/* ── Figure 2 · the knowledge chain and where it was cut ─────────────────── */
+.chainspine { border: .75pt solid var(--rule); border-radius: var(--radius); padding: .055in .075in; background: var(--paper); }
+.cs-head { display: block; font-size: 6.8pt; font-weight: 700; letter-spacing: .07em; color: var(--institution); margin-bottom: .03in; }
+.cs-nodes { list-style: none; margin: 0; padding: 0 0 0 .12in; border-left: 2.4pt solid var(--institution); }
+.cs-node { position: relative; padding: .028in 0 .028in .04in; border-bottom: .75pt dotted var(--rule); display: flex; gap: .06in; align-items: baseline; flex-wrap: wrap; }
+.cs-node:last-child { border-bottom: 0; }
+.cs-when { font-size: 7.4pt; font-weight: 700; min-width: 1.6in; }
+.cs-what { font-size: 7.4pt; flex: 1; color: var(--muted); }
+.cs-cut { font-size: 6.8pt; font-weight: 700; letter-spacing: .04em; color: var(--institution); border: .75pt solid currentColor; border-radius: 2px; padding: 0 .035in; }
+.cs-rule { margin: .045in 0 0; padding-top: .035in; border-top: .75pt solid var(--rule); font-size: 8.2pt; }
+.page.accessible .cs-when, .page.accessible .cs-what { font-size: 8.3pt; }
+.page.accessible .cs-rule { font-size: 9pt; }
+
+/* ── Figure 3 · four lanes ────────────────────────────────────────────────── */
+.lanes { border: .75pt solid var(--rule); border-radius: var(--radius); padding: .055in .075in; background: var(--paper); }
+.ln-lanes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .04in; }
+.ln-lane { border: .75pt solid var(--rule); border-top: 2pt solid var(--record-cyan); border-radius: 2px;
+  padding: .035in .045in; background: var(--neutral-field); display: flex; flex-direction: column; gap: .02in; }
+.ln-name { font-size: 7pt; font-weight: 700; letter-spacing: .06em; color: var(--record-cyan); }
+.ln-gloss { font-size: 7.3pt; line-height: 1.16; }
+.ln-move { font-size: 6.9pt; line-height: 1.14; color: var(--muted); border-top: .75pt dotted var(--rule); padding-top: .02in; }
+.ln-rule { margin: .045in 0 0; padding-top: .035in; border-top: .75pt solid var(--rule); font-size: 8.2pt; }
+.page.accessible .ln-lanes { grid-template-columns: repeat(2, 1fr); }
+.page.accessible .ln-gloss, .page.accessible .ln-move { font-size: 8.1pt; }
+.page.accessible .ln-rule { font-size: 9pt; }
+
+/* ── Figure 4 · the competing-values matrix ──────────────────────────────────
+   The three columns are identical in width, weight, border and background.
+   Nothing in this figure marks one of them as preferred, and the printed rule
+   says so, so the neutrality survives grayscale and photocopying. */
+.valmatrix { border: .75pt solid var(--rule); border-radius: var(--radius); padding: .055in .075in; background: var(--paper); }
+.vm-table { font-size: 7.8pt; table-layout: fixed; }
+.page.accessible .vm-table { font-size: 8.6pt; }
+.vm-table th[scope="col"] { width: 1.9in; background: var(--panel); color: var(--ink); text-align: left; }
+.vm-table th[scope="col"]:first-child { width: 1.05in; }
+.vm-table th[scope="row"] { font-weight: 700; background: var(--neutral-field); }
+.vm-rule { margin: .045in 0 0; padding-top: .035in; border-top: .75pt solid var(--rule); font-size: 8.2pt; }
+.page.accessible .vm-rule { font-size: 9pt; }
+
+/* ── Figures generally ───────────────────────────────────────────────────── */
+.figure { margin: .06in 0 .07in; }
+.figure figcaption { font-size: 7.4pt; color: var(--muted); margin-top: .025in; }
+.fig-meta { display: block; font-size: 6.4pt; font-weight: 700; letter-spacing: .05em; color: var(--institution); }
+.page.accessible .figure figcaption { font-size: 8.3pt; }
+
+/* ── Task 4 · the two arguments ──────────────────────────────────────────── */
+.argpair { display: grid; grid-template-columns: 1fr 1fr; gap: .07in; margin: .04in 0; }
+.arg-col { border: .75pt solid var(--rule); border-top: 2pt solid var(--institution); border-radius: var(--radius); padding: .045in .06in; }
+.arg-col h3 { font-size: 8.8pt; margin: 0 0 .03in; color: var(--institution); }
+.page.accessible .argpair { grid-template-columns: 1fr; }
+.page.accessible .arg-col h3 { font-size: 9.8pt; }
+.fairness-test { border: 1.1pt solid var(--institution); background: var(--accent-pale); border-radius: var(--radius); padding: .055in .085in; margin: .05in 0; }
+
+/* ── Task 6 · obligations and the decision control ───────────────────────── */
+.oblig { border-left: 1.6pt solid var(--record-cyan); padding-left: .07in; margin: .055in 0; }
+.decision-bank { border: 1.1pt solid var(--ink); border-radius: var(--radius); padding: .06in .09in; margin: .06in 0; background: var(--paper); }
+.dc-list { list-style: none; margin: .02in 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .05in; }
+.dc-list.dc-detailed { grid-template-columns: 1fr; }
+/* Identical border, background, padding and type for all three. */
+.dc-option { border: .75pt solid var(--ink); border-radius: 2px; padding: .04in .05in; background: var(--paper); display: flex; gap: .05in; align-items: flex-start; }
+.dc-mark { display: flex; flex-direction: column; align-items: center; gap: .012in; }
+.dc-marklab { font-size: 6pt; font-weight: 700; letter-spacing: .05em; color: var(--muted); }
+.dc-copy { flex: 1; display: flex; flex-direction: column; gap: .015in; }
+.dc-label { font-size: 7.6pt; font-weight: 700; letter-spacing: .03em; }
+.dc-sub { font-size: 7.2pt; color: var(--muted); line-height: 1.15; }
+.dc-detail { font-size: 7.4pt; line-height: 1.18; border-top: .75pt dotted var(--rule); padding-top: .02in; }
+.dc-rule { margin: .04in 0 0; padding-top: .03in; border-top: .75pt solid var(--rule); font-size: 7.8pt; }
+.page.accessible .dc-label { font-size: 8.8pt; }
+.page.accessible .dc-sub, .page.accessible .dc-detail, .page.accessible .dc-rule { font-size: 8.6pt; }
+
+/* ── Bounded option banks ────────────────────────────────────────────────── */
+.verdict-bank { border: .75pt solid var(--rule); border-radius: var(--radius); padding: .05in .08in; margin: .04in 0; background: var(--neutral-field); }
+.vb-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .05in; font-size: 7.8pt; }
+.vb-list.vb-four { grid-template-columns: repeat(2, 1fr); }
+.page.accessible .vb-list { font-size: 8.7pt; }
+
+/* ── Teacher components ─────────────────────────────────────────────────── */
+.teacher-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .045in; margin: .04in 0; }
+.teacher-card { border: .75pt solid var(--rule); border-left: 1.6pt solid var(--record-cyan); border-radius: var(--radius); padding: .038in .055in; font-size: 8.1pt; }
+.teacher-card strong:first-child { display: block; color: var(--institution); margin-bottom: .02in; }
+.teacher-card p { margin: .02in 0; }
+.teacher-rule { border-top: .75pt solid var(--rule); padding-top: .035in; margin-top: .05in; font-size: 8.4pt; }
+.procedure { margin: .04in 0; padding-left: .19in; }
+.procedure > li { margin-bottom: .045in; }
+.objective-list { margin: .04in 0; padding-left: .19in; }
+.objective-list > li { margin-bottom: .035in; }
+.check-list { margin: .04in 0; padding-left: .17in; }
+.check-list > li { margin-bottom: .032in; }
+.source-list { margin: .04in 0; padding-left: .19in; }
+.source-list > li { margin-bottom: .04in; font-size: 8.4pt; }
+.src-use { display: block; font-size: 7.2pt; font-weight: 700; color: var(--institution); }
+.task-reference { font-weight: 700; }
+
+/* ── Answer Key components ──────────────────────────────────────────────── */
+.key-note { font-size: 8.2pt; color: var(--muted); border-left: 1.6pt solid var(--rule); padding-left: .07in; margin: .04in 0; }
+.answer-block { border: .75pt solid var(--rule); border-left: 2.4pt solid var(--institution); border-radius: var(--radius); padding: .05in .08in; margin: .04in 0; background: var(--panel-light); }
+.answer-list { margin: .02in 0; padding-left: .19in; }
+.answer-list > li { margin-bottom: .028in; }
+.ans-label { font-weight: 700; color: var(--institution); }
+.key-matrix { background: var(--paper); }
+.key-scoring { border: 1.1pt solid var(--ink); border-radius: var(--radius); padding: .06in .09in; margin: .05in 0; background: var(--neutral-field); }
+.key-scoring p { margin: .028in 0; }
+.key-models { display: grid; gap: .05in; }
+/* The three full-credit models are drawn identically. A key that styled one of
+   them as the model would be a defect in the key. */
+.key-model { border: .75pt solid var(--rule); border-top: 2pt solid var(--institution); border-radius: 2px; padding: .045in .06in; background: var(--paper); }
+.key-model h3 { font-size: 8.4pt; margin: 0 0 .025in; color: var(--institution); }
+.key-model p { margin: 0; font-size: 8.1pt; line-height: 1.22; }
+.task-not-keyed { border-left-color: var(--muted); }
+
+/* ── Grayscale ───────────────────────────────────────────────────────────────
+   Grayscale is a presentation state, not a role. Nothing in this packet depends
+   on hue: every chip prints its category, every figure prints its own rule, a
+   supplied cell prints "worked example", and the three archive entries are drawn
+   identically in every mode. */
+.grayscale .callout,
+.grayscale .status-note,
+.grayscale .brief-note,
+.grayscale .fairness-test,
+.grayscale .fairness-note,
+.grayscale .answer-block,
+.grayscale .key-scoring,
+.grayscale .key-model,
+.grayscale .teacher-card,
+.grayscale .dossier-card,
+.grayscale .recap-card,
+.grayscale .arg-col,
+.grayscale .decision-bank,
+.grayscale .dc-option,
+.grayscale .verdict-bank { border-color: var(--ink); background: var(--paper); }
+.grayscale .status-chip,
+.grayscale .pc-link, .grayscale .ln-lane,
+.grayscale .rc-n, .grayscale .cs-cut,
+.grayscale .data-table td.given,
+.grayscale .data-table tr.modelled > th[scope="row"],
+.grayscale .vm-table th[scope="col"],
+.grayscale .vm-table th[scope="row"],
+.grayscale .data-table thead th { color: var(--ink); background: var(--neutral-field); }
+.grayscale .source-status,
+.grayscale .callout .label, .grayscale .status-note .label,
+.grayscale .support-heading, .grayscale .fig-meta,
+.grayscale .pc-stage, .grayscale .ln-name, .grayscale .cs-head,
+.grayscale .ans-label, .grayscale .rc-lab, .grayscale .row-note,
+.grayscale .src-letter, .grayscale .src-use,
+.grayscale .arg-col h3, .grayscale .key-model h3,
+.grayscale .response-label .part { color: var(--ink); }
+.grayscale .rc-place, .grayscale .rc-status, .grayscale .src-note,
+.grayscale .ln-from, .grayscale .ln-move, .grayscale .dc-sub,
+.grayscale .ob-from, .grayscale .acc-hint, .grayscale .memo-frame { color: var(--muted); }
+
+/* ── Print ───────────────────────────────────────────────────────────────── */
+@media print {
+  .recap-card, .dossier-card, .figure, .oblig, .decision-bank,
+  .arg-col, .key-model, .teacher-card { break-inside: avoid; page-break-inside: avoid; }
+}

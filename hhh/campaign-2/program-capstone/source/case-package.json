@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 2,
+  "id": "HHH-C2-CAPSTONE",
+  "curriculum": "HHH",
+  "instructionalType": "CAPSTONE",
+  "campaign": "campaign-2",
+  "title": "The Source",
+  "subtitle": "Campaign 2 · Program Capstone · the ARS Chamber, 2389 — a fictional deliberation",
+  "location": "The ARS Chamber, Concord space",
+  "version": "0.1",
+  "status": "DRAFT",
+  "approval": {
+    "owner": "Nate / Owner",
+    "status": "OWNER_REVIEW_NOT_STARTED",
+    "printStatus": "NOT_RUN"
+  },
+  "institutionalIdentity": {
+    "id": "TAA",
+    "name": "Temporal Agricultural Archive",
+    "lockupLines": [
+      "Temporal",
+      "Agricultural",
+      "Archive"
+    ],
+    "insigniaSelector": ".taa-insignia"
+  },
+  "documentKey": "HHH-C2-CAPSTONE:v0.1:curriculum-editor-v2",
+  "supportedRoles": [
+    "student",
+    "teacher",
+    "answer",
+    "accessible"
+  ],
+  "defaultRole": "student",
+  "shell": {
+    "version": "1.0",
+    "toolbar": "shared/implementation/editor-shell/v1.0/toolbar.html",
+    "styles": [
+      "shared/implementation/editor-shell/v1.0/curriculum-components.css",
+      "shared/implementation/editor-shell/v1.0/editor-shell.css",
+      "shared/implementation/editor-shell/v1.0/cer.css"
+    ],
+    "icons": "shared/implementation/editor-shell/v1.0/icons.svg"
+  },
+  "content": {
+    "source": "hhh/campaign-2/program-capstone/source/content.html",
+    "format": "html-fragment"
+  },
+  "presentation": {
+    "source": "hhh/campaign-2/program-capstone/source/presentation.css",
+    "isolation": "shadow-dom",
+    "sharedVisualStyles": true,
+    "sharedComponentStyles": true
+  },
+  "taskRegistry": {
+    "source": "hhh/campaign-2/program-capstone/source/task-registry.js",
+    "global": "HHH_CAPSTONE_TASK_REGISTRY",
+    "schemaVersion": 1
+  },
+  "layoutOverrides": {
+    "source": "hhh/campaign-2/program-capstone/source/layout-overrides.json",
+    "schemaVersion": 1
+  },
+  "assets": [
+    {
+      "id": "phosphor-icon-sprite",
+      "type": "image/svg+xml",
+      "source": "shared/implementation/editor-shell/v1.0/icons.svg",
+      "embed": true
+    },
+    {
+      "id": "taa-insignia",
+      "type": "image/svg+xml",
+      "source": "shared/assets/insignia/taa.svg",
+      "selector": ".taa-insignia",
+      "embed": true
+    },
+    {
+      "id": "capstone-source-architecture",
+      "type": "html-css-diagrams",
+      "selector": "[data-source-architecture]",
+      "embed": true
+    },
+    {
+      "id": "capstone-values-boundary",
+      "type": "html-css-diagrams",
+      "selector": "[data-values-boundary]",
+      "embed": true
+    },
+    {
+      "id": "capstone-provenance-chain",
+      "type": "html-css-diagrams",
+      "selector": "[data-provenance-chain]",
+      "embed": true
+    },
+    {
+      "id": "capstone-forgery-ledger",
+      "type": "html-css-diagrams",
+      "selector": "[data-forgery-ledger]",
+      "embed": true
+    },
+    {
+      "id": "capstone-separation-organizer",
+      "type": "html-css-diagrams",
+      "selector": "[data-separation-organizer]",
+      "embed": true
+    },
+    {
+      "id": "capstone-values-matrix",
+      "type": "html-css-diagrams",
+      "selector": "[data-values-matrix]",
+      "embed": true
+    },
+    {
+      "id": "capstone-decision-control",
+      "type": "html-css-diagrams",
+      "selector": "[data-decision-options]",
+      "embed": true
+    },
+    {
+      "id": "capstone-outcome-neutrality",
+      "type": "html-css-diagrams",
+      "selector": "[data-outcome-not-scored]",
+      "embed": true
+    }
+  ],
+  "rolePageStructure": {
+    "student": {
+      "documentRole": "Student Mission",
+      "pageCount": 12
+    },
+    "teacher": {
+      "documentRole": "Teacher Guide",
+      "pageCount": 8
+    },
+    "answer": {
+      "documentRole": "Answer Key",
+      "pageCount": 6
+    },
+    "accessible": {
+      "documentRole": "Accessible Mission",
+      "pageCount": 15
+    }
+  },
+  "outputs": {
+    "complete": "HHH_C2_CAPSTONE_CURRICULUM_EDITOR_v0.1_CUSTOM.html",
+    "student": "HHH_C2_CAPSTONE_STUDENT_MISSION_v0.1_CUSTOM.html",
+    "teacher": "HHH_C2_CAPSTONE_TEACHER_GUIDE_v0.1_CUSTOM.html",
+    "answer": "HHH_C2_CAPSTONE_ANSWER_KEY_v0.1_CUSTOM.html",
+    "accessible": "HHH_C2_CAPSTONE_ACCESSIBLE_MISSION_v0.1_CUSTOM.html"
+  },
+  "defaultToolbarState": {
+    "role": "student",
+    "fillMode": true,
+    "editMode": false,
+    "marginTop": 0.5,
+    "marginRight": 0.5,
+    "marginBottom": 0.5,
+    "marginLeft": 0.5,
+    "density": "normal",
+    "grayscale": false,
+    "guides": false,
+    "boundaries": true
+  },
+  "accessibility": {
+    "language": "en",
+    "documentTitle": "HHH Campaign 2 Program Capstone v0.1 — The Source Curriculum Editor",
+    "loadAnnouncement": "Program Capstone The Source v0.1 curriculum package loaded. Student Mission selected.",
+    "extendedDescriptionSelectors": [
+      ".extended-description",
+      ".alt-support",
+      "figure figcaption"
+    ],
+    "pdfNotice": "Browser PDF export does not guarantee PDF accessibility. Any PDF distributed requires separate accessibility verification."
+  },
+  "sourceHashes": {
+    "content": "8b6c5f15906e660901529c8ebab5b3e3e2d5d14f3cb674c7465ddac86cae817d",
+    "presentation": "651c5d73ce1a37c7313c6e975b4ba20077b178052027c0ff633497604bcd7c1c",
+    "taskRegistry": "896b28177220e39b38ead24632802ad52ed76ca20bce2610278409c725192ce5",
+    "layoutOverrides": "a8c58bef7370c5df42d3870a009930c53f440b3a0c5f1568bafdb20033242cb1"
+  }
+}

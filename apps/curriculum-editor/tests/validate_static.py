@@ -1249,6 +1249,8 @@ def main() -> int:
     results.check("HHH Campaign 2 Case 11 case-scoped two-layer-truth, source-status, competing-record, analogy-boundary, science-qualification and parity checks pass", hhh_case11.returncode == 0, (hhh_case11.stdout + hhh_case11.stderr).strip()[-2000:])
     hhh_case12 = subprocess.run([sys.executable, str(APP / "tests/validate_hhh_case12_the_living_record.py")], cwd=ROOT, text=True, capture_output=True)
     results.check("HHH Campaign 2 Case 12 case-scoped evidence-status, deep-time boundary, network-claim, first-garden boundary, optional-evidence and parity checks pass", hhh_case12.returncode == 0, (hhh_case12.stdout + hhh_case12.stderr).strip()[-2000:])
+    hhh_capstone = subprocess.run([sys.executable, str(APP / "tests/validate_hhh_capstone_the_source.py")], cwd=ROOT, text=True, capture_output=True)
+    results.check("HHH Campaign 2 Program Capstone unit-scoped outcome-neutrality, source-architecture, cross-case recap, no-game route, fair-representation, DRAFT-lifecycle and parity checks pass", hhh_capstone.returncode == 0, (hhh_capstone.stdout + hhh_capstone.stderr).strip()[-2000:])
     case05_campaign2 = subprocess.run([sys.executable, str(APP / "tests/validate_case05_campaign2.py")], cwd=ROOT, text=True, capture_output=True)
     results.check("SSS Campaign 2 Case 05 case-scoped source, clue, figure, dose-precision, and prohibited-claim checks pass", case05_campaign2.returncode == 0, (case05_campaign2.stdout + case05_campaign2.stderr).strip()[-2000:])
     case04_campaign2 = subprocess.run([sys.executable, str(APP / "tests/validate_case04_campaign2.py")], cwd=ROOT, text=True, capture_output=True)
