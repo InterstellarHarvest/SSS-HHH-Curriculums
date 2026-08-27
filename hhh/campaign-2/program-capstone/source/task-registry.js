@@ -729,7 +729,6 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
     "rule": "Every printable choose, select, classify or mark action has a persistent, keyboard-operable response control in both learner editions. The three-way archive selection is implemented as three identically drawn option rows, each carrying its own persisted mark control, so that the selection is recordable in fill mode and no option is privileged by its control.",
     "markableSelectors": [
       "[data-decision-options] .dc-cell",
-      ".lane-table .ln-cell",
       ".chain-table .src-cell"
     ]
   },

@@ -28,7 +28,7 @@ follows exists to make that failure detectable:
 
 THREE SOURCE CATEGORIES are declared and never merged: ``fictional-capstone``
 (Sources A to F), ``prior-case-recap`` (the Case 07 method card and the five
-intervention recaps) and ``curriculum-model`` (Figures 1 to 4). Interpretation
+intervention recaps) and ``curriculum-model`` (Figures 1 to 3). Interpretation
 and value judgments appear throughout and are deliberately NOT a source
 category; the checks below require that boundary to be printed, not implied.
 
@@ -973,9 +973,9 @@ def main() -> int:
          p_recaps_are_not_primary_sources),
         ("both learner editions state that no earlier packet and no gameplay is needed",
          p_memory_independence_is_stated),
-        ("the seven task numbers and exact titles are carried by every applicable role",
+        ("the six task numbers and exact titles are carried by every applicable role",
          p_task_titles_are_exact),
-        ("the Teacher procedure names every one of the seven tasks",
+        ("the Teacher procedure names every one of the six tasks",
          p_teacher_procedure_covers_every_task),
         ("every Teacher task reference uses the exact number, title and bold treatment",
          p_teacher_task_references_are_bold_and_exact),

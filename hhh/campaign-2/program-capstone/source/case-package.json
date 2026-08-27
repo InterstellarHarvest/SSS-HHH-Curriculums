@@ -168,9 +168,9 @@
     "pdfNotice": "Browser PDF export does not guarantee PDF accessibility. Any PDF distributed requires separate accessibility verification."
   },
   "sourceHashes": {
-    "content": "d5a10be2dd93c1f109ec2ab8ed098dee4af2592b4e6ea346577eed135f75a4c4",
-    "presentation": "8235143fa897f2280f861957c67fc44c8d461f5a8b417e453913ae8f05d30eb9",
-    "taskRegistry": "3345837ebd0792613dce8e364686f62ffd68600005996cb4f025e00381082dd0",
+    "content": "6663544af30e9aceff360485829cd7364a7c42c66f1de9720fabff82edfbd3d7",
+    "presentation": "f51f34b697e4a97ae7556516cf753ebebd2e98b98693e748a0335a05b09c9c28",
+    "taskRegistry": "66f6d41106cac0a65ebc06e752ecc805954f56671ec4200437086c697e38bc18",
     "layoutOverrides": "2c84b11eb89130b40ea377b965d03f9fbe914fc852f823d1106637dfaa8c30e2"
   }
 }
