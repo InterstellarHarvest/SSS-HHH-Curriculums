@@ -127,9 +127,8 @@ TASK_TITLES = {
     "2": "Trace the Source",
     "3": "Audit the Five Forgeries",
     "4": "Represent Both Arguments Fairly",
-    "5": "Separate Evidence, Uncertainty, and Values",
-    "6": "Make the Final Archive Entry",
-    "7": "What Does an Archive Owe the Future?",
+    "5": "Make the Final Archive Entry",
+    "6": "What Does an Archive Owe the Future?",
 }
 TASK_NUMBERS = tuple(TASK_TITLES)
 
@@ -146,7 +145,7 @@ RECAP_IDS = ("case08", "case09", "case10", "case11", "case12")
 METHOD_ID = "case07"
 CATEGORIES = {"fictional-capstone", "prior-case-recap", "curriculum-model"}
 FIGURE_SELECTORS = ("[data-provenance-chain]", "[data-forgery-ledger]",
-                    "[data-separation-organizer]", "[data-values-matrix]")
+                    "[data-values-matrix]")
 RUBRIC_CRITERIA = ("cross-case evidence", "provenance reasoning",
                    "fair representation of the opposing thesis",
                    "uncertainty and limitation",
@@ -618,12 +617,12 @@ def p_accessible_scaffolding_is_material(soup, registry, package):
     modelled = soup.select('section.page[data-role="accessible"] tr.modelled')
     frames = soup.select('section.page[data-role="accessible"] .memo-frame')
     cues = soup.select('section.page[data-role="accessible"] .acc-hint')
-    if not (len(given) >= 8 and len(modelled) >= 4 and len(frames) >= 14 and len(cues) >= 8):
+    if not (len(given) >= 8 and len(modelled) >= 2 and len(frames) >= 14 and len(cues) >= 8):
         return False
     # The Accessible edition must ask for strictly fewer open cells than the Student
     # edition on the tasks it scaffolds, and never more on any task.
     for prefix_s, prefix_a in (("t2-est-", "a2-est-"), ("t3-lim-", "a3-lim-"),
-                               ("t3-con-", "a3-con-"), ("t5-l", "a5-l"),
+                               ("t3-con-", "a3-con-"),
                                ("t2-src-", "a2-src-")):
         student = len(soup.select(f'[data-persist-id^="{prefix_s}"]'))
         accessible = len(soup.select(f'[data-persist-id^="{prefix_a}"]'))
@@ -701,7 +700,7 @@ def p_figures_are_accessible_and_deterministic(soup, registry, package):
             if not nodes:
                 return False
         figures = soup.select(f'section.page[data-role="{role}"] figure.case-figure')
-        if len(figures) != 4:
+        if len(figures) != 3:
             return False
         for figure in figures:
             picture = figure.select_one('[role="img"]')
@@ -994,7 +993,7 @@ def main() -> int:
          p_printable_identity_is_correct),
         ("no printable role exposes production metadata or a machine-local path",
          p_printable_carries_no_production_metadata),
-        ("all four figures are deterministic, captioned and described",
+        ("all three figures are deterministic, captioned and described",
          p_figures_are_accessible_and_deterministic),
         ("every table carries a caption and scoped headers", p_tables_are_semantic),
         ("grayscale is declared and no meaning depends on hue", p_grayscale_is_declared),

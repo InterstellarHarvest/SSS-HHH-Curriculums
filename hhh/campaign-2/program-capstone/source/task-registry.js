@@ -14,10 +14,10 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
   "staticContentInventory": "hhh/audit/data/HHH_STATIC_CONTENT_INVENTORY_v0.1.json",
   "blueprint": "hhh/blueprint/HHH_CURRICULUM_BLUEPRINT_v1.0.md",
   "roles": {
-    "student": 12,
+    "student": 11,
     "teacher": 8,
-    "answer": 6,
-    "accessible": 15
+    "answer": 5,
+    "accessible": 13
   },
   "learningGoal": "Synthesize provenance, evidence, uncertainty and archive ethics when competing interpretations cannot be reduced to a single academically correct moral verdict: trace the chain that names an author of five forged records, audit what the learner's own Campaign 2 investigations established and could not establish, state the opposing thesis in a form its own supporters would accept, separate established evidence from interpretation, unresolved prediction and value judgment, and enter and justify an archive decision whose selected outcome is not itself a correctness criterion.",
   "guidingQuestion": "When the evidence cannot settle a contested question, what does an archive owe the people who will read the record next?",
@@ -72,7 +72,7 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
         "label": "CURRICULUM-ORIGINAL SCHEMATIC",
         "attribute": "curriculum-model",
         "covers": [
-          "Figures 1 to 4"
+          "Figures 1 to 3"
         ],
         "rule": "Organises material the sources already supply. Not evidence."
       }
@@ -130,7 +130,7 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
       "icon": "ph-book",
       "title": "Build the Capstone Vocabulary",
       "description": "Apply the eight terms this deliberation cannot be performed without to the things they name.",
-      "instructionalPurpose": "Establish only the eight terms the reasoning needs, with their definitions printed beside them in alphabetical order. The load-bearing pair is uncertainty and value judgment, because Task 5 turns entirely on the difference between them; provenance is the term Task 2 is written in; counterclaim is what Task 4 asks the learner to build. No exact-match word bank is used and none is authorised: the definitions are on the page, so the activity is application rather than constrained recall.",
+      "instructionalPurpose": "Establish only the eight terms the reasoning needs, with their definitions printed beside them in alphabetical order. The load-bearing pair is uncertainty and value judgment, because obligations C to E of Task 5 turn on the difference between them; provenance is the term Task 2 is written in; counterclaim is what Task 4 asks the learner to build. No exact-match word bank is used and none is authorised: the definitions are on the page, so the activity is application rather than constrained recall.",
       "provenance": [
         "Curriculum-authored working definitions",
         "Terminology as used in the released Campaign 2 packages and in the audited runtime"
@@ -215,7 +215,7 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
       "icon": "ph-diagnosis",
       "title": "Represent Both Arguments Fairly",
       "description": "Build the ARS thesis and the countercase at full strength, then state the thesis so its own supporters would accept it.",
-      "instructionalPurpose": "The fair-representation criterion is built here, and 4g is where it is actually assessed. Splitting each side into premise, prediction and value is what makes Task 5 possible: a learner who has already separated the Study's factual premise from its prediction and its value cannot then treat the whole thesis as one kind of claim. The fairness sentence is scored on whether a delegate would sign it, which is a standard a learner cannot meet by agreeing or by disagreeing.",
+      "instructionalPurpose": "The fair-representation criterion is built here, and 4g is where it is actually assessed. Splitting each side into premise, prediction and value is what makes the final deliberation possible: a learner who has already separated the Study's factual premise from its prediction and its value cannot then treat the whole thesis as one kind of claim. The fairness sentence is scored on whether a delegate would sign it, which is a standard a learner cannot meet by agreeing or by disagreeing.",
       "provenance": [
         "Source E",
         "Source F",
@@ -240,18 +240,19 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
     {
       "id": "CAP-T5",
       "number": "5",
-      "semanticLabel": "SEPARATION ORGANIZER",
-      "icon": "ph-flow",
-      "title": "Separate Evidence, Uncertainty, and Values",
-      "description": "Sort ten statements into evidence, interpretation, uncertainty and value, then say what would move one and why one cannot move.",
-      "instructionalPurpose": "This is where the class discovers why the question cannot be settled. Four lanes, deliberately not drawn as one confidence ladder and deliberately not weighted: the three final entries are never scored numerically and nothing here supplies a scoring scheme for them. The two closing prompts assess the distinction the whole Capstone rests on — that an uncertainty is not a falsehood, and that a value judgment is not a weak fact.",
+      "semanticLabel": "FINAL ARCHIVE DELIBERATION",
+      "icon": "ph-ticket",
+      "title": "Make the Final Archive Entry",
+      "description": "Complete the six obligations of the TAA Final Archive Deliberation and justify the entry selected.",
+      "instructionalPurpose": "The culminating assessment. Six obligations are separately titled, separately bordered and separately scored precisely so that the product cannot collapse into one opinion with evidence piled behind it. Parts A to E do not depend on the entry and are written before it is chosen. Part F selects one of the three runtime dispositions and justifies it. No disposition is keyed, all three carry full-credit models at the same reasoning floor, and the selected outcome is not a rubric criterion.",
       "provenance": [
-        "Sources B, C, E and F",
+        "All six sources",
         "The Campaign 2 ledger",
-        "Figure 3"
+        "Figures 1 to 3",
+        "The learner's own Tasks 3 and 4"
       ],
-      "responseType": "ten lane placements and two short responses",
-      "answerScope": "One lane per statement, plus what evidence would move one uncertainty and why the value lane is not merely opinion.",
+      "responseType": "five obligation responses, one bounded three-way selection, one justification",
+      "answerScope": "One response per obligation; exactly one of the three archive entries marked; and a justification that uses cross-case evidence, provenance reasoning, the opposing thesis and a named limitation.",
       "pagePlacement": {
         "student": "student-source-09",
         "answer": "answer-key-04",
@@ -269,50 +270,20 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
     {
       "id": "CAP-T6",
       "number": "6",
-      "semanticLabel": "FINAL ARCHIVE DELIBERATION",
-      "icon": "ph-ticket",
-      "title": "Make the Final Archive Entry",
-      "description": "Complete the six obligations of the TAA Final Archive Deliberation and justify the entry selected.",
-      "instructionalPurpose": "The culminating assessment. Six obligations are separately titled, separately bordered and separately scored precisely so that the product cannot collapse into one opinion with evidence piled behind it. Parts A to E do not depend on the entry and are written before it is chosen. Part F selects one of the three runtime dispositions and justifies it. No disposition is keyed, all three carry full-credit models at the same reasoning floor, and the selected outcome is not a rubric criterion.",
-      "provenance": [
-        "All six sources",
-        "The Campaign 2 ledger",
-        "Figures 1 to 4",
-        "The learner's own Tasks 3, 4 and 5"
-      ],
-      "responseType": "five obligation responses, one bounded three-way selection, one justification",
-      "answerScope": "One response per obligation; exactly one of the three archive entries marked; and a justification that uses cross-case evidence, provenance reasoning, the opposing thesis and a named limitation.",
-      "pagePlacement": {
-        "student": "student-source-10",
-        "answer": "answer-key-05",
-        "accessible": "accessible-source-13",
-        "teacher": "teacher-guide-04"
-      },
-      "editions": [
-        "student",
-        "teacher",
-        "answer",
-        "accessible"
-      ],
-      "keyed": true
-    },
-    {
-      "id": "CAP-T7",
-      "number": "7",
       "semanticLabel": "TRANSFER",
       "icon": "ph-wrench",
       "title": "What Does an Archive Owe the Future?",
       "description": "State a transferable rule for an archive holding a contested question its evidence cannot settle.",
-      "instructionalPurpose": "Transfer, not recall. The prompt names ordinary record-keeping bodies rather than the Study, and both learner editions state explicitly that restating the Task 6 entry is not an answer. The cost question is the assessed half: a rule offered with no cost has not been reasoned about, and the Answer Key refuses 'nothing'.",
+      "instructionalPurpose": "Transfer, not recall. The prompt names ordinary record-keeping bodies rather than the Study, and both learner editions state explicitly that restating the Task 5 entry is not an answer. The cost question is the assessed half: a rule offered with no cost has not been reasoned about, and the Answer Key refuses 'nothing'.",
       "provenance": [
-        "The learner's own reasoning across Tasks 2 to 6"
+        "The learner's own reasoning across Tasks 2 to 5"
       ],
       "responseType": "four short responses",
       "answerScope": "One rule, what it protects, what it costs, and how a later reader would detect its failure.",
       "pagePlacement": {
-        "student": "student-source-12",
-        "answer": "answer-key-06",
-        "accessible": "accessible-source-15",
+        "student": "student-source-11",
+        "answer": "answer-key-05",
+        "accessible": "accessible-source-13",
         "teacher": "teacher-guide-04"
       },
       "editions": [
@@ -419,7 +390,7 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
   },
   "memoryIndependenceContract": {
     "id": "capstone-memory-independence-v1.0",
-    "rule": "No task in either learner edition requires recall of an earlier packet or requires an earlier packet to be open. Every fact a task needs is printed in this packet, and both learner editions say so in the directions that introduce the ledger.",
+    "rule": "No task in either learner edition requires recall of an earlier packet or requires an earlier packet to be open. Every fact a task needs is printed in this packet, and both learner editions say so on their opening page.",
     "enforcedRoles": [
       "student",
       "accessible"
@@ -445,7 +416,7 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
         "sub": "Preserve both arguments, unresolved, for every archivist to come."
       }
     ],
-    "presentationRule": "All three entries are drawn with identical border, background, padding, width and type in every role and in grayscale. No success or failure colour is used anywhere in the decision control or in Figure 4, and each column of Figure 4 carries a stated cost and a stated assumption as well as a stated protection.",
+    "presentationRule": "All three entries are drawn with identical border, background, padding, width and type in every role and in grayscale. No success or failure colour is used anywhere in the decision control or in Figure 3, and each column of Figure 3 carries a stated cost and a stated assumption as well as a stated protection.",
     "noWeightingRule": "The three entries are never numerically weighted or scored, and no confidence ladder, ranking or point value is attached to them in any role.",
     "teacherRule": "The Teacher Guide states plainly that no ending is correct, warns against steering the class toward THE RECORD, NOT THE VERDICT because some runtime dialogue is warmest about it, and states that the distribution of entries in a class carries no information about the quality of the work.",
     "gradingCommentaryPlacement": "All grading-policy commentary lives in the Teacher Guide and the Answer Key. No Student or Accessible page states that a prompt is ungraded, unscored or not graded for correctness."
@@ -484,15 +455,8 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
         "selector": "[data-forgery-ledger]"
       },
       {
-        "id": "fig-lanes",
-        "number": 3,
-        "family": "evidence / interpretation / value separation organizer",
-        "purpose": "Separate four kinds of statement without drawing them as one confidence ladder.",
-        "selector": "[data-separation-organizer]"
-      },
-      {
         "id": "fig-matrix",
-        "number": 4,
+        "number": 3,
         "family": "competing-values matrix",
         "purpose": "Ask the same three questions of all three archive entries, without ranking them.",
         "selector": "[data-values-matrix]"
@@ -552,13 +516,12 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
       "collection": "Task 4, and specifically the 4g fairness sentence, is collected at the end of Period 1."
     },
     "periodTwo": {
-      "name": "Evidence, uncertainty and values; the final deliberation; transfer",
+      "name": "The final deliberation, and transfer",
       "tasks": [
         "5",
-        "6",
-        "7"
+        "6"
       ],
-      "collection": "Tasks 5 and 6 are collected together; the six parts of Task 6 are scored separately. Task 7 may be collected later."
+      "collection": "Task 5 is collected at the end of Period 2 and its six obligations are scored separately. Task 6 may be collected later."
     },
     "extension": {
       "rule": "Optional gameplay to C2 L6 is an extension and is not part of the assessed route."
@@ -684,28 +647,26 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
       "3",
       "4",
       "5",
-      "6",
-      "7"
+      "6"
     ],
     "keyedSubpartRule": "Every keyable Student field and subpart receives a completed exemplar, and every exemplar preserves the Student task's exact number and title.",
-    "task6Rule": "Parts A to E are modelled once because they do not depend on the entry selected. Part F is modelled three times, once for each runtime disposition, at the same reasoning floor. No disposition is keyed as correct, and the Answer Key states that it has no preferred entry.",
     "outcomeNotScoredRule": "Teacher-facing scoring guidance in both the Answer Key and the Teacher Guide states explicitly that the selected outcome is not scored for correctness, and names the six things that are scored.",
     "forbiddenOffRouteEvidence": [
       "gameplay-only evidence",
       "Campaign 1 packet evidence",
       "external real-world sources"
-    ]
+    ],
+    "task5Rule": "Parts A to E are modelled once because they do not depend on the entry selected. Part F is modelled three times, once for each runtime disposition, at the same reasoning floor. No disposition is keyed as correct, and the Answer Key states that it has no preferred entry."
   },
   "editionResponseContract": {
     "rule": "Every assessed obligation exists in both learner editions and is scored identically. The Accessible edition changes the route to the answer, never the answer space, and no Accessible response area is smaller than its Student counterpart for the same obligation.",
     "whyItExists": "The Accessible edition is authored alongside the Student edition rather than enlarged from it, and this block records what is genuinely different so that review can check the difference rather than the page count.",
-    "culminationParityRule": "Task 6 keeps all six obligations, the same three archive entries and the same justification requirement in both editions. Nothing in the culminating deliberation is reduced.",
+    "culminationParityRule": "Task 5 keeps all six obligations, the same three archive entries and the same justification requirement in both editions. Nothing in the culminating deliberation is reduced.",
     "accessibleNotSmallerRule": "Accessible response minimum heights are equal to or greater than the Student minimums for the same obligation, in every case.",
     "differenceClasses": {
       "supplied": [
         "Task 2 source letters",
-        "Task 3 contribution cells for interventions 2 and 3",
-        "Task 5 lane placements for statements 1 and 6"
+        "Task 3 contribution cells for interventions 2 and 3"
       ],
       "modelled": [
         "Task 2 TRACE link",
@@ -713,15 +674,13 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
       ],
       "framed": [
         "every Task 4 part",
-        "every Task 6 obligation",
-        "every Task 7 part",
+        "every Task 5 obligation",
+        "every Task 6 part",
         "both Task 2 closing prompts",
-        "both Task 5 closing prompts",
         "the Task 3 closing prompt"
       ],
       "bounded": [
-        "Task 5 lane names printed in a Choose one bank",
-        "Task 6 archive entries printed with what each protects and costs on the control itself"
+        "Task 5 archive entries printed with what each protects and costs on the control itself"
       ],
       "cued": [
         "a locating cue under every Task 1 statement"
@@ -755,19 +714,13 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
     },
     {
       "task": "5",
-      "adaptation": "t5-bounded-lane-bank-and-two-worked-examples",
-      "reduces": "open recall of the lane names and two of ten placements",
-      "preserves": "eight independent placements and both closing prompts"
-    },
-    {
-      "task": "6",
-      "adaptation": "t6-obligation-frames-and-bullet-responses",
+      "adaptation": "t5-obligation-frames-and-bullet-responses",
       "reduces": "sentence construction and holding the three entries in working memory",
       "preserves": "all six obligations, the three-way selection and the full justification"
     },
     {
-      "task": "7",
-      "adaptation": "t7-sentence-frames",
+      "task": "6",
+      "adaptation": "t6-sentence-frames",
       "reduces": "sentence construction",
       "preserves": "all four transfer parts"
     }
@@ -858,7 +811,7 @@ window.HHH_CAPSTONE_TASK_REGISTRY = {
       {
         "code": "CCSS WHST.6-8.1",
         "text": "Write arguments focused on discipline-specific content.",
-        "where": "Task 6 is a six-part argument with a required counterclaim and a required limitation; Task 7 is a bounded transfer argument with a required cost.",
+        "where": "Task 5 is a six-part argument with a required counterclaim and a required limitation; Task 6 is a bounded transfer argument with a required cost.",
         "limit": "Short structured parts, scored for reasoning rather than craft; bullet responses accepted in both learner editions."
       }
     ],

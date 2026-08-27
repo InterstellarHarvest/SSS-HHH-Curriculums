@@ -18,7 +18,7 @@ culminating product is a **TAA Final Archive Deliberation** in six visibly separ
 decision that has **no correct answer**. Produced against curriculum main
 `2e94479ed0bca3772548c0299f5ec5cb8bb5d57b`.
 
-Roles and page counts: Student 12 · Teacher 8 · Answer Key 6 · Accessible 15.
+Roles and page counts: Student 11 · Teacher 8 · Answer Key 5 · Accessible 13.
 
 ## Lifecycle state
 

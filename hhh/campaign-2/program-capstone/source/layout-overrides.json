@@ -95,110 +95,92 @@
       "maxPx": 320
     },
     {
-      "id": "HHH-C2-CAPSTONE:accessible:t5:a5-uncertainty",
-      "persistId": "a5-uncertainty",
-      "pageId": "accessible-source-12",
-      "taskId": 5,
-      "label": "Accessible Task 5 what would move one uncertainty into evidence",
-      "minPx": 64,
-      "maxPx": 320
-    },
-    {
-      "id": "HHH-C2-CAPSTONE:accessible:t5:a5-value-defence",
-      "persistId": "a5-value-defence",
-      "pageId": "accessible-source-12",
-      "taskId": 5,
-      "label": "Accessible Task 5 why the value lane is not merely opinion",
-      "minPx": 64,
-      "maxPx": 320
-    },
-    {
-      "id": "HHH-C2-CAPSTONE:accessible:t6:a6-obligation-a",
+      "id": "HHH-C2-CAPSTONE:accessible:t5:a6-obligation-a",
       "persistId": "a6-obligation-a",
-      "pageId": "accessible-source-13",
-      "taskId": 6,
-      "label": "Accessible Task 6 obligation A Establish the source",
+      "pageId": "accessible-source-11",
+      "taskId": 5,
+      "label": "Accessible Task 5 obligation A Establish the source",
       "minPx": 88,
       "maxPx": 400
     },
     {
-      "id": "HHH-C2-CAPSTONE:accessible:t6:a6-obligation-b",
+      "id": "HHH-C2-CAPSTONE:accessible:t5:a6-obligation-b",
       "persistId": "a6-obligation-b",
-      "pageId": "accessible-source-13",
-      "taskId": 6,
-      "label": "Accessible Task 6 obligation B Audit the Campaign 2 record",
+      "pageId": "accessible-source-11",
+      "taskId": 5,
+      "label": "Accessible Task 5 obligation B Audit the Campaign 2 record",
       "minPx": 88,
       "maxPx": 400
     },
     {
-      "id": "HHH-C2-CAPSTONE:accessible:t6:a6-obligation-c",
+      "id": "HHH-C2-CAPSTONE:accessible:t5:a6-obligation-c",
       "persistId": "a6-obligation-c",
-      "pageId": "accessible-source-13",
-      "taskId": 6,
-      "label": "Accessible Task 6 obligation C Represent the ARS thesis fairly",
+      "pageId": "accessible-source-11",
+      "taskId": 5,
+      "label": "Accessible Task 5 obligation C Represent the ARS thesis fairly",
       "minPx": 88,
       "maxPx": 400
     },
     {
-      "id": "HHH-C2-CAPSTONE:accessible:t6:a6-obligation-d",
+      "id": "HHH-C2-CAPSTONE:accessible:t5:a6-obligation-d",
       "persistId": "a6-obligation-d",
-      "pageId": "accessible-source-14",
-      "taskId": 6,
-      "label": "Accessible Task 6 obligation D Represent the strongest countercase fairly",
+      "pageId": "accessible-source-12",
+      "taskId": 5,
+      "label": "Accessible Task 5 obligation D Represent the strongest countercase fairly",
       "minPx": 88,
       "maxPx": 400
     },
     {
-      "id": "HHH-C2-CAPSTONE:accessible:t6:a6-obligation-e",
+      "id": "HHH-C2-CAPSTONE:accessible:t5:a6-obligation-e",
       "persistId": "a6-obligation-e",
-      "pageId": "accessible-source-14",
-      "taskId": 6,
-      "label": "Accessible Task 6 obligation E State what the evidence cannot settle",
+      "pageId": "accessible-source-12",
+      "taskId": 5,
+      "label": "Accessible Task 5 obligation E State what the evidence cannot settle",
       "minPx": 88,
       "maxPx": 400
     },
     {
-      "id": "HHH-C2-CAPSTONE:accessible:t6:a6-obligation-f",
+      "id": "HHH-C2-CAPSTONE:accessible:t5:a6-obligation-f",
       "persistId": "a6-obligation-f",
-      "pageId": "accessible-source-15",
-      "taskId": 6,
-      "label": "Accessible Task 6 obligation F justify the final archive entry",
+      "pageId": "accessible-source-13",
+      "taskId": 5,
+      "label": "Accessible Task 5 obligation F justify the final archive entry",
       "minPx": 132,
       "maxPx": 560
     },
     {
-      "id": "HHH-C2-CAPSTONE:accessible:t7:a7-rule",
+      "id": "HHH-C2-CAPSTONE:accessible:t6:a7-rule",
       "persistId": "a7-rule",
-      "pageId": "accessible-source-15",
-      "taskId": 7,
-      "label": "Accessible Task 7 one rule for an archive facing an unsettleable question",
+      "pageId": "accessible-source-13",
+      "taskId": 6,
+      "label": "Accessible Task 6 one rule for an archive facing an unsettleable question",
       "minPx": 84,
       "maxPx": 400
     },
     {
-      "id": "HHH-C2-CAPSTONE:accessible:t7:a7-protects",
+      "id": "HHH-C2-CAPSTONE:accessible:t6:a7-protects",
       "persistId": "a7-protects",
-      "pageId": "accessible-source-15",
-      "taskId": 7,
-      "label": "Accessible Task 7 what the rule protects",
+      "pageId": "accessible-source-13",
+      "taskId": 6,
+      "label": "Accessible Task 6 what the rule protects",
       "minPx": 64,
       "maxPx": 320
     },
     {
-      "id": "HHH-C2-CAPSTONE:accessible:t7:a7-costs",
+      "id": "HHH-C2-CAPSTONE:accessible:t6:a7-costs",
       "persistId": "a7-costs",
-      "pageId": "accessible-source-15",
-      "taskId": 7,
-      "label": "Accessible Task 7 what the rule costs",
+      "pageId": "accessible-source-13",
+      "taskId": 6,
+      "label": "Accessible Task 6 what the rule costs",
       "minPx": 72,
       "maxPx": 360
     },
     {
-      "id": "HHH-C2-CAPSTONE:accessible:t7:a7-failure",
+      "id": "HHH-C2-CAPSTONE:accessible:t6:a7-failure",
       "persistId": "a7-failure",
-      "pageId": "accessible-source-15",
-      "taskId": 7,
-      "label": "Accessible Task 7 how a future reader would know the rule had failed",
+      "pageId": "accessible-source-13",
+      "taskId": 6,
+      "label": "Accessible Task 6 how a future reader would know the rule had failed",
       "minPx": 84,
       "maxPx": 400
     }
@@ -287,38 +269,6 @@
     {
       "persistId": "a3-con-5",
       "reason": "table-cell"
-    },
-    {
-      "persistId": "a5-l2",
-      "reason": "classification"
-    },
-    {
-      "persistId": "a5-l3",
-      "reason": "classification"
-    },
-    {
-      "persistId": "a5-l4",
-      "reason": "classification"
-    },
-    {
-      "persistId": "a5-l5",
-      "reason": "classification"
-    },
-    {
-      "persistId": "a5-l7",
-      "reason": "classification"
-    },
-    {
-      "persistId": "a5-l8",
-      "reason": "classification"
-    },
-    {
-      "persistId": "a5-l9",
-      "reason": "classification"
-    },
-    {
-      "persistId": "a5-l10",
-      "reason": "classification"
     },
     {
       "persistId": "a6-choice-end",
@@ -428,110 +378,92 @@
         "maxPx": 320
       },
       {
-        "id": "HHH-C2-CAPSTONE:student:t5:t5-uncertainty",
-        "persistId": "t5-uncertainty",
-        "pageId": "student-source-09",
-        "taskId": 5,
-        "label": "Task 5 what would move one uncertainty into evidence",
-        "minPx": 60,
-        "maxPx": 320
-      },
-      {
-        "id": "HHH-C2-CAPSTONE:student:t5:t5-value-defence",
-        "persistId": "t5-value-defence",
-        "pageId": "student-source-09",
-        "taskId": 5,
-        "label": "Task 5 why the value lane is not merely opinion",
-        "minPx": 60,
-        "maxPx": 320
-      },
-      {
-        "id": "HHH-C2-CAPSTONE:student:t6:t6-obligation-a",
+        "id": "HHH-C2-CAPSTONE:student:t5:t6-obligation-a",
         "persistId": "t6-obligation-a",
-        "pageId": "student-source-10",
-        "taskId": 6,
-        "label": "Task 6 obligation A Establish the source",
+        "pageId": "student-source-09",
+        "taskId": 5,
+        "label": "Task 5 obligation A Establish the source",
         "minPx": 76,
         "maxPx": 400
       },
       {
-        "id": "HHH-C2-CAPSTONE:student:t6:t6-obligation-b",
+        "id": "HHH-C2-CAPSTONE:student:t5:t6-obligation-b",
         "persistId": "t6-obligation-b",
-        "pageId": "student-source-10",
-        "taskId": 6,
-        "label": "Task 6 obligation B Audit the Campaign 2 record",
+        "pageId": "student-source-09",
+        "taskId": 5,
+        "label": "Task 5 obligation B Audit the Campaign 2 record",
         "minPx": 76,
         "maxPx": 400
       },
       {
-        "id": "HHH-C2-CAPSTONE:student:t6:t6-obligation-c",
+        "id": "HHH-C2-CAPSTONE:student:t5:t6-obligation-c",
         "persistId": "t6-obligation-c",
-        "pageId": "student-source-11",
-        "taskId": 6,
-        "label": "Task 6 obligation C Represent the ARS thesis fairly",
+        "pageId": "student-source-10",
+        "taskId": 5,
+        "label": "Task 5 obligation C Represent the ARS thesis fairly",
         "minPx": 76,
         "maxPx": 400
       },
       {
-        "id": "HHH-C2-CAPSTONE:student:t6:t6-obligation-d",
+        "id": "HHH-C2-CAPSTONE:student:t5:t6-obligation-d",
         "persistId": "t6-obligation-d",
-        "pageId": "student-source-11",
-        "taskId": 6,
-        "label": "Task 6 obligation D Represent the strongest countercase fairly",
+        "pageId": "student-source-10",
+        "taskId": 5,
+        "label": "Task 5 obligation D Represent the strongest countercase fairly",
         "minPx": 76,
         "maxPx": 400
       },
       {
-        "id": "HHH-C2-CAPSTONE:student:t6:t6-obligation-e",
+        "id": "HHH-C2-CAPSTONE:student:t5:t6-obligation-e",
         "persistId": "t6-obligation-e",
-        "pageId": "student-source-11",
-        "taskId": 6,
-        "label": "Task 6 obligation E State what the evidence cannot settle",
+        "pageId": "student-source-10",
+        "taskId": 5,
+        "label": "Task 5 obligation E State what the evidence cannot settle",
         "minPx": 76,
         "maxPx": 400
       },
       {
-        "id": "HHH-C2-CAPSTONE:student:t6:t6-obligation-f",
+        "id": "HHH-C2-CAPSTONE:student:t5:t6-obligation-f",
         "persistId": "t6-obligation-f",
-        "pageId": "student-source-11",
-        "taskId": 6,
-        "label": "Task 6 obligation F justify the final archive entry",
+        "pageId": "student-source-10",
+        "taskId": 5,
+        "label": "Task 5 obligation F justify the final archive entry",
         "minPx": 124,
         "maxPx": 560
       },
       {
-        "id": "HHH-C2-CAPSTONE:student:t7:t7-rule",
+        "id": "HHH-C2-CAPSTONE:student:t6:t7-rule",
         "persistId": "t7-rule",
-        "pageId": "student-source-12",
-        "taskId": 7,
-        "label": "Task 7 one rule for an archive facing an unsettleable question",
+        "pageId": "student-source-11",
+        "taskId": 6,
+        "label": "Task 6 one rule for an archive facing an unsettleable question",
         "minPx": 76,
         "maxPx": 400
       },
       {
-        "id": "HHH-C2-CAPSTONE:student:t7:t7-protects",
+        "id": "HHH-C2-CAPSTONE:student:t6:t7-protects",
         "persistId": "t7-protects",
-        "pageId": "student-source-12",
-        "taskId": 7,
-        "label": "Task 7 what the rule protects",
+        "pageId": "student-source-11",
+        "taskId": 6,
+        "label": "Task 6 what the rule protects",
         "minPx": 60,
         "maxPx": 320
       },
       {
-        "id": "HHH-C2-CAPSTONE:student:t7:t7-costs",
+        "id": "HHH-C2-CAPSTONE:student:t6:t7-costs",
         "persistId": "t7-costs",
-        "pageId": "student-source-12",
-        "taskId": 7,
-        "label": "Task 7 what the rule costs",
+        "pageId": "student-source-11",
+        "taskId": 6,
+        "label": "Task 6 what the rule costs",
         "minPx": 64,
         "maxPx": 360
       },
       {
-        "id": "HHH-C2-CAPSTONE:student:t7:t7-failure",
+        "id": "HHH-C2-CAPSTONE:student:t6:t7-failure",
         "persistId": "t7-failure",
-        "pageId": "student-source-12",
-        "taskId": 7,
-        "label": "Task 7 how a future reader would know the rule had failed",
+        "pageId": "student-source-11",
+        "taskId": 6,
+        "label": "Task 6 how a future reader would know the rule had failed",
         "minPx": 76,
         "maxPx": 400
       }
@@ -660,46 +592,6 @@
       {
         "persistId": "t3-con-5",
         "reason": "table-cell"
-      },
-      {
-        "persistId": "t5-l1",
-        "reason": "classification"
-      },
-      {
-        "persistId": "t5-l2",
-        "reason": "classification"
-      },
-      {
-        "persistId": "t5-l3",
-        "reason": "classification"
-      },
-      {
-        "persistId": "t5-l4",
-        "reason": "classification"
-      },
-      {
-        "persistId": "t5-l5",
-        "reason": "classification"
-      },
-      {
-        "persistId": "t5-l6",
-        "reason": "classification"
-      },
-      {
-        "persistId": "t5-l7",
-        "reason": "classification"
-      },
-      {
-        "persistId": "t5-l8",
-        "reason": "classification"
-      },
-      {
-        "persistId": "t5-l9",
-        "reason": "classification"
-      },
-      {
-        "persistId": "t5-l10",
-        "reason": "classification"
       },
       {
         "persistId": "t6-choice-end",

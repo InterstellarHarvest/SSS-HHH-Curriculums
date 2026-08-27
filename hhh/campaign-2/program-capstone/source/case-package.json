@@ -100,12 +100,6 @@
       "embed": true
     },
     {
-      "id": "capstone-separation-organizer",
-      "type": "html-css-diagrams",
-      "selector": "[data-separation-organizer]",
-      "embed": true
-    },
-    {
       "id": "capstone-values-matrix",
       "type": "html-css-diagrams",
       "selector": "[data-values-matrix]",
@@ -127,7 +121,7 @@
   "rolePageStructure": {
     "student": {
       "documentRole": "Student Mission",
-      "pageCount": 12
+      "pageCount": 11
     },
     "teacher": {
       "documentRole": "Teacher Guide",
@@ -135,11 +129,11 @@
     },
     "answer": {
       "documentRole": "Answer Key",
-      "pageCount": 6
+      "pageCount": 5
     },
     "accessible": {
       "documentRole": "Accessible Mission",
-      "pageCount": 15
+      "pageCount": 13
     }
   },
   "outputs": {
@@ -174,9 +168,9 @@
     "pdfNotice": "Browser PDF export does not guarantee PDF accessibility. Any PDF distributed requires separate accessibility verification."
   },
   "sourceHashes": {
-    "content": "951cd54ca21839a38a4223526ea7736b6673575a8610fda474a5858b33cdc0c0",
+    "content": "d5a10be2dd93c1f109ec2ab8ed098dee4af2592b4e6ea346577eed135f75a4c4",
     "presentation": "8235143fa897f2280f861957c67fc44c8d461f5a8b417e453913ae8f05d30eb9",
-    "taskRegistry": "4e48467730a87ffb30d2d2336261059a5b0e69bf6e4cdfe5e5ca2673a3040315",
-    "layoutOverrides": "88de38561f56059189043b8ce2eaab990cfe18d96b8ae16f5f06394d6c175ecc"
+    "taskRegistry": "3345837ebd0792613dce8e364686f62ffd68600005996cb4f025e00381082dd0",
+    "layoutOverrides": "2c84b11eb89130b40ea377b965d03f9fbe914fc852f823d1106637dfaa8c30e2"
   }
 }
