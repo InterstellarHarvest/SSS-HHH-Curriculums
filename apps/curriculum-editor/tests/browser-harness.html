@@ -273,8 +273,8 @@
       // asserted to cover the canonical roster exactly, because the failure this replaces
       // was SSS-C1-CASE07 being absent from both and therefore silently receiving zero
       // resize-eligibility, layout-panel and invalid-default coverage.
-      const accessibleEligibleCounts = { "SSS-C1-CASE01": 10, "SSS-C1-CASE02": 13, "SSS-C1-CASE03": 8, "SSS-C1-CASE04": 9, "SSS-C1-CASE05": 15, "SSS-C1-CASE06": 17, "SSS-C1-CASE07": 23, "SSS-C2-CASE01": 11, "SSS-C2-CASE02": 10, "SSS-C2-CASE03": 20, "SSS-C2-CASE04": 23, "SSS-C2-CASE05": 23, "SSS-C2-CASE06": 20, "HHH-C1-CASE00": 6, "HHH-C1-CASE01": 13, "HHH-C1-CASE02": 14, "HHH-C1-CASE03": 13, "HHH-C1-CASE04": 8, "HHH-C1-CASE05": 13, "HHH-C1-CASE06": 12, "HHH-C1-SYNTHESIS": 15, "HHH-C2-CASE07": 12, "HHH-C2-CASE08": 17, "HHH-C2-CASE09": 13, "HHH-C2-CASE10": 16, "HHH-C2-CASE11": 15, "HHH-C2-CASE12": 15 };
-      const studentEligibleCounts = { "SSS-C1-CASE01": 9, "SSS-C1-CASE02": 9, "SSS-C1-CASE03": 6, "SSS-C1-CASE04": 5, "SSS-C1-CASE05": 8, "SSS-C1-CASE06": 8, "SSS-C1-CASE07": 11, "SSS-C2-CASE01": 11, "SSS-C2-CASE02": 10, "SSS-C2-CASE03": 8, "SSS-C2-CASE04": 10, "SSS-C2-CASE05": 13, "SSS-C2-CASE06": 10, "HHH-C1-CASE00": 5, "HHH-C1-CASE01": 10, "HHH-C1-CASE02": 11, "HHH-C1-CASE03": 10, "HHH-C1-CASE04": 8, "HHH-C1-CASE05": 12, "HHH-C1-CASE06": 11, "HHH-C1-SYNTHESIS": 14, "HHH-C2-CASE07": 15, "HHH-C2-CASE08": 21, "HHH-C2-CASE09": 15, "HHH-C2-CASE10": 16, "HHH-C2-CASE11": 15, "HHH-C2-CASE12": 15 };
+      const accessibleEligibleCounts = { "SSS-C1-CASE01": 10, "SSS-C1-CASE02": 13, "SSS-C1-CASE03": 8, "SSS-C1-CASE04": 9, "SSS-C1-CASE05": 15, "SSS-C1-CASE06": 17, "SSS-C1-CASE07": 23, "SSS-C2-CASE01": 11, "SSS-C2-CASE02": 10, "SSS-C2-CASE03": 20, "SSS-C2-CASE04": 23, "SSS-C2-CASE05": 23, "SSS-C2-CASE06": 20, "HHH-C1-CASE00": 6, "HHH-C1-CASE01": 13, "HHH-C1-CASE02": 14, "HHH-C1-CASE03": 13, "HHH-C1-CASE04": 8, "HHH-C1-CASE05": 13, "HHH-C1-CASE06": 12, "HHH-C1-SYNTHESIS": 15, "HHH-C2-CASE07": 12, "HHH-C2-CASE08": 17, "HHH-C2-CASE09": 13, "HHH-C2-CASE10": 16, "HHH-C2-CASE11": 15, "HHH-C2-CASE12": 15, "HHH-C2-CAPSTONE": 20 };
+      const studentEligibleCounts = { "SSS-C1-CASE01": 9, "SSS-C1-CASE02": 9, "SSS-C1-CASE03": 6, "SSS-C1-CASE04": 5, "SSS-C1-CASE05": 8, "SSS-C1-CASE06": 8, "SSS-C1-CASE07": 11, "SSS-C2-CASE01": 11, "SSS-C2-CASE02": 10, "SSS-C2-CASE03": 8, "SSS-C2-CASE04": 10, "SSS-C2-CASE05": 13, "SSS-C2-CASE06": 10, "HHH-C1-CASE00": 5, "HHH-C1-CASE01": 10, "HHH-C1-CASE02": 11, "HHH-C1-CASE03": 10, "HHH-C1-CASE04": 8, "HHH-C1-CASE05": 12, "HHH-C1-CASE06": 11, "HHH-C1-SYNTHESIS": 14, "HHH-C2-CASE07": 15, "HHH-C2-CASE08": 21, "HHH-C2-CASE09": 15, "HHH-C2-CASE10": 16, "HHH-C2-CASE11": 15, "HHH-C2-CASE12": 15, "HHH-C2-CAPSTONE": 20 };
       // Planned registry reservations (no editorPackage) are not operational cases and
       // receive no layout coverage; the operational roster is the editor-compatible one.
       const registeredCaseIds = (await (await fetch("/shared/implementation/case-registry.v2.json")).json())
@@ -4772,9 +4772,29 @@
         generalFitCases.length > 0
         && registeredCases.every(item => frozenFitRoster.has(item.caseEntry.id) || generalFitCases.includes(item.caseEntry.id)),
         JSON.stringify({ general: generalFitCases, frozen: [...frozenFitRoster] }));
+      // The exclusion below used to be witnessed by requiring the live registry to still hold
+      // at least one planned reservation. That was only ever true mid-build: a completed
+      // program legitimately reserves nothing, and an empty reservation list is a terminal
+      // state, not a coverage regression. The witness therefore moves off the registry's
+      // current contents and onto the derivation itself — a probe registry carrying a
+      // package-less reservation must yield exactly the live coverage list and never the
+      // reservation. That stays non-vacuous at zero reservations, and any genuine future
+      // reservation is still held out of coverage by the live clause.
+      const probeReservationId = "REGISTRY-PROBE-PLANNED-RESERVATION";
+      const probeRegistry = JSON.parse(JSON.stringify(registryDocument));
+      const probeCampaign = probeRegistry.curricula[0].campaigns[0];
+      // The probe carries complete display metadata and a free curriculum-local display order
+      // so that a derivation which stopped excluding package-less entries would surface the
+      // reservation in coverage rather than throwing on incidental metadata validation.
+      const probeDisplayOrder = 1 + Math.max(...probeRegistry.curricula[0].campaigns
+        .flatMap(campaign => campaign.cases).map(entry => entry.displayOrder ?? 0));
+      probeCampaign.cases.push({ id: probeReservationId, displayOrder: probeDisplayOrder, displayLabel: "Planned reservation probe", title: "Planned reservation probe", status: "DRAFT" });
+      const probeFitCases = libraryCasesFromRegistry(probeRegistry).map(item => item.caseEntry.id).filter(id => !frozenFitRoster.has(id));
       check("general page-fit coverage is registry-derived and admits no planned reservation",
-        plannedReservationIds.length > 0 && !generalFitCases.some(id => plannedReservationIds.includes(id)),
-        JSON.stringify({ planned: plannedReservationIds, general: generalFitCases }));
+        !generalFitCases.some(id => plannedReservationIds.includes(id))
+        && !probeFitCases.includes(probeReservationId)
+        && JSON.stringify(probeFitCases) === JSON.stringify(generalFitCases),
+        JSON.stringify({ planned: plannedReservationIds, general: generalFitCases, probe: probeFitCases }));
       check("general page-fit coverage currently reaches every operational HHH package, Archive Orientation included",
         ["HHH-C1-CASE00", "HHH-C1-CASE01", "HHH-C1-CASE02", "HHH-C1-CASE03"].every(id => generalFitCases.includes(id)), JSON.stringify(generalFitCases));
       for (const caseId of generalFitCases) {
