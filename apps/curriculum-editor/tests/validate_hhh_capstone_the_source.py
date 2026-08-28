@@ -38,10 +38,13 @@ reviewed runtime and evidence baseline, and current game repository main. This
 package does not modify the game, does not reopen the game audit, does not
 initiate remediation, and leaves the shared remediation tracker untouched.
 
-LIFECYCLE. This unit is a DRAFT implementation candidate. It has no release
-history, no approval record and no owner print pass, and the assertions below
-require all three to be ABSENT. A later release converts these candidate-state
-obligations into released-state obligations; it does not delete them.
+LIFECYCLE. This unit is RELEASED at v0.1: APPROVED_STABLE, with owner review
+PASS and physical print review PASS. It carries the canonical release record
+history/release-v0.1.json and the canonical owner-approval record
+history/CAPSTONE_OWNER_APPROVAL_v0.1.md. The assertions below ENFORCE that
+released lifecycle rather than the absence of it: the candidate-state
+obligations were converted at release conversion, not deleted, so every gate the
+DRAFT version checked in one direction is still checked, in the other.
 
 FORWARD-COUPLING RULE. This validator owns the Capstone and the preservation of
 EARLIER released units. It deliberately asserts NOTHING about the lifecycle of
