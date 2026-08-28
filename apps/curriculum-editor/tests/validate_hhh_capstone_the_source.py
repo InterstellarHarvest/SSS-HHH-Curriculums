@@ -105,6 +105,19 @@ RESOLVED_FINDING = "HHH-GAME-C2L6-001"
 # The authorised parent this candidate was produced from. Preservation of the
 # frozen Campaign 2 releases is proven against it by diff scope.
 AUTHORIZED_PARENT = "2e94479ed0bca3772548c0299f5ec5cb8bb5d57b"
+# The exact commit the owner reviewed on screen and printed. Release conversion may
+# not move a byte of the three printable sources away from it.
+OWNER_PRINTABLE_BASELINE = "bd019e47a600e5695ef4c9bde448d4089b92d14d"
+APPROVAL_DATE = "2026-08-27"
+RELEASE_RECORD = UNIT / "history/release-v0.1.json"
+APPROVAL_RECORD = UNIT / "history/CAPSTONE_OWNER_APPROVAL_v0.1.md"
+RELEASE_RECORD_PATH = f"{UNIT_PATH}/history/release-v0.1.json"
+FROZEN_PRINTABLE_SOURCES = ("content.html", "presentation.css", "layout-overrides.json")
+# The only two task-registry leaves release conversion is permitted to move.
+RELEASE_LIFECYCLE_LEAVES = {".status": ("DRAFT", "APPROVED_STABLE"),
+                            ".ownerReviewStatus": ("OWNER_REVIEW_NOT_STARTED", "OWNER_REVIEW_PASS")}
+PENDING_TOKEN = re.compile(r"COMMIT_[A-Z]_PENDING|PENDING|TBD|XXX|PLACEHOLDER")
+COMMIT_RE = re.compile(r"^[a-f0-9]{40}$")
 FROZEN_UNITS = (
     "hhh/campaign-2/case-07-the-audit",
     "hhh/campaign-2/case-08-floating-gardens",
@@ -742,16 +755,168 @@ def p_grayscale_is_declared(soup, registry, package):
     return True
 
 
-def p_lifecycle_is_draft(soup, registry, package):
-    if package["status"] != "DRAFT" or package["approval"]["status"] != "OWNER_REVIEW_NOT_STARTED":
+def p_lifecycle_is_released(soup, registry, package):
+    """Released-state lifecycle. This is the candidate-state assertion reversed.
+
+    Every gate the DRAFT version checked in one direction is still checked, in the
+    other: the package, the task registry and the shared registry must all carry the
+    approved lifecycle, the release and approval records must exist, and the owner
+    approval must be identical wherever it is stated.
+    """
+    approval = package["approval"]
+    if package["status"] != "APPROVED_STABLE" or approval["status"] != "APPROVED":
         return False
-    if package["approval"]["printStatus"] != "NOT_RUN" or "releaseHistory" in package:
+    if approval["printStatus"] != "PASS" or approval.get("date") != APPROVAL_DATE:
         return False
-    if package["approval"].get("date"):
+    if approval.get("owner") != OWNER:
         return False
-    if registry["status"] != "DRAFT" or registry["ownerReviewStatus"] != "OWNER_REVIEW_NOT_STARTED":
+    if package.get("releaseHistory") != RELEASE_RECORD_PATH:
         return False
-    if (UNIT / "history").exists():
+    if registry["status"] != "APPROVED_STABLE" or registry["ownerReviewStatus"] != "OWNER_REVIEW_PASS":
+        return False
+    if not (RELEASE_RECORD.is_file() and APPROVAL_RECORD.is_file()):
+        return False
+    return True
+
+
+def _release_record():
+    return json.loads(RELEASE_RECORD.read_text(encoding="utf-8"))
+
+
+def p_release_record_agrees_with_the_package(soup, registry, package):
+    record = _release_record()
+    if record["caseId"] != UNIT_ID or record["curriculumVersion"] != package["version"]:
+        return False
+    if record["status"] != "APPROVED_STABLE" or record["approvalDate"] != APPROVAL_DATE:
+        return False
+    if record["owner"] != OWNER or record["priorApprovedReleases"]:
+        return False
+    if record["sourceHashes"] != package["sourceHashes"]:
+        return False
+    declared = {r: package["rolePageStructure"][r]["pageCount"] for r in ALL_ROLES}
+    if record["rolePageCounts"] != declared:
+        return False
+    for key, name in SOURCE_FILES:
+        if record["sourceHashes"][key] != hashlib.sha256((SOURCE / name).read_bytes()).hexdigest():
+            return False
+    return True
+
+
+def p_every_release_pin_is_resolved(soup, registry, package):
+    """No placeholder may survive, and every pin must be a real resolved commit.
+
+    At the release-conversion commit the pins are legitimately COMMIT_A_PENDING,
+    because a commit cannot know its own SHA. This assertion is what makes the
+    following pin-resolution commit mandatory rather than optional.
+    """
+    record = _release_record()
+    pins = ("originalReleaseApprovalCommit", "canonicalSourceApprovalCommit",
+            "formerArtifactRecoveryCommit")
+    for pin in pins:
+        value = record.get(pin)
+        if not isinstance(value, str) or not COMMIT_RE.match(value):
+            return False
+        if subprocess.run(["git", "cat-file", "-e", f"{value}^{{commit}}"],
+                          cwd=ROOT, capture_output=True).returncode != 0:
+            return False
+    blob = json.dumps(record) + APPROVAL_RECORD.read_text(encoding="utf-8")
+    blob += (UNIT / "README.md").read_text(encoding="utf-8")
+    return not PENDING_TOKEN.search(blob)
+
+
+def p_certified_source_is_distinct_from_the_printable_baseline(soup, registry, package):
+    """The two identities are different commits and both records say so.
+
+    The released task-registry.js bytes first exist at release conversion, so the
+    certified-source pin names that commit and not the commit the owner printed.
+    Conflating them is the error these checks exist to prevent.
+    """
+    record = _release_record()
+    certified = record["canonicalSourceApprovalCommit"]
+    if certified == OWNER_PRINTABLE_BASELINE:
+        return False
+    approval = APPROVAL_RECORD.read_text(encoding="utf-8")
+    if OWNER_PRINTABLE_BASELINE not in approval:
+        return False
+    if OWNER_PRINTABLE_BASELINE not in json.dumps(record):
+        return False
+    # The certified commit's tree must actually hold the certified bytes.
+    for key, name in SOURCE_FILES:
+        shown = subprocess.run(["git", "show", f"{certified}:{UNIT_PATH}/source/{name}"],
+                               cwd=ROOT, capture_output=True)
+        if shown.returncode != 0:
+            return False
+        if hashlib.sha256(shown.stdout).hexdigest() != record["sourceHashes"][key]:
+            return False
+    return True
+
+
+def _baseline_source(name):
+    shown = subprocess.run(["git", "show", f"{OWNER_PRINTABLE_BASELINE}:{UNIT_PATH}/source/{name}"],
+                           cwd=ROOT, capture_output=True)
+    return shown.stdout if shown.returncode == 0 else None
+
+
+def p_printable_sources_are_byte_identical_to_the_baseline(soup, registry, package):
+    for name in FROZEN_PRINTABLE_SOURCES:
+        baseline = _baseline_source(name)
+        if baseline is None or baseline != (SOURCE / name).read_bytes():
+            return False
+    return True
+
+
+def _leaves(obj, path=""):
+    out = {}
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            out.update(_leaves(v, f"{path}.{k}"))
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            out.update(_leaves(v, f"{path}[{i}]"))
+    else:
+        out[path] = obj
+    return out
+
+
+def p_release_conversion_is_lifecycle_only(soup, registry, package):
+    """Whole-object proof that task-registry.js moved in exactly two leaves."""
+    raw = _baseline_source("task-registry.js")
+    if raw is None:
+        return False
+    baseline = json.loads(raw.decode("utf-8").split("=", 1)[1].rstrip().rstrip(";"))
+    if list(baseline) != list(registry):
+        return False
+    lb, ll = _leaves(baseline), _leaves(registry)
+    if set(lb) != set(ll):
+        return False
+    moved = {k: (lb[k], ll[k]) for k in ll if lb[k] != ll[k]}
+    return moved == RELEASE_LIFECYCLE_LEAVES
+
+
+def p_lifecycle_values_reach_no_printable_page(soup, registry, package):
+    for _, released in RELEASE_LIFECYCLE_LEAVES.values():
+        for role in ALL_ROLES:
+            if released.lower() in role_text(soup, role).lower():
+                return False
+    return True
+
+
+def p_owner_gate_is_recorded_without_invention(soup, registry, package):
+    """The gates are recorded; no owner quotation is invented to fill the gap.
+
+    PMO supplied the gate outcomes and no verbatim owner sentence. Composing one
+    would be a fabrication, so both records state plainly that none is recorded.
+    """
+    approval = APPROVAL_RECORD.read_text(encoding="utf-8")
+    record = _release_record()
+    if APPROVAL_DATE not in approval or OWNER not in approval or "**PASS**" not in approval:
+        return False
+    if "No verbatim owner statement is recorded" not in approval:
+        return False
+    if "No verbatim owner statement is recorded" not in record["acceptedPrintStatus"]:
+        return False
+    # A quoted owner sentence must not appear, because none exists.
+    if re.search(r"^> ", approval, re.M):
         return False
     return True
 
@@ -857,12 +1022,13 @@ def p_registry_reservation_is_correct(soup, registry, package):
             and entry["displayLabel"] == DISPLAY_LABEL
             and entry["title"] == TITLE
             and entry["instructionalType"] == "CAPSTONE"
-            and entry["status"] == "DRAFT"
-            and entry["packageStatus"] == "DRAFT"
+            and entry["status"] == "APPROVED_STABLE"
+            and entry["packageStatus"] == "APPROVED"
             and entry["editorPackage"] == EDITOR_PACKAGE
-            and entry["approval"]["status"] == "OWNER_REVIEW_NOT_STARTED"
-            and entry["approval"]["printStatus"] == "NOT_RUN"
-            and "historyRecord" not in entry)
+            and entry["historyRecord"] == RELEASE_RECORD_PATH
+            and entry["approval"] == {"date": APPROVAL_DATE, "owner": OWNER,
+                                      "status": "APPROVED", "printStatus": "PASS"}
+            and entry["approval"] == package["approval"])
 
 
 def p_tracker_is_untouched(soup, registry, package):
@@ -904,7 +1070,7 @@ def p_case12_identities_are_not_repinned(soup, registry, package):
 
 
 def p_unit_holds_no_generated_artifacts(soup, registry, package):
-    allowed_top = {"README.md", "source"}
+    allowed_top = {"README.md", "source", "history"}
     if {p.name for p in UNIT.iterdir()} - allowed_top:
         return False
     expected = {"case-package.json", "content.html", "presentation.css",
@@ -914,6 +1080,9 @@ def p_unit_holds_no_generated_artifacts(soup, registry, package):
     for path in UNIT.rglob("*"):
         if path.is_file() and path.suffix.lower() in {".pdf", ".png", ".jpg", ".jpeg"}:
             return False
+    history = {"release-v0.1.json", "CAPSTONE_OWNER_APPROVAL_v0.1.md"}
+    if {p.name for p in (UNIT / "history").iterdir()} != history:
+        return False
     outputs = set(package["outputs"].values())
     return not any(p.name in outputs for p in UNIT.rglob("*"))
 
@@ -997,8 +1166,22 @@ def main() -> int:
          p_figures_are_accessible_and_deterministic),
         ("every table carries a caption and scoped headers", p_tables_are_semantic),
         ("grayscale is declared and no meaning depends on hue", p_grayscale_is_declared),
-        ("the unit is a DRAFT candidate with no release or approval record",
-         p_lifecycle_is_draft),
+        ("the unit carries the released lifecycle across package, task registry and records",
+         p_lifecycle_is_released),
+        ("the release record agrees with the package on identity, hashes and page counts",
+         p_release_record_agrees_with_the_package),
+        ("every release pin is a resolved commit and no placeholder survives",
+         p_every_release_pin_is_resolved),
+        ("the certified released source is distinct from the owner-approved printable baseline",
+         p_certified_source_is_distinct_from_the_printable_baseline),
+        ("the three printable sources are byte-identical to the owner-approved baseline",
+         p_printable_sources_are_byte_identical_to_the_baseline),
+        ("release conversion moved exactly two non-rendering task-registry leaves",
+         p_release_conversion_is_lifecycle_only),
+        ("neither lifecycle value reaches any printable page",
+         p_lifecycle_values_reach_no_printable_page),
+        ("the owner gate is recorded without inventing an owner quotation",
+         p_owner_gate_is_recorded_without_invention),
         ("the three game provenance facts stay separate", p_provenance_facts_stay_separate),
         ("standards are conservative and claim no NGSS performance expectation",
          p_standards_are_conservative),
@@ -1010,7 +1193,7 @@ def main() -> int:
          p_page_counts_agree),
         ("the README page counts are derived from the rendered editions",
          p_readme_page_counts_are_derived),
-        ("the shared registry reservation is correct and still DRAFT",
+        ("the shared registry entry carries the released lifecycle and the history pointer",
          p_registry_reservation_is_correct),
         ("the shared game-remediation tracker is untouched", p_tracker_is_untouched),
         ("every frozen released unit is byte-unchanged against the authorised parent",
@@ -1209,10 +1392,27 @@ def main() -> int:
         return clone
 
     registry_mutations = [
-        ("moving the candidate out of DRAFT is detectable", p_lifecycle_is_draft,
-         registry, mutated_package(lambda p: p.__setitem__("status", "APPROVED_STABLE"))),
-        ("claiming an owner print pass is detectable", p_lifecycle_is_draft,
-         registry, mutated_package(lambda p: p["approval"].__setitem__("printStatus", "PASS"))),
+        ("dropping the released package status is detectable", p_lifecycle_is_released,
+         registry, mutated_package(lambda p: p.__setitem__("status", "DRAFT"))),
+        ("withdrawing the owner print pass is detectable", p_lifecycle_is_released,
+         registry, mutated_package(lambda p: p["approval"].__setitem__("printStatus", "NOT_RUN"))),
+        ("removing the release-history pointer is detectable", p_lifecycle_is_released,
+         registry, mutated_package(lambda p: p.pop("releaseHistory"))),
+        ("an unreleased task-registry lifecycle is detectable", p_lifecycle_is_released,
+         mutated_registry(lambda r: r.__setitem__("status", "DRAFT")), package),
+        ("a release record disagreeing with the package hashes is detectable",
+         p_release_record_agrees_with_the_package,
+         registry, mutated_package(lambda p: p["sourceHashes"].__setitem__("content", "0" * 64))),
+        ("a release record disagreeing with the package page counts is detectable",
+         p_release_record_agrees_with_the_package,
+         registry, mutated_package(
+             lambda p: p["rolePageStructure"]["student"].__setitem__("pageCount", 99))),
+        ("a task-registry leaf moving beyond the two lifecycle keys is detectable",
+         p_release_conversion_is_lifecycle_only,
+         mutated_registry(lambda r: r.__setitem__("title", "Something Else")), package),
+        ("a shared-registry approval that disagrees with the package is detectable",
+         p_registry_reservation_is_correct,
+         registry, mutated_package(lambda p: p["approval"].__setitem__("printStatus", "FAIL"))),
         ("collapsing two game provenance facts is detectable", p_provenance_facts_stay_separate,
          mutated_registry(lambda r: r["runtimeDependency"].__setitem__(
              "currentGameMain", GAME_COMMIT)), package),

@@ -8,12 +8,14 @@
   "subtitle": "Campaign 2 · Program Capstone · the ARS Chamber, 2389 — a fictional deliberation",
   "location": "The ARS Chamber, Concord space",
   "version": "0.1",
-  "status": "DRAFT",
+  "status": "APPROVED_STABLE",
   "approval": {
+    "date": "2026-08-27",
     "owner": "Nate / Owner",
-    "status": "OWNER_REVIEW_NOT_STARTED",
-    "printStatus": "NOT_RUN"
+    "status": "APPROVED",
+    "printStatus": "PASS"
   },
+  "releaseHistory": "hhh/campaign-2/program-capstone/history/release-v0.1.json",
   "institutionalIdentity": {
     "id": "TAA",
     "name": "Temporal Agricultural Archive",
@@ -170,7 +172,7 @@
   "sourceHashes": {
     "content": "6663544af30e9aceff360485829cd7364a7c42c66f1de9720fabff82edfbd3d7",
     "presentation": "f51f34b697e4a97ae7556516cf753ebebd2e98b98693e748a0335a05b09c9c28",
-    "taskRegistry": "66f6d41106cac0a65ebc06e752ecc805954f56671ec4200437086c697e38bc18",
+    "taskRegistry": "5cbe8be0a6830d8a811a76065cd7268b619ba23d50ede27a81f08e61d14c42e0",
     "layoutOverrides": "2c84b11eb89130b40ea377b965d03f9fbe914fc852f823d1106637dfaa8c30e2"
   }
 }

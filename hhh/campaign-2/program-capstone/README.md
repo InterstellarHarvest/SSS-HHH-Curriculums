@@ -8,7 +8,7 @@ entries were all written for the game. This unit contains **no real-world source
 it makes no real-world factual claim.
 **Instructional type:** `CAPSTONE`
 **Version:** 0.1
-**Status:** `DRAFT` — implementation candidate, not released, no owner review started
+**Status:** `APPROVED_STABLE` — released v0.1, owner-approved 2026-08-27
 **Blueprint:** `hhh/blueprint/HHH_CURRICULUM_BLUEPRINT_v1.0.md`, Program Capstone
 **Audit baseline:** `hhh/audit/HHH_MASTER_GAME_AUDIT_v0.1.md`
 **Capstone runtime pin:** `d9fc16baf272cb543c29cbd0c06ec85efad60be8`
@@ -20,18 +20,31 @@ decision that has **no correct answer**. Produced against curriculum main
 
 Roles and page counts: Student 11 · Teacher 8 · Answer Key 5 · Accessible 13.
 
-## Lifecycle state
+## Release state
 
 | Gate | State |
 | --- | --- |
-| Package status | `DRAFT` |
-| Owner review | `OWNER_REVIEW_NOT_STARTED` |
-| Print status | `NOT_RUN` |
-| Release record | none — a DRAFT candidate has no release history |
+| Package status | `APPROVED_STABLE` |
+| Owner review | `OWNER_REVIEW_PASS` |
+| Print status | `PASS` |
+| Approval date | 2026-08-27 |
+| Owner | Nate / Owner |
+| Release record | [`history/release-v0.1.json`](history/release-v0.1.json) |
+| Approval record | [`history/CAPSTONE_OWNER_APPROVAL_v0.1.md`](history/CAPSTONE_OWNER_APPROVAL_v0.1.md) |
 
-This unit has **no `history/` directory and no release or approval record**, and must not be given one
-until an owner review and an owner print pass have actually happened. Its registry reservation carries
-`editorPackage` and remains `DRAFT`.
+The owner completed on-screen review of all four roles and a separate physical print review of the
+owner-approved printable baseline `bd019e47a600e5695ef4c9bde448d4089b92d14d`, and reports both gates
+as **PASS**. **No verbatim owner statement is recorded for this unit**, and none has been composed to
+fill the gap; the gate results above are what the project record carries. No print method detail is
+recorded either — the owner stated none.
+
+Release conversion changed no printable source. `content.html`, `presentation.css` and
+`layout-overrides.json` are byte-identical to the owner-approved baseline; only `task-registry.js`
+moved, in its two non-rendering lifecycle keys. The certified release-source commit is therefore the
+release-conversion commit, recorded separately from the printable baseline.
+
+**Not integrated.** The release sits on `agent/hhh-c2-capstone-implementation`; `main` remains
+`2e94479ed0bca3772548c0299f5ec5cb8bb5d57b` and the branch is unpushed.
 
 ## Three provenance facts, kept apart
 
