@@ -396,7 +396,7 @@ def main() -> int:
             path for path in history.iterdir()
             if path.is_file() and corrective_release_lifecycle.APPROVAL_RE.match(path.name)
         ) if history.is_dir() else []
-        extra_history = sorted(path.name for path in history.iterdir() if path.is_file() and path not in records + approval_records) if history.is_dir() else []
+        extra_history = sorted(path.name for path in history.iterdir() if path.is_file() and path.name != ".DS_Store" and path not in records + approval_records) if history.is_dir() else []
         if extra_history:
             failures.append(f"{label}: unexpected history files: {extra_history}")
         released = package.get("status") == "APPROVED_STABLE"
