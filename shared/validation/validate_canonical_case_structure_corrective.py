@@ -52,7 +52,7 @@ def corrective_case_keys() -> tuple[set[str], list[str]]:
     roster, roster_failures = legacy.registered_roster()
     errors.extend(roster_failures)
 
-    for campaign_id, case_id, case_root in roster:
+    for curriculum_id, campaign_id, case_id, case_root in roster:
         package_path = case_root / "source/case-package.json"
         task_path = case_root / "source/task-registry.js"
         try:
@@ -72,7 +72,7 @@ def corrective_case_keys() -> tuple[set[str], list[str]]:
         history = case_root / "history"
         retained_release = any(history.glob("release-v*.json")) if history.is_dir() else False
         if retained_release:
-            eligible.add(legacy.case_key_of(campaign_id, case_root))
+            eligible.add(legacy.case_key_of(curriculum_id, campaign_id, case_root))
     return eligible, errors
 
 
