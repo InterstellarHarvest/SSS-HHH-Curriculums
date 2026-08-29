@@ -68,9 +68,145 @@ rather than to a superseded snapshot:
 
 ### Surviving references
 
-`shared/cleanup/PROPOSED_CLEANUP_PLAN_v1.json` and
-`shared/cleanup/REPOSITORY_INVENTORY_v1.json` still name this file. Both are frozen,
-baseline-anchored audit snapshots — the plan is marked "PROPOSAL ONLY — OWNER REVIEW
-REQUIRED — NO DELETIONS AUTHORIZED" and both are pinned to `66b4d55`. They record what was
-true at that baseline and are deliberately not edited. `CANONICAL_CASE_STRUCTURE_MIGRATION_v1`
-supersedes them.
+The two frozen snapshots that still named this file — `shared/cleanup/PROPOSED_CLEANUP_PLAN_v1.json`
+and `shared/cleanup/REPOSITORY_INVENTORY_v1.json` — were themselves retired in the final
+tracked-repository minimization (see below). `CANONICAL_CASE_STRUCTURE_MIGRATION_v1` supersedes
+them and is retained.
+
+---
+
+## SSS visual-family validators (8 files)
+
+`validate_sss_visual_control_family.py`, `validate_sss_visual_cutaway_family.py`,
+`validate_sss_visual_evidence_family.py`, `validate_sss_visual_intervention_family.py`,
+`validate_sss_visual_mechanism_family.py`, `validate_sss_visual_specification_family.py`,
+`validate_sss_visual_telemetry_family.py`, `validate_sss_visual_timeline_family.py`
+
+**Retired:** 2026-08-29, in the final tracked-repository minimization.
+**Last commit before retirement:** `fd5c9a553388ba232c22d28259680284e397ef89`
+**Recover with:** `git show fd5c9a5:shared/validation/validate_sss_visual_<name>_family.py`
+
+### Former purpose
+
+Per-family gates for the SSS visual-modernization program: each asserted that one visual
+family (control, cutaway, evidence, intervention, mechanism, specification, telemetry,
+timeline) had been modernized to its accepted rendered specification.
+
+### Why they are retired
+
+The visual-modernization program is complete: 36 of 36 inventory items closed, the final
+finding `C1C1-GS01` accepted and classified `VALIDATED`. These are completed
+implementation-era gates for a finished campaign, not frozen-estate validation. Nothing
+executed them — no workflow, no README, and `validate_static.py` never chained them.
+
+### What replaces them
+
+`shared/validation/run_curriculum_browser_harness.py` enforces the repo-wide rendered
+rules that survived the program — including the zero-tint rendered rule and per-page fit
+in every role in both colour and grayscale — across all registered cases. The accepted
+final findings remain recorded in
+`sss/audit/final/SSS_FINAL_VISUAL_MODERNIZATION_PLAN_v1.0.md`.
+
+---
+
+## `validate_sss_rendered_surface_system.py`
+
+**Retired:** 2026-08-29, in the final tracked-repository minimization.
+**Last commit before retirement:** `fd5c9a553388ba232c22d28259680284e397ef89`
+**Recover with:** `git show fd5c9a5:shared/validation/validate_sss_rendered_surface_system.py`
+
+### Former purpose
+
+The governing-system gate of the visual-modernization desktop-browser handoff, paired with
+`sss/audit/final/SSS_VISUAL_MODERNIZATION_DESKTOP_BROWSER_HANDOFF_v1.0.md`.
+
+### Why it is retired
+
+It and its handoff formed a closed historical pair carrying the `C1C1-GS01` lineage. That
+lineage — accepted implementation `f53fe15…`, prerequisite `6a121a5…`, terminal
+classification `VALIDATED`, canonical registration 2375 — is preserved verbatim in the
+retained `SSS_FINAL_VISUAL_MODERNIZATION_PLAN_v1.0.md`. The handoff was retired with it;
+no current workflow, runtime, validator or governing document depends on either.
+
+### What replaces it
+
+`run_curriculum_browser_harness.py`, which is the live rendered-surface gate.
+
+---
+
+## Corrective-release / final-remediation cluster
+
+Validators: `validate_canonical_case_structure_corrective.py`,
+`validate_sss_final_corrective_candidates.py`, `validate_final_quality_contract.py`
+(+ `_v2`, `_v3`), `validate_final_accessibility_contract.py` (+ `_v2`).
+
+Remediation scripts (all of `shared/remediation/`):
+`apply_sss_final_remediation.py` (+ `_v2` … `_v5`),
+`transition_sss_final_corrective_candidates.py`, `repair_misplaced_page_frame_blocks.py`,
+`reflow_teacher_editions.py`, `normalize_load_announcements.py`,
+`patch_curriculum_browser_harness_lifecycle.py`,
+`classify_sss_final_response_controls.py`, and the two narrative records
+`SSS_FINAL_ACCESSIBILITY_WAVE_v1.0.md` and
+`SSS_FINAL_CORRECTIVE_CANDIDATE_TRANSITION_v1.0.md`.
+
+**Retired:** 2026-08-29, in the final tracked-repository minimization.
+**Last commit before retirement:** `fd5c9a553388ba232c22d28259680284e397ef89`
+**Recover with:** `git show fd5c9a5:shared/remediation/<name>.py` (or `shared/validation/<name>.py`)
+
+### Former purpose
+
+The SSS final correctness-remediation program: source-rewriting apply/repair/reflow
+passes, the corrective-candidate lifecycle transition, and the cross-edition quality and
+audit-specific accessibility contracts that gated them.
+
+### Why they are retired
+
+The program is complete. All thirteen SSS packages are released `APPROVED_STABLE` at their
+corrective versions (owner-approved 2026-08-10, physical print PASS), and HHH is
+`HHH_PROGRAM_COMPLETE_AND_FROZEN`. Their only live consumer was
+`.github/workflows/sss-final-remediation.yml`, which was itself replaced by
+`.github/workflows/frozen-estate-validation.yml`. These scripts mutate curriculum sources
+by design, and `transition_sss_final_corrective_candidates.py` demotes released packages
+back to `DRAFT`; keeping them armed against a frozen estate is a hazard, not a safety net.
+
+### What replaces them
+
+The read-only frozen-estate gate: `validate_canonical_case_structure.py`,
+`validate_release_integrity.py`, `validate_layout_overrides.py`,
+`validate_hhh_activation.py`, `validate_static.py --skip-mutation-tests`, and
+`run_curriculum_browser_harness.py`, all run under `contents: read` with
+`git diff --exit-code` proving no source was altered.
+
+### Explicitly retained
+
+`shared/validation/corrective_release_lifecycle.py` is **not** retired despite its name.
+It is the live release-history lifecycle contract, imported by
+`validate_canonical_case_structure.py`, `validate_release_integrity.py`,
+`validate_static.py` and the per-case Campaign 2 validators. Its unit test
+`apps/curriculum-editor/tests/test_corrective_release_lifecycle.py` is chained by
+`validate_static.py` and is likewise retained.
+
+---
+
+## Frozen pre-migration cleanup snapshots
+
+`shared/cleanup/PROPOSED_CLEANUP_PLAN_v1.json` / `.md` and
+`shared/cleanup/REPOSITORY_INVENTORY_v1.json` / `.md`
+
+**Retired:** 2026-08-29, in the final tracked-repository minimization.
+**Last commit before retirement:** `fd5c9a553388ba232c22d28259680284e397ef89`
+**Recover with:** `git show fd5c9a5:shared/cleanup/<name>`
+
+### Why they are retired
+
+Both are snapshots frozen at the pre-migration baseline `66b4d55`. The plan is marked
+"PROPOSAL ONLY — NO DELETIONS AUTHORIZED" and the inventory enumerates a tree that no
+longer exists. `CANONICAL_CASE_STRUCTURE_MIGRATION_v1` records that the 2026-08-01 owner
+decision supersedes that earlier conservative proposal wherever they conflict, and the
+2026-08-29 owner instruction supersedes blanket retention-for-traceability entirely.
+
+### What replaces them
+
+The retained approved migration set: `CANONICAL_CASE_STRUCTURE_MIGRATION_v1.json` / `.md`,
+`CANONICAL_CASE_STRUCTURE_OWNER_APPROVAL_v1.md`, and
+`CANONICAL_CASE_STRUCTURE_OWNER_REVIEW_v1.md`.

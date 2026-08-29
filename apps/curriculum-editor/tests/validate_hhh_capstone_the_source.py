@@ -121,6 +121,17 @@ RELEASE_LIFECYCLE_LEAVES = {".status": ("DRAFT", "APPROVED_STABLE"),
                             ".ownerReviewStatus": ("OWNER_REVIEW_NOT_STARTED", "OWNER_REVIEW_PASS")}
 PENDING_TOKEN = re.compile(r"COMMIT_[A-Z]_PENDING|PENDING|TBD|XXX|PLACEHOLDER")
 COMMIT_RE = re.compile(r"^[a-f0-9]{40}$")
+# Every released curriculum unit this capstone must not disturb, byte-locked against
+# AUTHORIZED_PARENT. Scoped to released units and the shared game tracker only.
+#
+# This tuple previously carried the bare "sss" and "shared/validation" trees. Neither is
+# a released unit: both hold living documentation and tooling that later authorised work
+# legitimately changes, so byte-equality over them asserted something this check never
+# meant and could not survive. It had already broken by fd5c9a5, where the Phase 1
+# convergence repaired validate_canonical_case_structure_corrective.py, and the final
+# tracked-repository minimization retired that file and the rest of the completed
+# remediation cluster outright. The released units below remain byte-locked; the SSS
+# curriculum packages are covered exactly, by sss/campaign-1 and sss/campaign-2.
 FROZEN_UNITS = (
     "hhh/campaign-2/case-07-the-audit",
     "hhh/campaign-2/case-08-floating-gardens",
@@ -129,9 +140,9 @@ FROZEN_UNITS = (
     "hhh/campaign-2/case-11-bloom-that-needed-poison",
     "hhh/campaign-2/case-12-the-living-record",
     "hhh/campaign-1",
-    "sss",
+    "sss/campaign-1",
+    "sss/campaign-2",
     "hhh/production/data",
-    "shared/validation",
 )
 # Case 12 historical identities. They are facts about a released package and this
 # unit repins neither.

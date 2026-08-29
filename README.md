@@ -56,7 +56,6 @@ Unreleased native cases require the README and canonical `source/` files but do 
 
 Key implementation records:
 
-- Current project state: [`shared/project-management/CURRENT_PROJECT_STATE.md`](shared/project-management/CURRENT_PROJECT_STATE.md)
 - `shared/implementation/case-registry.v2.json`
 - `shared/implementation/case-package.schema.v2.json`
 - `shared/implementation/case-registry.schema.v2.json`
@@ -66,19 +65,46 @@ Key implementation records:
 
 ## Validation
 
+SSS and HHH are both complete and frozen. Validation is now a read-only frozen-estate check:
+it proves the released estate still validates, and it never rewrites curriculum sources.
+
 ```bash
 python3 shared/validation/validate_canonical_case_structure.py
 python3 shared/validation/validate_release_integrity.py
-python3 apps/curriculum-editor/tests/validate_static.py
-python3 apps/curriculum-editor/tests/run_browser_tests.py
-python3 apps/curriculum-editor/tests/run_pdf_tests.py
+python3 shared/validation/validate_layout_overrides.py
+python3 shared/validation/validate_hhh_activation.py
+python3 apps/curriculum-editor/tests/test_server_lifecycle.py
+python3 apps/curriculum-editor/tests/test_hhh_operational_validation.py
+python3 apps/curriculum-editor/tests/validate_static.py --skip-mutation-tests
 ```
 
-`validate_static.py` chains the canonical-structure, release-integrity and layout-override validators, the six Campaign 2 case validators and mutation suites, the corrective-release lifecycle tests, and the authoring-service tests, so running it alone covers the first two commands above. The browser and PDF suites are separate because both require installed Google Chrome.
+`validate_static.py` chains the canonical-structure, release-integrity, layout-override and
+HHH-activation validators, the per-case Campaign 2 and HHH case validators, the release-history
+lifecycle tests, and the authoring-service tests, so running it alone covers the commands above
+it. `--skip-mutation-tests` omits the six SSS mutation suites, which temporarily rewrite case
+sources and are a special-purpose release tool rather than a frozen-estate check; omit the flag
+only in an isolated tree with no other validator running.
 
-`validate_release_integrity.py` proves that every approved release's `canonicalSourceApprovalCommit` really contains the source blobs its record certifies. Several historical releases shipped with a pin that did not, because every other validator compared the record to the package and never the record to the commit.
+`validate_release_integrity.py` proves that every approved release's `canonicalSourceApprovalCommit`
+really contains the source blobs its record certifies, so it requires full Git history
+(`fetch-depth: 0` in CI). Several historical releases shipped with a pin that did not, because
+every other validator compared the record to the package and never the record to the commit.
 
-Browser validation renders all role/presentation states and its screenshot smoke check in a temporary directory. PDF validation generates print documents for the registry-derived case editions. A full validation run must not leave generated repository files behind.
+Browser validation is separate because it requires installed Chromium/Chrome:
+
+```bash
+python3 shared/validation/run_curriculum_browser_harness.py
+```
+
+It renders all role/presentation states and its screenshot smoke check in a temporary directory.
+A full validation run must not leave generated repository files behind.
+
+PDF and physical print remain `OWNER-MANUAL-VALIDATION` and are not an automated gate.
+`apps/curriculum-editor/tests/run_pdf_tests.py` and `tests/pdf-harness.html` are retained and can
+be run on demand; a PDF-specific failure is not a blocker and curriculum must not be altered to
+satisfy one.
+
+CI runs this same read-only set as [`.github/workflows/frozen-estate-validation.yml`](.github/workflows/frozen-estate-validation.yml).
 
 Retired validators are recorded in [`shared/validation/RETIRED_VALIDATORS.md`](shared/validation/RETIRED_VALIDATORS.md), which states why each was retired and how to recover it from Git.
 

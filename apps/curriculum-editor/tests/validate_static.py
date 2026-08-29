@@ -45,9 +45,8 @@ EXPECTED = {
     "SSS-C2-CASE06": {"version": "1.2", "status": "APPROVED_STABLE", "tasks": 7, "counts": {"student": 6, "teacher": 7, "answer": 5}},
 }
 # (eligible resize areas, locked areas) per Student edition. The final remediation added
-# response controls, and classify_sss_final_response_controls.py registered each new one as
-# a locked area; the eligible count is unchanged in every case, so no Student resize
-# capability was lost.
+# response controls and registered each new one as a locked area; the eligible count is
+# unchanged in every case, so no Student resize capability was lost.
 STUDENT_LAYOUT_COUNTS = {
     "SSS-C1-CASE01": (9, 28),
     "SSS-C1-CASE02": (9, 23),
@@ -904,8 +903,9 @@ def main() -> int:
             # The v1.0 release-lifecycle assertions describe a released package. The final
             # remediation reopened Case 04 as a corrective DRAFT candidate, which by design
             # carries no release history and no owner-review/merge verdict yet, so these run
-            # only while the package is actually released. The corrective-candidate lifecycle
-            # is validated by validate_sss_final_corrective_candidates.py instead.
+            # only while the package is actually released. That corrective-candidate phase is
+            # closed: Case 04 is released APPROVED_STABLE and the retained release-history
+            # lifecycle contract in corrective_release_lifecycle.py governs it.
             if expected_status == "APPROVED_STABLE":
                 results.check("Case 04 task registry records the completed release lifecycle", registry_data.get("version") == "1.1" and registry_data.get("status") == "APPROVED_STABLE" and registry_data.get("ownerReviewStatus") == "OWNER_REVIEW_PASS" and registry_data.get("mergeStatus") == "READY_TO_MERGE")
                 results.check("Case 04 release history records a native release with the superseded v1.0 retained as its prior", history.get("formerArtifacts", {}).get("status") == "NO_FORMER_GENERATED_ARTIFACTS" and [prior.get("version") for prior in history.get("priorApprovedReleases", [])] == ["1.0"] and history.get("acceptedPrintStatus") == "PASS at 100% / Actual Size")
