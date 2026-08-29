@@ -444,11 +444,13 @@ def main() -> int:
     results.check("the approved package names its own v1.2 release-history record",
                   package.get("releaseHistory") == RELEASE_RECORD, package.get("releaseHistory"))
     results.check("history holds exactly the six canonical records for v1.0, v1.1 and v1.2",
-                  sorted(path.name for path in (CASE_ROOT / "history").iterdir())
+                  sorted(path.name for path in (CASE_ROOT / "history").iterdir()
+                         if path.name != ".DS_Store")
                   == ["CASE05_OWNER_APPROVAL_v1.0.md", "CASE05_OWNER_APPROVAL_v1.1.md",
                       "CASE05_OWNER_APPROVAL_v1.2.md",
                       "release-v1.0.json", "release-v1.1.json", "release-v1.2.json"],
-                  sorted(path.name for path in (CASE_ROOT / "history").iterdir()))
+                  sorted(path.name for path in (CASE_ROOT / "history").iterdir()
+                         if path.name != ".DS_Store"))
     # Scoped to the two v1.0 records by name: history/ also holds the v1.1 records, which do
     # not exist at the synchronised baseline and must not make this check fail.
     retained = subprocess.run(

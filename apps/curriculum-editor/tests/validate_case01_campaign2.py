@@ -391,11 +391,13 @@ def main() -> int:
     retained_path = CASE_ROOT / f"history/release-v{RETAINED_VERSION}.json"
     retained_approval_path = CASE_ROOT / f"history/CASE01_OWNER_APPROVAL_v{RETAINED_VERSION}.md"
     results.check("history holds exactly the six canonical records, two per approved version",
-                  sorted(path.name for path in (CASE_ROOT / "history").iterdir())
+                  sorted(path.name for path in (CASE_ROOT / "history").iterdir()
+                         if path.name != ".DS_Store")
                   == ["CASE01_OWNER_APPROVAL_v1.0.md", "CASE01_OWNER_APPROVAL_v1.1.md",
                       "CASE01_OWNER_APPROVAL_v1.2.md",
                       "release-v1.0.json", "release-v1.1.json", "release-v1.2.json"],
-                  sorted(path.name for path in (CASE_ROOT / "history").iterdir()))
+                  sorted(path.name for path in (CASE_ROOT / "history").iterdir()
+                         if path.name != ".DS_Store"))
     def load_record(path: Path) -> dict:
         """A deleted or malformed record must fail by name, not by traceback."""
         try:

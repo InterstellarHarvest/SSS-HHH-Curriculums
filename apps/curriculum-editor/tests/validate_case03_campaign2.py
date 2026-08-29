@@ -268,14 +268,16 @@ def main() -> int:
                   not lifecycle_findings(CASE_ROOT, CASE_ID, package, registry),
                   lifecycle_findings(CASE_ROOT, CASE_ID, package, registry))
     results.check("the case retains exactly the v1.0, v1.1 and v1.2 history records",
-                  sorted(path.name for path in (CASE_ROOT / "history").iterdir())
+                  sorted(path.name for path in (CASE_ROOT / "history").iterdir()
+                         if path.name != ".DS_Store")
                   == [f"CASE03_OWNER_APPROVAL_v{LEGACY_VERSION}.md",
                       f"CASE03_OWNER_APPROVAL_v{RETAINED_VERSION}.md",
                       f"CASE03_OWNER_APPROVAL_v{RELEASE_VERSION}.md",
                       f"release-v{LEGACY_VERSION}.json",
                       f"release-v{RETAINED_VERSION}.json",
                       f"release-v{RELEASE_VERSION}.json"],
-                  sorted(path.name for path in (CASE_ROOT / "history").iterdir()))
+                  sorted(path.name for path in (CASE_ROOT / "history").iterdir()
+                         if path.name != ".DS_Store"))
 
     # ── The v1.1 release record ──────────────────────────────────────
     # Read defensively: a deleted or malformed record must fail the assertion that names

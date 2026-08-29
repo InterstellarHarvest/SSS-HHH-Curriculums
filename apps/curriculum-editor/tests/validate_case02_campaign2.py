@@ -207,14 +207,16 @@ def main() -> int:
     retained_history_path = CASE_ROOT / f"history/release-v{RETAINED_VERSION}.json"
     retained_approval_path = CASE_ROOT / f"history/CASE02_OWNER_APPROVAL_v{RETAINED_VERSION}.md"
     results.check("the case retains exactly the v1.0, v1.1 and v1.2 history records",
-                  sorted(path.name for path in (CASE_ROOT / "history").iterdir())
+                  sorted(path.name for path in (CASE_ROOT / "history").iterdir()
+                         if path.name != ".DS_Store")
                   == [f"CASE02_OWNER_APPROVAL_v{LEGACY_VERSION}.md",
                       f"CASE02_OWNER_APPROVAL_v{RETAINED_VERSION}.md",
                       f"CASE02_OWNER_APPROVAL_v{RELEASE_VERSION}.md",
                       f"release-v{LEGACY_VERSION}.json",
                       f"release-v{RETAINED_VERSION}.json",
                       f"release-v{RELEASE_VERSION}.json"],
-                  sorted(path.name for path in (CASE_ROOT / "history").iterdir()))
+                  sorted(path.name for path in (CASE_ROOT / "history").iterdir()
+                         if path.name != ".DS_Store"))
 
     # A deleted or emptied record is a named failure, not a traceback: a release whose
     # history has gone missing must be reported as such, not crash the validator.
