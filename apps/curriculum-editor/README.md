@@ -4,7 +4,7 @@ The repository-local Curriculum Editor is the canonical interface for the 28 reg
 
 SSS Campaign 1 contains seven curriculum-sequenced cases. Case 06 is **First Contact Protocol** (runtime `alien1`), and Case 07 is **The Gift** (runtime `alien2`; former source-development label `Case 6b`) and the approved Campaign 1 culmination. Both first-contact cases entered the editor only as complete canonical packages.
 
-SSS Campaign 2 contains six cases, all released at v1.1 as corrective reissues of their approved v1.0 releases. Case 03, **The Wrong Color of Light** (runtime `wrong_color_light`), was produced first and keeps its runtime case number.
+SSS Campaign 2 contains six cases. Each received a corrective v1.1 reissue of its approved v1.0 release and now stands at its final-system v1.2 release. Case 03, **The Wrong Color of Light** (runtime `wrong_color_light`), was produced first and keeps its runtime case number.
 
 HHH is complete and frozen: 15 released units across Campaigns 1 and 2. Campaign 1 runs from the Case 00 Archive Orientation through Cases 01–06 to a Synthesis unit; Campaign 2 runs Cases 07–12 and closes with the Program Capstone, **The Source**. Orientation, Synthesis and Capstone are units rather than cases, so the HHH set is not described as cases throughout.
 

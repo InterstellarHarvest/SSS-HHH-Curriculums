@@ -82,8 +82,9 @@ python3 apps/curriculum-editor/tests/validate_static.py --skip-mutation-tests
 
 `validate_static.py` chains the canonical-structure, release-integrity, layout-override and
 HHH-activation validators, the per-case Campaign 2 and HHH case validators, the release-history
-lifecycle tests, and the authoring-service tests, so running it alone covers the commands above
-it. `--skip-mutation-tests` omits the six SSS mutation suites, which temporarily rewrite case
+lifecycle tests, and the authoring-service tests. The server-lifecycle and HHH operational suites
+are not chained: each stays a separate command and a separate CI step.
+`--skip-mutation-tests` omits the six SSS mutation suites, which temporarily rewrite case
 sources and are a special-purpose release tool rather than a frozen-estate check; omit the flag
 only in an isolated tree with no other validator running.
 

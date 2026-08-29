@@ -43,7 +43,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install validation dependencies
-        run: python -m pip install --disable-pip-version-check beautifulsoup4 jsonschema
+        run: python -m pip install --disable-pip-version-check beautifulsoup4
       - name: Canonical case structure
         run: python shared/validation/validate_canonical_case_structure.py
       - name: Release integrity
