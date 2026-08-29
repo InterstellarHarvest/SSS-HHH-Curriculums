@@ -1,0 +1,88 @@
+name: Frozen Estate Validation
+
+# SSS and HHH are complete and frozen. This workflow is read-only: it proves the
+# released estate still validates. It must never mutate curriculum sources.
+#
+# The corrective-release/remediation program is finished. Its apply/transition
+# scripts and contract validators were retired in the final tracked-repository
+# minimization and are recoverable from Git history; see
+# shared/validation/RETIRED_VALIDATORS.md.
+#
+# PDF/PRINT VALIDATION: OWNER-MANUAL-VALIDATION. Not a gate here, by owner
+# decision of 2026-08-07. Curriculum must not be altered to satisfy a
+# PDF-specific automated test.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frozen-estate-validation-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    name: Frozen estate validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Release-integrity validation resolves historical release pins and
+          # reads source blobs out of the certified commits, so it needs the
+          # full history rather than a shallow clone.
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install validation dependencies
+        run: python -m pip install --disable-pip-version-check beautifulsoup4 jsonschema
+      - name: Canonical case structure
+        run: python shared/validation/validate_canonical_case_structure.py
+      - name: Release integrity
+        run: python shared/validation/validate_release_integrity.py
+      - name: Layout overrides
+        run: python shared/validation/validate_layout_overrides.py
+      - name: HHH activation
+        run: python shared/validation/validate_hhh_activation.py
+      - name: Curriculum Editor server lifecycle
+        run: python apps/curriculum-editor/tests/test_server_lifecycle.py
+      - name: HHH operational validation
+        run: python apps/curriculum-editor/tests/test_hhh_operational_validation.py
+      - name: Static release suite
+        timeout-minutes: 20
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python apps/curriculum-editor/tests/validate_static.py --skip-mutation-tests
+      - name: Prove validation mutated nothing
+        run: |
+          git diff --check
+          git diff --exit-code
+
+  browser:
+    name: Curriculum Editor browser harness
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Curriculum Editor browser harness
+        timeout-minutes: 15
+        run: python shared/validation/run_curriculum_browser_harness.py
+      - name: Prove validation mutated nothing
+        run: |
+          git diff --check
+          git diff --exit-code
