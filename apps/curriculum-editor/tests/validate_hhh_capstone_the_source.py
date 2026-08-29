@@ -1085,17 +1085,18 @@ def p_case12_identities_are_not_repinned(soup, registry, package):
 
 def p_unit_holds_no_generated_artifacts(soup, registry, package):
     allowed_top = {"README.md", "source", "history"}
-    if {p.name for p in UNIT.iterdir()} - allowed_top:
+    if {p.name for p in UNIT.iterdir() if p.name != ".DS_Store"} - allowed_top:
         return False
     expected = {"case-package.json", "content.html", "presentation.css",
                 "task-registry.js", "layout-overrides.json"}
-    if {p.name for p in SOURCE.iterdir()} != expected:
+    if {p.name for p in SOURCE.iterdir() if p.name != ".DS_Store"} != expected:
         return False
     for path in UNIT.rglob("*"):
         if path.is_file() and path.suffix.lower() in {".pdf", ".png", ".jpg", ".jpeg"}:
             return False
     history = {"release-v0.1.json", "CAPSTONE_OWNER_APPROVAL_v0.1.md"}
-    if {p.name for p in (UNIT / "history").iterdir()} != history:
+    if {p.name for p in (UNIT / "history").iterdir()
+            if p.name != ".DS_Store"} != history:
         return False
     outputs = set(package["outputs"].values())
     return not any(p.name in outputs for p in UNIT.rglob("*"))
