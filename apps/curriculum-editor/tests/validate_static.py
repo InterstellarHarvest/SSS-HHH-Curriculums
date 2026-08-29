@@ -572,7 +572,7 @@ def hhh_page_count_prose_findings(soup: BeautifulSoup, package: dict) -> list[st
     return findings
 
 
-def validate_hhh_operational_case(results: Results, campaign_id: str, entry: dict, package_schema: dict) -> None:
+def validate_hhh_operational_case(results: Results, campaign_id: str, entry: dict, package_schema: dict, history_schema: dict) -> None:
     """Generic shared-system checks for one package-backed HHH unit.
 
     Covers the shared operational contract only. It does not require canonical CER —
@@ -603,6 +603,23 @@ def validate_hhh_operational_case(results: Results, campaign_id: str, entry: dic
     lifecycle_violations = hhh_lifecycle_findings(entry, package)
     results.check(f"{case_id} lifecycle metadata matches release policy across registry and package",
                   not lifecycle_violations, lifecycle_violations)
+
+    # The lifecycle gate above proves an APPROVED_STABLE unit *declares* a release
+    # record and that the registry and package name the same one. Nothing read that
+    # record: an HHH release history could be malformed and every gate still passed,
+    # because the schema assertion lived inside the SSS-only expectation walk. This
+    # closes that gap on the shared path, so every package-backed HHH unit — present
+    # and future — is covered with no per-case literal here. Released units only:
+    # lifecycle policy forbids an unreleased HHH package from holding a release
+    # record at all, so requiring one would contradict the gate above.
+    if entry.get("status") == "APPROVED_STABLE":
+        history_ref = package.get("releaseHistory")
+        history_path = ROOT / history_ref if history_ref else None
+        if history_path is not None and history_path.is_file():
+            history_errors = schema_errors(load_json(history_path), history_schema)
+        else:
+            history_errors = [f"declared release history {history_ref!r} is missing or unreadable"]
+        results.check(f"{case_id} release history validates against schema v1", not history_errors, history_errors)
 
     results.check(f"{case_id} editorPackage lives under its registered campaign",
                   str(entry["editorPackage"]).startswith(f"hhh/{campaign_id}/"), entry["editorPackage"])
@@ -729,7 +746,7 @@ def main() -> int:
     results.check("no serialized SSS case entry acquired an instructional type", all("instructionalType" not in entry for entry in all_entries if entry["id"].startswith("SSS-")))
 
     for hhh_campaign_id, hhh_entry in hhh_operational:
-        validate_hhh_operational_case(results, hhh_campaign_id, hhh_entry, package_schema)
+        validate_hhh_operational_case(results, hhh_campaign_id, hhh_entry, package_schema, history_schema)
 
     for entry in entries:
         case_id = entry["id"]
@@ -1237,6 +1254,8 @@ def main() -> int:
     results.check("HHH Campaign 1 Case 05 case-scoped subsoil, drought, land-use, policy, source-status and parity checks pass", hhh_case05.returncode == 0, (hhh_case05.stdout + hhh_case05.stderr).strip()[-2000:])
     hhh_case06 = subprocess.run([sys.executable, str(APP / "tests/validate_hhh_case06_vertical_farm.py")], cwd=ROOT, text=True, capture_output=True)
     results.check("HHH Campaign 1 Case 06 case-scoped two-layer truth, science-qualification, accountability, source-status and parity checks pass", hhh_case06.returncode == 0, (hhh_case06.stdout + hhh_case06.stderr).strip()[-2000:])
+    hhh_c1_synthesis = subprocess.run([sys.executable, str(APP / "tests/validate_hhh_c1_synthesis.py")], cwd=ROOT, text=True, capture_output=True)
+    results.check("HHH Campaign 1 Synthesis unit-scoped recap-fidelity, comparison, mechanism-limit, game-framing, two-layer-truth, source-status, memory-independence and parity checks pass", hhh_c1_synthesis.returncode == 0, (hhh_c1_synthesis.stdout + hhh_c1_synthesis.stderr).strip()[-2000:])
     hhh_case07 = subprocess.run([sys.executable, str(APP / "tests/validate_hhh_case07_the_audit.py")], cwd=ROOT, text=True, capture_output=True)
     results.check("HHH Campaign 2 Case 07 case-scoped authenticity, provenance, evidence-weighting, source-status and parity checks pass", hhh_case07.returncode == 0, (hhh_case07.stdout + hhh_case07.stderr).strip()[-2000:])
     hhh_case08 = subprocess.run([sys.executable, str(APP / "tests/validate_hhh_case08_floating_gardens.py")], cwd=ROOT, text=True, capture_output=True)
