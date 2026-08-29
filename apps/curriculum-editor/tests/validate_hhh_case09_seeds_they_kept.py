@@ -1493,7 +1493,8 @@ def main() -> int:  # noqa: C901 - one flat assertion sequence, deliberately rea
                        if p.suffix.lower() in {".pdf", ".png", ".jpg", ".jpeg", ".webp"} or p.name.endswith("_CUSTOM.html")])
     results.check("no source file carries a machine-local path",
                   not [f.name for f in sorted(SOURCE.iterdir())
-                       if re.search(r"/Users/|/home/|file:///|C:\\\\", f.read_text(encoding="utf-8"))])
+                       if f.name != ".DS_Store"
+                       and re.search(r"/Users/|/home/|file:///|C:\\\\", f.read_text(encoding="utf-8"))])
     results.check("the README carries no machine-local path",
                   not re.search(r"/Users/|/home/|file:///", (UNIT / "README.md").read_text(encoding="utf-8")))
 
