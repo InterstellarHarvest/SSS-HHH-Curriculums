@@ -17,11 +17,13 @@ SSS Campaign 2 is complete. All six cases are produced, owner-approved, print-ap
 | 05 | Too Clean a Room | 1.2 | 7 | 9 | 5 | 7 |
 | 06 | The First Garden | 1.2 | 6 | 7 | 5 | 7 |
 
-The registry holds thirteen cases across two campaigns, which is 104 case/role/presentation states.
+HHH is complete and frozen: 15 released units across Campaigns 1 and 2, beginning with the Case 00 Archive Orientation and ending with the Campaign 2 Program Capstone, **The Source**. Campaign 1 closes with a Synthesis unit, so the HHH set is not all cases.
+
+The registry holds 28 released curriculum units: 13 SSS cases and 15 HHH units. That is 224 unit/role/presentation states.
 
 ## Canonical production workflow
 
-The registered case package and its package-controlled files are the only active source. For the currently registered SSS cases, launch the central Curriculum Editor from the repository root:
+The registered package and its package-controlled files are the only active source. For the registered SSS and HHH curriculum, launch the central Curriculum Editor from the repository root:
 
 ```bash
 python3 apps/curriculum-editor/serve.py
@@ -110,17 +112,18 @@ Retired validators are recorded in [`shared/validation/RETIRED_VALIDATORS.md`](s
 
 ## Governing documents
 
-Production work follows the current Curriculum Bible, Visual Style Guide and amendments, repository architecture, package schemas, and case package/history records. Versioned historical documents remain historical context; the canonical case-structure migration record supersedes earlier cleanup proposals without altering their original audit snapshots.
+Production work follows the current Curriculum Bible, Visual Style Guide and amendments, repository architecture, package schemas, and case package/history records. Versioned historical documents remain historical context. The canonical case-structure migration record supersedes the retired cleanup proposals; Git history remains the recovery mechanism for retired planning and audit snapshots.
 
-## Final system release
+## SSS final system release
 
 The SSS correctness-remediation and visual-modernization programs are complete. All thirteen
-registered cases are `APPROVED_STABLE` at their final versions (Campaign 1 Cases 01 and 03 at
+registered SSS cases are `APPROVED_STABLE` at their final versions (Campaign 1 Cases 01 and 03 at
 v1.2, Cases 02 and 04–07 at v1.1; Campaign 2 Cases 01–06 at v1.2), owner-approved 2026-08-10
 with physical print PASS at 100% / Actual Size. Every superseded release and owner-approval
 record is retained byte-identical and indexed through `priorApprovedReleases`.
 
-The visual-modernization inventory is 36 of 36 complete with zero findings remaining. Canonical
-browser registration remains 2375. Production is HTML-only: there is no canonical project PDF
+The visual-modernization inventory is 36 of 36 complete with zero findings remaining. That
+program's accepted SSS-only canonical browser registration was 2375; the current harness covers
+all 28 registered units. Production is HTML-only: there is no canonical project PDF
 artifact and no PDF release gate, and manually produced PDFs remain noncanonical and require
 their own accessibility review before distribution.

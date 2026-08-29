@@ -1,12 +1,14 @@
 # SSS/HHH Curriculum Editor
 
-The repository-local Curriculum Editor is the canonical interface for the thirteen released SSS cases: Campaign 1 Cases 01–07 and Campaign 2 Cases 01–06. The editor discovers each case through the v2 registry, loads the native `source/case-package.json`, verifies package-controlled source hashes, and mounts worksheet-only content in an open Shadow DOM.
+The repository-local Curriculum Editor is the canonical interface for the 28 registered released curriculum units: 13 SSS cases and 15 HHH units. The editor discovers each unit through the v2 registry, loads the native `source/case-package.json`, verifies package-controlled source hashes, and mounts worksheet-only content in an open Shadow DOM.
 
 SSS Campaign 1 contains seven curriculum-sequenced cases. Case 06 is **First Contact Protocol** (runtime `alien1`), and Case 07 is **The Gift** (runtime `alien2`; former source-development label `Case 6b`) and the approved Campaign 1 culmination. Both first-contact cases entered the editor only as complete canonical packages.
 
 SSS Campaign 2 contains six cases, all released at v1.1 as corrective reissues of their approved v1.0 releases. Case 03, **The Wrong Color of Light** (runtime `wrong_color_light`), was produced first and keeps its runtime case number.
 
-Status: all thirteen registered SSS cases are `APPROVED_STABLE`. The library is campaign-scoped, so the Case menu lists exactly the cases registered under the selected campaign.
+HHH is complete and frozen: 15 released units across Campaigns 1 and 2. Campaign 1 runs from the Case 00 Archive Orientation through Cases 01–06 to a Synthesis unit; Campaign 2 runs Cases 07–12 and closes with the Program Capstone, **The Source**. Orientation, Synthesis and Capstone are units rather than cases, so the HHH set is not described as cases throughout.
+
+Status: all 28 registered curriculum units — 13 SSS cases and 15 HHH units — are `APPROVED_STABLE`. The library is curriculum- and campaign-scoped, so the Case menu lists exactly the units registered under the selected curriculum and campaign.
 
 ## Launch
 
