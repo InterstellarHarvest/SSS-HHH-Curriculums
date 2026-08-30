@@ -1076,7 +1076,10 @@ def p_case12_identities_are_not_repinned(soup, registry, package):
     # Nothing this unit authors may name either identity: repinning them is exactly
     # the defect the preservation boundary exists to prevent.
     for path in sorted(UNIT.rglob("*")):
-        if path.is_file():
+        # Finder metadata is operating-system bookkeeping, not authored content: the
+        # exact basename .DS_Store is skipped before the read, so binary metadata is
+        # never decoded and scanned as if this unit had written it.
+        if path.is_file() and path.name != ".DS_Store":
             body = path.read_text(encoding="utf-8", errors="ignore")
             if CASE12_OWNER_PRINTABLE_BASELINE in body or CASE12_CERTIFIED_SOURCE in body:
                 return False
@@ -1104,7 +1107,10 @@ def p_unit_holds_no_generated_artifacts(soup, registry, package):
 
 def p_no_machine_local_paths(soup, registry, package):
     for path in sorted(UNIT.rglob("*")):
-        if path.is_file():
+        # A genuine Finder .DS_Store carries a bookmark record whose bytes contain
+        # "file:///", which MACHINE_LOCAL matches once errors="ignore" decodes them.
+        # Skip the exact basename before the read; every authored file is still scanned.
+        if path.is_file() and path.name != ".DS_Store":
             if MACHINE_LOCAL.search(path.read_text(encoding="utf-8", errors="ignore")):
                 return False
     return True
