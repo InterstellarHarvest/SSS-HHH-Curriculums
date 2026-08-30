@@ -52,8 +52,8 @@ The released curriculum contains **13 cases across two campaigns**:
 - **Campaign 1:** 7 cases
 - **Campaign 2:** 6 cases
 
-**Play:** [Space Sprout Sleuth](https://interstellarharvest.github.io/Space-Sprout-Sleuth/)  
-**Game repository:** [InterstellarHarvest/Space-Sprout-Sleuth](https://github.com/InterstellarHarvest/Space-Sprout-Sleuth)  
+**Play:** [Space Sprout Sleuth](https://interstellarharvest.github.io/Space-Sprout-Sleuth/)<br>
+**Game repository:** [InterstellarHarvest/Space-Sprout-Sleuth](https://github.com/InterstellarHarvest/Space-Sprout-Sleuth)<br>
 **Curriculum:** [Browse the SSS curriculum](sss/)
 
 ---
@@ -86,8 +86,8 @@ The released curriculum contains **15 instructional units across two campaigns**
 
 The Program Capstone is the terminal HHH instructional unit.
 
-**Play:** [Hunger, Harvest, & History](https://interstellarharvest.github.io/Hunger-Harvest-History/)  
-**Game repository:** [InterstellarHarvest/Hunger-Harvest-History](https://github.com/InterstellarHarvest/Hunger-Harvest-History)  
+**Play:** [Hunger, Harvest, & History](https://interstellarharvest.github.io/Hunger-Harvest-History/)<br>
+**Game repository:** [InterstellarHarvest/Hunger-Harvest-History](https://github.com/InterstellarHarvest/Hunger-Harvest-History)<br>
 **Curriculum:** [Browse the HHH curriculum](hhh/)
 
 ---
